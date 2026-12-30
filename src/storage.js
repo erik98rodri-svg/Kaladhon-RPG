@@ -26,7 +26,7 @@ function it(e) {
   (typeof t.mapId !== "string" || !Object.hasOwn(l, t.mapId)) &&
     n(`mapa desconocido`),
     (nt(t.x, 0, 4096) && nt(t.y, 0, 4096)) || n(`posición`),
-    ((l[t.mapId].room || t.mapId==="map_gaviota") && z(t.x,t.y,(x,y) => c(l[t.mapId],x,y))) && n("posición interior"),
+    ((l[t.mapId].room || ["map_gaviota","map_real"].includes(t.mapId)) && z(t.x,t.y,(x,y) => c(l[t.mapId],x,y))) && n("posición interior"),
     t.quest in T.stages || n(`estado de misión`),
     (!Array.isArray(t.party) || t.party.length < 1 || t.party.length > 4) &&
       n(`grupo`);
@@ -52,6 +52,7 @@ function it(e) {
       n(`inventario`),
     (Number.isInteger(t.coins) && nt(t.coins)) || n(`monedas`),
     (rt(t.flags) && rt(t.defeated) && rt(t.opened)) || n(`progreso`),
+    t.mapId==="map_real" && !roadOpen(t) && z(t.x,t.y,x=>x>=48) && n("puente cerrado"),
     (!rt(t.codex) || t.codex.some((e) => !Object.hasOwn(S, e))) && n(`códice`),
     (!tt(t.bestiary) ||
       Object.entries(t.bestiary).some(

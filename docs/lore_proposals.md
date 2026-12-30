@@ -32,3 +32,7 @@ Mara y Taren son nombres de trabajo. Los diálogos, el barco El Regreso y la ubi
 ## 0.4.2 · Puerto Gaviota
 
 Las frases del prólogo, la cuenta de los seis sacos y los oficios de los vecinos son propuestas de ambientación. El trabajo no condiciona la llamada del rey. La duración del permiso de Roghan sigue abierta.
+
+## 0.5.0 · Camino Real
+
+La ubicación del puente, el accidente, la hortelana y su torno son propuestas jugables. Los dos asaltantes no tienen afiliación confirmada. El encuentro no revela la existencia de los Moradores.

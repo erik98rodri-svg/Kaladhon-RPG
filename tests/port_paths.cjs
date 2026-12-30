@@ -3,16 +3,16 @@
 const fs = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const context = vm.createContext({ l:{map_arthanys:{objects:[]}}, E:{} });
-for (const name of ["interiors","harbor","family","wharf","player"]) {
+const context = vm.createContext({ l:{map_arthanys:{objects:[]}}, E:{}, p:{}, m:{} });
+for (const name of ["interiors","harbor","family","wharf","road","player"]) {
   const script=fs.readFileSync("src/"+name+".js","utf8");
   vm.runInContext(script,context,{filename:name+".js"});
 }
-for (const key of ["room_familia","room_almacen","map_gaviota"]) {
+for (const key of ["room_familia","room_almacen","map_gaviota","map_real"]) {
   const map=context.l[key], start=map.objects.find(p=>p.name==="inicio");
   const blocked=(x,y)=>x<0||y<0||x>=map.width||y>=map.height||
     map.solid.has(map.tiles[y*map.width+x])||
-    map.objects.some(o=>["family","dispatch"].includes(o.type)&&o.tx===x&&o.ty===y);
+    map.objects.some(o=>(o.type==="road" && o.row!==undefined || ["family","dispatch"].includes(o.type))&&o.tx===x&&o.ty===y);
   const queue=[[start.tx,start.ty]], visited=new Set();
   for(let i=0;i<queue.length;i++) {
     const [x,y]=queue[i], index=y*map.width+x;
@@ -35,3 +35,26 @@ for (const key of ["room_familia","room_almacen","map_gaviota"]) {
   assert.equal(visited.size,total,key);
   console.log(key,visited.size,"casillas conectadas");
 }
+
+// A cart must close every crossing, including the shoulders. The farm remains accessible.
+const original=context.l.map_real;
+function roadScene(quest,defeated){
+  const scene={map:original};
+  context.prepareRoad(scene,{quest,defeated});
+  return scene.map;
+}
+const closed=roadScene("viaje",[]);
+assert.equal(roadScene("audiencia",[]),original);
+assert.equal(roadScene("viaje",["asalto_real"]),original);
+const blocksRoad=(x,y)=>closed.tiles[y*closed.width+x]!==4||
+  closed.objects.some(o=>o.row!==undefined && o.tx===x && o.ty===y);
+const reached=new Set(), pending=[[2,29]];
+while(pending.length){
+  const [x,y]=pending.pop(), key=x+","+y;
+  if(reached.has(key)||x<0||x>=closed.width||blocksRoad(x,y))continue;
+  reached.add(key);
+  assert(x<48,"Se puede rodear el bloqueo del puente");
+  pending.push([x-1,y],[x+1,y],[x,y-1],[x,y+1]);
+}
+for(const cell of ["45,29","20,11","30,11"])assert(reached.has(cell),cell);
+console.log("Puente cerrado, carretero y huerta accesibles");

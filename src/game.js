@@ -66,7 +66,7 @@ var ar = class {
       ? E[this.state.mapId]
       : `Demo jugable`),
       (J(`objective`).textContent = this.started
-        ? this.state.mapId==="room_familia" && this.state.quest==="correo" ? "Sal por la puerta sur. Busca al correo en la lonja." : T.stages[this.state.quest]
+        ? this.state.mapId==="room_familia" && this.state.quest==="correo" ? "Sal por la puerta sur. Busca al correo en la lonja." : roadGoal(this.state)
         : ``),
       (J(`menuBtn`).hidden = !this.started);
   }
@@ -219,7 +219,8 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if(e.type==="cargo")await handleCargo(this,e);
+      if(e.type==="road")await roadAction(this,e);
+      else if(e.type==="cargo")await handleCargo(this,e);
       else if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))
         await familyAction(this,e);
       else if (e.type === "dispatch") {
@@ -233,8 +234,7 @@ var ar = class {
       else if (e.type === "portRoad") {
         if (t.quest==="correo") await this.say("port_wait");
         else {
-          if(t.quest==="viaje") this.setQuest("audiencia");
-          await this.travel("map_arthanys","desde_puerto");
+          await this.travel("map_real","inicio");
         }
       } else if (e.type === "portal") await this.travel(e.props.to,e.props.spawn);
       else if (e.type === "notice") await this.say(e.props.text);

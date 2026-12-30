@@ -1,6 +1,6 @@
 var H = 82,
   U = {
-    cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
+    road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -42,7 +42,7 @@ var H = 82,
           title: "Cambiar distancia de cámara",
           click: () => {
             this.kZoom = { 1: 1.65, 1.65: 2, 2: 1 }[this.kZoom ?? 1.65];
-            this.cameras.main.setZoom(this.kZoom * (this.map?.id==="map_gaviota"?1.65:2));
+            this.cameras.main.setZoom(this.kZoom * (["map_gaviota","map_real"].includes(this.map?.id)?1.65:2));
             zoom.textContent = this.kZoom + "×";
           },
         },
@@ -56,6 +56,7 @@ var H = 82,
       this.residents=[];
       this.boatMark=this.waitingChild=null;
       this.children.removeAll(!0), this.sprites.clear(), (this.map = l[e]);
+      if(e==="map_real")prepareRoad(this,t);
       if(e==="map_gaviota"){
         this.map={...this.map,objects:this.map.objects.map(point=>({...point}))};
         harborLife(this);
@@ -172,6 +173,9 @@ var H = 82,
         i.setDepth(-2);
         harborLights(this,t.settings.reduceMotion);
       }
+      if(e==="map_real"){
+        i.setDepth(-2);drawRoad(this,t);
+      }
       if(e==="room_almacen"){
         i.setDepth(-2);
         warehouseLight(this,t.settings.reduceMotion);
@@ -206,9 +210,9 @@ var H = 82,
       (this.hero = this.add
         .sprite(0, 0, `roghan`, 0)
         .setOrigin(0.5, 1)
-        .setScale(e==="map_gaviota" ? .57 : e==="room_familia" ? .51 : .43)),
+        .setScale(["map_gaviota","map_real"].includes(e) ? .57 : e==="room_familia" ? .51 : .43)),
         this.cameras.main
-          .setZoom((e==="map_gaviota"?1.65:2) * (this.kZoom ?? 1.65))
+          .setZoom((["map_gaviota","map_real"].includes(e)?1.65:2) * (this.kZoom ?? 1.65))
           .setBounds(0, 0, this.map.width * 16, this.map.height * 16)
           .startFollow(this.hero, !0, 1, 1, 0, 10)
           .setRoundPixels(!0),
@@ -243,7 +247,7 @@ var H = 82,
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          (r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
+          ((r.type==="road" && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||
@@ -365,7 +369,7 @@ var H = 82,
               (e.type !== `gate` || i.quest === `audiencia`),
           )
           .filter(
-            (e) => u(e) < (e.type==="portRoad" ? 45 : e.type === `tower` || e.type === `cave` ? 30 : 23),
+            (e) => u(e) < (e.name==="capital" ? 39 : e.type==="portRoad" ? 45 : e.type === `tower` || e.type === `cave` ? 30 : 23),
           )
           .sort((e,t) => Number(!!e.speed)-Number(!!t.speed) || u(e)-u(t))[0] ?? null),
         r.showPrompt(this.near ? this.near.props?.label ?? U[this.near.type] : null),
@@ -406,11 +410,15 @@ var H = 82,
           .setZoom(2)
           .centerOn(180, 120)
           .setBackgroundColor(`#1a1724`);
-      this.add.image(0, 0, "twilight").setOrigin(0);
-      battleAir(this);
+      if(e.some(f=>f.defId==="bandido")){
+        this.add.image(-565,-319,"calzada").setOrigin(0).setScale(.72);
+      }else{
+        this.add.image(0, 0, "twilight").setOrigin(0);
+        battleAir(this);
+      }
       let i = e.filter((e) => e.side === `ally`),
         a = e.filter((e) => e.side === `enemy`);
-      i.forEach((e, t) => this.addUnit(e, 84 - (t % 2) * 48, 104 + t * 48, 2)),
+      i.forEach((e, t) => this.addUnit(e, 84 - (t % 2) * 48, i.length===1?150:104 + t * 48, 2)),
         a.forEach((e, t) => {
           let n = e.sprite === `morador_grande`;
           this.addUnit(
@@ -439,11 +447,13 @@ var H = 82,
             : r === 2
               ? 1.14
               : 0.93;
+      if(e.sprite==="bandido")r=.69;
       let i = this.add
         .sprite(t, n, hd ? "hd_" + e.sprite : e.sprite, hd ? 0 : 18)
         .setOrigin(0.5, 1)
         .setScale(r)
         .setDepth(n);
+      if(e.uid==="bandido#1")i.setTint(0xb5cff2);
       if (hd && !this.still) {
         const anim = (label, start, count, frameRate, repeat) =>
           i.anims.create({

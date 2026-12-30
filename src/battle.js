@@ -126,6 +126,7 @@ function tr(e, t, n, r, i) {
 function nr(e, t, n) {
   let r = rn(e, `ally`),
     i = r[Math.floor(n() * r.length)].uid;
+  if(t.defId==="bandido")return {type:"attack",target:i};
   if (t.charging) return { type: `skill`, skill: t.charging };
   if (p[t.defId].boss) {
     let e = t.hp < t.maxHp / 2 ? 2 : 3;

@@ -1,4 +1,8 @@
 var u = [
+  ["calzada","@@assets/calzada.png@@"],
+  ["carro","@@assets/carro.png@@"],
+  ["bandido","@@assets/bandido.png@@"],
+  ["hd_bandido","@@assets/hd_bandido.png@@",80,72],
   ["almacen","@@assets/almacen.png@@"],
   ["family_home","@@assets/family_home.png@@"],
   ["mara","@@assets/mara.png@@"],

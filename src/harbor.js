@@ -80,7 +80,7 @@ function buildHarbor() {
 l.map_gaviota=buildHarbor();
 E.map_gaviota="Puerto Gaviota · Rodgar";
 l.map_arthanys.objects.push(
-  roomPoint("portal","volver_puerto",2,14,{label:"Volver a Puerto Gaviota",to:"map_gaviota",spawn:"desde_ciudad"}),
+  roomPoint("portal","volver_puerto",2,14,{label:"Camino Real",to:"map_real",spawn:"desde_capital"}),
   roomPoint("spawn","desde_puerto",3,14)
 );
 function harborLife(scene) {

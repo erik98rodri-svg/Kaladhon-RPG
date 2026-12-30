@@ -58,7 +58,7 @@ Para regenerar las animaciones de exploración ejecuta python tools/people.py co
 
 ## Puerto Gaviota · 0.4.0
 
-Elige **Nueva partida** para comenzar desde cero. Exporta antes cualquier progreso que desees conservar. Continúa por la calle al norte hasta el correo real de verde, marcado con «!». Rodea los puestos por la izquierda para llegar al muelle. Pulsa E en los rombos junto al agua para contemplar las velas. Desde la lonja, avanza al este y sigue el camino hacia el sur. Interactúa con el rombo del sureste para viajar a Arthanys. El rombo del extremo oeste de la plaza permite volver.
+Elige **Nueva partida** para comenzar desde cero. Exporta antes cualquier progreso que desees conservar. Continúa por la calle al norte hasta el correo real de verde, marcado con «!». Rodea los puestos por la izquierda para llegar al muelle. Pulsa E en los rombos junto al agua para contemplar las velas. Desde la lonja, avanza al este y sigue el camino hacia el sur. Interactúa con el rombo del sureste para salir al Camino Real. El rombo del extremo oeste de la plaza permite volver.
 
 La demo permite invitar al guerrero y al hechicero de la plaza tras llegar a la capital. Para seguir solo, evita hablar con ellos. El viaje entre las ciudades es directo hasta que se construya el siguiente nivel.
 
@@ -79,3 +79,11 @@ Desde casa ve al norte, gira al oeste en la lonja y busca la puerta del almacén
 Ejecuta python tests/test_harbor.py -v en la raíz para probar las tres rutas. La nueva zona usa src/wharf.js y assets/almacen.png. Conserva una copia de la partida previa antes de pasar a una versión anterior, que no conoce el mapa del almacén.
 
 La prueba opcional node tests/port_paths.cjs recorre el suelo del puerto, la casa y el almacén usando el movimiento de Roghan y comprueba el alcance de las interacciones.
+
+## 0.5.0 · Camino Real
+
+Tras recibir la convocatoria, sal por el sureste de Puerto Gaviota. La calzada va al este. El sendero del norte lleva a la hortelana y su pozo. Puedes aceptar el encargo antes de llegar al puente o al volver desde la capital.
+
+En el puente, pulsa E junto al carretero. Con Roghan solo, concentra los ataques en un bandido hasta derrotarlo. Cruza hacia el arco de la muralla. Las partidas que ya alcanzaron la capital encontrarán el paso despejado.
+
+Prueba el trayecto con `python tests/test_harbor.py Harbor.test_port -v` y la conectividad con `node tests/port_paths.cjs`. Las versiones anteriores no reconocen map_real.

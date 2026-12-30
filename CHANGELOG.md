@@ -1,5 +1,11 @@
 # Historial
 
+## 0.5.0 · Camino Real
+
+- Calzada entre Puerto Gaviota y Arthanys con granjas y bifurcación.
+- Rescate en el puente, dos bandidos y combate diurno.
+- Encargo opcional Agua para la huerta, con recompensa de 12 monedas.
+
 ## 0.4.2 · La cuenta de la sal
 
 - Prólogo familiar con retratos e indicador de hablante. Se puede omitir.

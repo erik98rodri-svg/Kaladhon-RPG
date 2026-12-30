@@ -62,6 +62,7 @@ function jobList(st) {
   return panelBox(
     "jobs",
     partTitle("Encargos opcionales"),
+    panelBox("detail",partTitle((farmStage(st)===3?"✓ ":"")+"Agua para la huerta"),K("p",{},farmSteps[farmStage(st)])),
     panelBox("detail",partTitle((saltStage(st)===3?"✓ ":"")+"La cuenta de la sal"),K("p",{},saltSteps[saltStage(st)])),
     panelBox("detail",partTitle((boatStage(st)===3?"✓ ":"")+"El primer viaje de Taren"),K("p",{},boatSteps[boatStage(st)])),
     ...Object.entries(jobDefs).map(([id, job]) => {
@@ -171,7 +172,7 @@ function journal(st) {
       panelBox(
         "leaf",
         K("small", {}, st.quest === "completa" ? "FIN DE LA DEMO" : "OBJETIVO ACTUAL"),
-        partTitle(T.stages[st.quest]),
+        partTitle(roadGoal(st)),
         K("hr", {}),
         ...past.slice(0, at).map((x) => K("p", {}, "✓ " + x)),
         at === 2 && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
@@ -207,7 +208,7 @@ function fieldbook(st) {
             {},
             id === "morador_boss"
               ? "El Morador mayor protege la entrada a la atalaya."
-              : C[id].text,
+              : id==="bandido"?"Asaltante del Camino Real. Ataca con una hoja corta. Derriba primero a uno para reducir los golpes que recibes.":C[id].text,
           ),
           K(
             "p",
@@ -233,8 +234,9 @@ function fieldbook(st) {
   ];
 }
 function atlas(st, local) {
-  const home = ["room_familia","map_gaviota","room_almacen"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
+  const home = st.mapId==="map_real"?"Camino Real":["room_familia","map_gaviota","room_almacen"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
   const sites = [
+    ["Camino Real", 24, 25, "Calzada entre Puerto Gaviota y la capital."],
     ["Arthanys", 26, 27, "Capital de Rodgar y sede del rey."],
     ["Rodgar", 36, 42],
     ["Dongar", 62, 45],

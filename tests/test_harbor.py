@@ -130,11 +130,51 @@ class Harbor(GameCase):
         self.page.wait_for_function('__qa.state.quest==="viaje" && !__qa.locked')
         self.assertEqual(self.js(party),[[['roghan',1,{}]],{},0])
         self.approach(60,46,'camino')
-        self.page.wait_for_function('__qa.state.mapId==="map_arthanys" && !__qa.locked')
+        def arrive(key):
+            self.page.wait_for_function('m=>__qa.state.mapId===m && !__qa.locked',arg=key)
+        arrive('map_real')
+        self.assertTrue(self.js('[26,27,28,29,30,31].every(y=>__qa.world.blocked(48,y))'))
+        self.js('Object.assign(__qa.state,{x:336,y:448})')
+        self.snap('cruce50')
+        self.js('Object.assign(__qa.state,{x:720,y:464})')
+        self.snap('carro50')
+        self.approach(45,29,'carretero')
+        self.page.wait_for_function("""()=>{
+            if(__qa.dialog.open)__qa.dialog.advance();
+            return Array.from(document.querySelectorAll('.actions button')).some(b=>b.textContent.includes('Atacar'))
+        }""",polling=250)
+        self.snap('asalto50')
+        self.page.wait_for_function("""()=>{
+            if(__qa.dialog.open)__qa.dialog.advance();
+            else Array.from(document.querySelectorAll('.actions button')).find(b=>/Atacar|Bandido/.test(b.textContent))?.click();
+            return !__qa.locked && __qa.state.defeated.includes('asalto_real')
+        }""",polling=250)
+        self.assertFalse(self.js('__qa.world.blocked(48,29)'))
+        self.assertEqual(self.js('__qa.state.bestiary.bandido.defeated'),2)
+        self.approach(66,28,'capital')
+        arrive('map_arthanys')
         self.assertEqual(self.js('__qa.state.quest'),'audiencia')
-        self.assertEqual(self.js(party),[[['roghan',1,{}]],{},0])
         self.approach(3,14,'volver_puerto')
-        self.page.wait_for_function('__qa.state.mapId==="map_gaviota" && !__qa.locked')
+        arrive('map_real')
+        self.js('Object.assign(__qa.state,{x:368,y:192})')
+        self.snap('granja50')
+        self.approach(20,11,'huerta')
+        self.page.wait_for_function('__qa.dialog.open')
+        while self.js("__qa.dialog.open"):
+            self.js('__qa.dialog.advance()')
+        self.button('Aceptar')
+        arrive('map_real')
+        self.approach(30,11,'pozo')
+        self.talk()
+        self.reload()
+        self.button('Continuar')
+        arrive('map_real')
+        for _ in range(2):
+            self.approach(20,11,'huerta')
+            self.talk()
+            self.assertEqual(self.js('__qa.state.coins'),22)
+        self.approach(1,29,'puerto')
+        arrive('map_gaviota')
 
 if __name__=='__main__':
     unittest.main()

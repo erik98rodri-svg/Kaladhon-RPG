@@ -19,7 +19,7 @@ function populateCity(scene,routes=plazaRoutes) {
 }
 function addResident(scene,obj,row) {
   const sprite=scene.add.sprite(obj.x+8,obj.y+16,"people",16*row)
-    .setOrigin(.5,1).setScale(scene.map.id==="map_gaviota" ? .57 : .45).setDepth(obj.y+16);
+    .setOrigin(.5,1).setScale(["map_real","map_gaviota"].includes(scene.map.id) ? .57 : .45).setDepth(obj.y+16);
   scene.sprites.set(obj.name,sprite);
   scene.residents.push({obj,row,sprite});
 }
