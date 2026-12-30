@@ -1,12 +1,7 @@
-var V = {
-    npc_tharkanar: `temp_tharkanar`,
-    npc_trader: `temp_npc_trader`,
-    npc_guard: `temp_npc_guard`,
-    ally_support: `temp_ally_support`,
-    ally_special: `temp_ally_special`,
-  },
-  H = 82,
+function mapZoom(id){return id==="map_real"?1.38:id==="map_gaviota"?1.65:2}
+var H = 82,
   U = {
+    palace:"Hablar", road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -48,7 +43,7 @@ var V = {
           title: "Cambiar distancia de cámara",
           click: () => {
             this.kZoom = { 1: 1.65, 1.65: 2, 2: 1 }[this.kZoom ?? 1.65];
-            this.cameras.main.setZoom(this.kZoom * 2);
+            this.cameras.main.setZoom(this.kZoom * mapZoom(this.map?.id));
             zoom.textContent = this.kZoom + "×";
           },
         },
@@ -58,7 +53,15 @@ var V = {
     }
     load_(e) {
       let t = this.game_.state;
+      coastAudio(e);
+      this.residents=[];
+      this.boatMark=this.waitingChild=null;
       this.children.removeAll(!0), this.sprites.clear(), (this.map = l[e]);
+      if(e==="map_real")prepareRoad(this,t);
+      if(e==="map_gaviota"){
+        this.map={...this.map,objects:this.map.objects.map(point=>({...point}))};
+        harborLife(this);
+      }
       if (e === "map_arthanys") {
         this.map = {
           ...this.map,
@@ -67,6 +70,7 @@ var V = {
             { type: "fig", name: "plaza_fig", tx: 11, ty: 13, x: 176, y: 208 },
           ],
         };
+        populateCity(this);
         this.sprites.set(
           "plaza_fig",
           this.add
@@ -89,7 +93,11 @@ var V = {
       );
       for (let e of this.map.objects) {
         let n = e.y + 16;
-        if (e.type === `decor`)
+        if(e.type==="family")showFamily(this,e,e.name==="taren");
+        else if(e.type==="dispatch"){
+          addResident(this,e,8);
+          if(t.quest==="correo")this.mailMark=this.add.text(e.x+8,e.y-30,"!",{font:"bold 12px Georgia",color:"#ffdc73",backgroundColor:"#462434",padding:{x:3,y:0}}).setOrigin(.5).setDepth(602);
+        } else if (e.type === `decor`)
           this.add
             .image(e.x, e.y, e.name)
             .setScale(.5)
@@ -99,19 +107,9 @@ var V = {
           e.type === `npc` ||
           (e.type === `ally` && !t.flags.includes(`joined_${e.name}`))
         )
-          this.sprites.set(
-            e.name,
-            this.add
-              .sprite(
-                e.x + 8,
-                n,
-                e.name === "npc_tharkanar" ? "kingHD" : V[e.name],
-                0,
-              )
-              .setScale(e.type === "npc" ? 0.58 : 1)
-              .setOrigin(0.5, 1)
-              .setDepth(n),
-          );
+          addResident(this,e,residentRows[e.name]);
+        else if (e.row !== undefined || e.name in residentRows && (e.type==="notice" || e.type==="palace"))
+          addResident(this,e,e.row ?? residentRows[e.name]);
         else if (e.type === `chest`)
           this.sprites.set(
             e.name,
@@ -172,6 +170,37 @@ var V = {
         this.add.image(0, 0, "cityHD").setOrigin(0).setScale(0.5).setDepth(-1);
         this.add.image(0,384,"outskirts").setOrigin(0).setScale(.5).setDepth(-1);
       }
+      if(e==="map_gaviota"){
+        i.setDepth(-2);
+        harborLights(this,t.settings.reduceMotion);
+      }
+      if(e==="map_real"){
+        i.setDepth(-2);drawRoad(this,t);
+      }
+      if(e==="room_almacen"){
+        i.setDepth(-2);
+        warehouseLight(this,t.settings.reduceMotion);
+      } else if(e==="room_familia"){
+        i.setDepth(-2);
+        dressHome(this,t);
+      } else if (this.map.room) {
+        i.setDepth(-2);
+        this.add.image(0,0,e).setOrigin(0).setScale(.5).setDepth(-1);
+        if(this.map.castle)palaceLights(this,t.settings.reduceMotion);
+        else for (const x of [104,168]) {
+          const glow = this.add.circle(x,45,13,0xffbd59,.14);
+          if (!t.settings.reduceMotion)
+            this.tweens.add({targets:glow,alpha:.04,duration:410+x,yoyo:true,repeat:-1});
+        }
+      }
+      for (const door of this.map.objects.filter(o=>["portal","portRoad","ship"].includes(o.type))) {
+        const x = door.x+8, y = door.y+12;
+        this.add.circle(x,y,7,0x382334,.86).setDepth(600);
+        this.add.polygon(x,y,[0,4,4,0,8,4,4,8],0xffda80).setDepth(601);
+      }
+      this.saltMark=null;
+      saltMarker(this,t);
+      markBoatGoal(this,t);
       this.kShadow = this.add.ellipse(0, 0, 15, 5, 0x15132b, 0.42);
       for (const obj of this.map.objects)
         if (obj.type === "campfire") {
@@ -183,9 +212,9 @@ var V = {
       (this.hero = this.add
         .sprite(0, 0, `roghan`, 0)
         .setOrigin(0.5, 1)
-        .setScale(0.43)),
+        .setScale(e==="map_real" ? .68 : e==="map_gaviota" ? .57 : e==="room_familia" ? .51 : .43)),
         this.cameras.main
-          .setZoom(2 * (this.kZoom ?? 1.65))
+          .setZoom(mapZoom(e) * (this.kZoom ?? 1.65))
           .setBounds(0, 0, this.map.width * 16, this.map.height * 16)
           .startFollow(this.hero, !0, 1, 1, 0, 10)
           .setRoundPixels(!0),
@@ -220,7 +249,7 @@ var V = {
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          (r.type === "fig" ||
+          ((["road","palace"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||
@@ -305,6 +334,7 @@ var V = {
         (this.walk = 0), this.draw();
         return;
       }
+      updateResidents(this,n,e,i);
       i.playSeconds += n;
       let o = +r.input.held.has(`right`) - r.input.held.has(`left`),
         s = +r.input.held.has(`down`) - r.input.held.has(`up`);
@@ -341,10 +371,10 @@ var V = {
               (e.type !== `gate` || i.quest === `audiencia`),
           )
           .filter(
-            (e) => u(e) < (e.type === `tower` || e.type === `cave` ? 30 : 23),
+            (e) => u(e) < (e.name==="capital" ? 39 : e.type==="portRoad" ? 45 : e.type === `tower` || e.type === `cave` ? 30 : 23),
           )
-          .sort((e, t) => u(e) - u(t))[0] ?? null),
-        r.showPrompt(this.near ? U[this.near.type] : null),
+          .sort((e,t) => Number(!!e.speed)-Number(!!t.speed) || u(e)-u(t))[0] ?? null),
+        r.showPrompt(this.near ? this.near.props?.label ?? U[this.near.type] : null),
         (this.grace = Math.max(0, this.grace - n));
       let f = this.map.objects.find(
         (e) =>
@@ -382,11 +412,15 @@ var V = {
           .setZoom(2)
           .centerOn(180, 120)
           .setBackgroundColor(`#1a1724`);
-      this.add.image(0, 0, "twilight").setOrigin(0);
-      battleAir(this);
+      if(e.some(f=>f.defId==="bandido")){
+        this.add.image(-565,-319,"calzada").setOrigin(0).setScale(.72);
+      }else{
+        this.add.image(0, 0, "twilight").setOrigin(0);
+        battleAir(this);
+      }
       let i = e.filter((e) => e.side === `ally`),
         a = e.filter((e) => e.side === `enemy`);
-      i.forEach((e, t) => this.addUnit(e, 84 - (t % 2) * 48, 104 + t * 48, 2)),
+      i.forEach((e, t) => this.addUnit(e, 84 - (t % 2) * 48, i.length===1?150:104 + t * 48, 2)),
         a.forEach((e, t) => {
           let n = e.sprite === `morador_grande`;
           this.addUnit(
@@ -415,11 +449,13 @@ var V = {
             : r === 2
               ? 1.14
               : 0.93;
+      if(e.sprite==="bandido")r=.69;
       let i = this.add
         .sprite(t, n, hd ? "hd_" + e.sprite : e.sprite, hd ? 0 : 18)
         .setOrigin(0.5, 1)
         .setScale(r)
         .setDepth(n);
+      if(e.uid==="bandido#1")i.setTint(0xb5cff2);
       if (hd && !this.still) {
         const anim = (label, start, count, frameRate, repeat) =>
           i.anims.create({

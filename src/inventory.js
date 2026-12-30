@@ -63,7 +63,7 @@ function fullSprite(id) {
 }
 function dialogueArt(el, who) {
   el.querySelector(".speaker")?.remove();
-  const key = who?.includes("Tharkanar")
+  const key = who==="Taren" ? "taren" : who==="Mara" ? "mara" : who==="Roghan" ? "roghan" : who?.includes("Tharkanar")
     ? "kingHD"
     : who?.includes("Guardia")
       ? "temp_npc_guard"
@@ -75,7 +75,7 @@ function dialogueArt(el, who) {
   const image = K("img", {
     src,
     alt: "",
-    style: "height:100%;width:auto;max-width:none",
+    style: key==="roghan" ? "height:1100%;width:auto;max-width:none" : "height:100%;width:auto;max-width:none",
   });
   el.prepend(panelBox("speaker", image));
 }

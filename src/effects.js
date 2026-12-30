@@ -412,6 +412,7 @@ function kBars(e, n) {
   );
 }
 const rosterFaces = {
+  bandido:"@@assets/bandido.png@@",
   temp_ally_special: "@@assets/temp_ally_special_face.png@@",
   temp_ally_support: "@@assets/temp_ally_support_face.png@@",
   morador: "@@assets/morador_face.png@@",

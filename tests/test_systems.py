@@ -44,6 +44,7 @@ class GameCase(unittest.TestCase):
         self.context = self.browser.new_context(accept_downloads=True)
         self.page = self.context.new_page()
         self.page.set_default_timeout(16000)
+        self.page.set_default_navigation_timeout(60000)
         self.errors = []
         self.page.on('pageerror', lambda e: self.errors.append(str(e)))
         self.page.route('https://**', lambda r: r.abort())
@@ -157,7 +158,7 @@ class ExportImport(GameCase):
         self.page.get_by_role('tab', name='Partida').click()
         self.import_file(self.save_file(coins=99))
         self.button('Cancelar')
-        self.assertEqual(self.js('__qa.state.coins'), 30)
+        self.assertEqual(self.js('__qa.state.coins'), 0)
         self.import_file(self.save_file(coins=99))
         self.page.get_by_role('alertdialog').get_by_role('button', name='Importar').click()
         self.page.wait_for_function('__qa.state.coins===99')
@@ -258,7 +259,8 @@ class Collisions(GameCase):
 
     def test_walking_stops_at_npc(self):
         self.new_game()
-        king = self.js('__t.maps.map_arthanys.objects.find(o=>o.name==="npc_tharkanar")')
+        self.js('async()=>{__qa.state.quest="audiencia";await __qa.travel("map_arthanys","inicio")}')
+        king = self.js('__t.maps.map_arthanys.objects.find(o=>o.name==="palace_watch")')
         self.js('k=>{__qa.state.x=k.x;__qa.state.y=k.y+40}', king)
         self.page.keyboard.down('w')
         self.page.wait_for_timeout(1500)
@@ -301,9 +303,9 @@ class CombatEnd(GameCase):
         text = self.finish_dialog()
         self.assert_back_in_world()
         self.assertIn('Obtienes 9 monedas', text)
-        self.assertEqual(self.js('__qa.state.coins'), 39)
+        self.assertEqual(self.js('__qa.state.coins'), 9)
         self.assertEqual(self.js('__qa.state.defeated'), ['enc_1'])
-        self.assertEqual(self.js('__qa.state.party.map(m=>m.level)'), [2, 2, 2])
+        self.assertEqual(self.js('__qa.state.party.map(m=>m.level)'), [2])
         self.assertEqual(self.js('__qa.state.bestiary.morador'), {'seen': 1, 'defeated': 1})
 
     def test_retreat_gives_nothing(self):
@@ -311,7 +313,7 @@ class CombatEnd(GameCase):
         self.fight()
         self.action('Retirada')
         self.assert_back_in_world()
-        self.assertEqual(self.js('[__qa.state.coins,__qa.state.defeated,__qa.state.party[0].xp]'), [30, [], 0])
+        self.assertEqual(self.js('[__qa.state.coins,__qa.state.defeated,__qa.state.party[0].xp]'), [0, [], 0])
 
     def test_defeat_returns_to_autosave(self):
         self.prepare()
@@ -327,7 +329,7 @@ class CombatEnd(GameCase):
             self.page.wait_for_timeout(400)
         self.assertIn('El grupo ha caído', self.finish_dialog())
         self.assert_back_in_world()
-        self.assertEqual(self.js('__qa.state.coins'), 30)
+        self.assertEqual(self.js('__qa.state.coins'), 0)
         self.assertEqual(self.js('__qa.state.defeated'), [])
 
     def test_boss_cannot_be_fled(self):

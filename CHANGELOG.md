@@ -1,5 +1,60 @@
 # Historial
 
+## 0.6.1 · Las alas del castillo
+
+- Puertas laterales en el vestíbulo hacia la enfermería y el jardín medicinal.
+- Encargo opcional Un respiro para la ronda, con pistas, diario y recompensa de 18 monedas.
+- Tharkanar I recupera su sprite animado a escala de los demás habitantes.
+
+## 0.6.0 · Castillo de Arthanys
+
+- Vestíbulo, salón real, cocina, galería de armas y cámara del consejo.
+- Guardia en la plaza y audiencia con Tharkanar I en el trono. Caldo reparador, conversaciones y objetos examinables.
+
+## 0.5.1 · La convocatoria
+
+- Control de la guardia en la puerta de Arthanys. Parte del asalto en la taberna y registro del fin del permiso en el archivo.
+- Flecha de madera compartida con el puerto. Encuadre más amplio del Camino Real y escala compensada de personajes.
+
+## 0.5.0 · Camino Real
+
+- Calzada entre Puerto Gaviota y Arthanys con granjas y bifurcación.
+- Rescate en el puente, dos bandidos y combate diurno.
+- Encargo opcional Agua para la huerta, con recompensa de 12 monedas.
+
+## 0.4.2 · La cuenta de la sal
+
+- Prólogo familiar con retratos e indicador de hablante. Se puede omitir.
+- Almacén al oeste, comerciantes y encargo opcional de 15 monedas. La lonja vende provisiones.
+- Nuevos habitantes y señales, espuma en la rampa y pasos ampliados. El correo pierde su marca tras entregar la convocatoria.
+
+## 0.4.1 · El primer viaje de Taren
+
+- Casa familiar, Mara y Taren. Encargo opcional con botadura y estado persistente.
+- Ajustes de escala, límites visibles, calles ampliadas, oleaje y ambiente de hogar.
+
+## 0.4.0 · Puerto Gaviota
+
+- Inicio en solitario a nivel 1 con inventario y equipo vacíos y cero monedas. Continuar conserva el grupo guardado.
+- Muelle con tres vistas de los mercantes de Arthanys, seis habitantes, mercado, convocatoria y viaje de ida y vuelta.
+- Actualización del diario, el atlas y las pruebas.
+
+## 0.3.2 · Habitantes de Arthanys
+
+- Doce personajes de exploración comparten proporciones y sombreado. Cinco vecinos humanos recorren las calles, se detienen cerca de Roghan y tienen diálogo propio.
+- Los vecinos respetan las pausas y el ajuste de movimiento reducido. No cambian los guardados.
+
+## 0.3.1 · Vida en Arthanys
+
+- Taberna junto a la higuera con un guardia real lagarto y un viajero humano. Vivienda al oeste del castillo.
+- Cinco interiores sin alfombras, con suelos de tablas y mobiliario propio. La tienda conserva el identificador de la lonja.
+
+## 0.3.0 · Interiores de Arthanys
+
+- Posada, lonja y archivo con servicios, notas, marcadores de entrada y regreso a la ciudad.
+- Autoguardado al cruzar el umbral y validación de posiciones interiores.
+- Prueba de recorrido y recuperación en los tres mapas.
+
 ## 0.2.1 · Base técnica
 
 - Importar una partida desde la pantalla de título pide confirmación cuando hay un autoguardado, también si no se puede leer.

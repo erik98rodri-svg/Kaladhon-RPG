@@ -62,6 +62,10 @@ function jobList(st) {
   return panelBox(
     "jobs",
     partTitle("Encargos opcionales"),
+    panelBox("detail",partTitle((gardenStage(st)===3?"✓ ":"")+"Un respiro para la ronda"),K("p",{},gardenSteps[gardenStage(st)])),
+    panelBox("detail",partTitle((farmStage(st)===3?"✓ ":"")+"Agua para la huerta"),K("p",{},farmSteps[farmStage(st)])),
+    panelBox("detail",partTitle((saltStage(st)===3?"✓ ":"")+"La cuenta de la sal"),K("p",{},saltSteps[saltStage(st)])),
+    panelBox("detail",partTitle((boatStage(st)===3?"✓ ":"")+"El primer viaje de Taren"),K("p",{},boatSteps[boatStage(st)])),
     ...Object.entries(jobDefs).map(([id, job]) => {
       const x = jobProgress(st, id);
       return panelBox(
@@ -142,6 +146,8 @@ function journal(st) {
   const keys = Object.keys(T.stages),
     at = keys.indexOf(st.quest);
   const past = [
+    "Recibí la convocatoria en la lonja.",
+    "Llegué a Arthanys.",
     "El rey nos convocó en Arthanys.",
     "Abandonamos la ciudad por el sur.",
     "Llegamos a la atalaya de Dongar.",
@@ -157,20 +163,22 @@ function journal(st) {
         K(
           "p",
           {},
-          at
+          at > 2
             ? "Durante las Guerras de Poder se perdió una reliquia elemental. El rey cree que puede estar en una atalaya de las antiguas Órdenes de Druidas."
-            : "Me han llamado al castillo. El guerrero y el hechicero vienen conmigo.",
+            : !at ? "Un correo de palacio pregunta por mí en la lonja." : "Tharkanar I ha interrumpido mi permiso. Debo presentarme en el castillo.",
         ),
         K("hr", {}),
         K("i", {}, E[st.mapId]),
       ),
       panelBox(
         "leaf",
-        K("small", {}, at === 4 ? "FIN DE LA DEMO" : "OBJETIVO ACTUAL"),
-        partTitle(T.stages[st.quest]),
+        K("small", {}, st.quest === "completa" ? "FIN DE LA DEMO" : "OBJETIVO ACTUAL"),
+        partTitle(roadGoal(st)),
         K("hr", {}),
         ...past.slice(0, at).map((x) => K("p", {}, "✓ " + x)),
-        !at && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
+        at===2 && st.flags.includes("bridge_report") && K("p",{},"✓ El parte del puente"),
+        at===2 && st.flags.includes("royal_roll") && K("p",{},"✓ El fin del permiso"),
+        at === 2 && !audienceStep(st) && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
       ),
     ),
   ];
@@ -203,7 +211,7 @@ function fieldbook(st) {
             {},
             id === "morador_boss"
               ? "El Morador mayor protege la entrada a la atalaya."
-              : C[id].text,
+              : id==="bandido"?"Asaltante del Camino Real. Ataca con una hoja corta. Derriba primero a uno para reducir los golpes que recibes.":C[id].text,
           ),
           K(
             "p",
@@ -229,9 +237,10 @@ function fieldbook(st) {
   ];
 }
 function atlas(st, local) {
-  const home = st.mapId === "map_arthanys" ? "Arthanys" : "Dongar";
+  const home = st.mapId==="map_real"?"Camino Real":["room_familia","map_gaviota","room_almacen"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
   const sites = [
-    ["Arthanys", 26, 27, "Capital de Rodgar. Aquí comienza la misión."],
+    ["Camino Real", 24, 25, "Calzada entre Puerto Gaviota y la capital."],
+    ["Arthanys", 26, 27, "Capital de Rodgar y sede del rey."],
     ["Rodgar", 36, 42],
     ["Dongar", 62, 45],
     ["Stongar", 56, 69],

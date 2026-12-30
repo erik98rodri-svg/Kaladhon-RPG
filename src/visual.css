@@ -177,3 +177,11 @@ button {
     radial-gradient(ellipse at 50% 45%, transparent 46%, #10163055 100%),
     linear-gradient(125deg, #ffc96719, transparent 50%, #1e2b501c);
 }
+
+.dialog .skipScene {
+  grid-area: 3 / 2;
+  justify-self: start;
+  padding: 2px 9px;
+  color: #e0cba9;
+}
+.dialog:has(.skipScene) .next {grid-area:3 / 2}

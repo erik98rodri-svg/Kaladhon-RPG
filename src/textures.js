@@ -1,4 +1,32 @@
 var u = [
+  ["room_enfermeria","@@assets/room_enfermeria.png@@"],
+  ["room_jardin","@@assets/room_jardin.png@@"],
+  ["room_vestibulo","@@assets/room_vestibulo.png@@"],
+  ["room_cocina","@@assets/room_cocina.png@@"],
+  ["room_trono","@@assets/room_trono.png@@"],
+  ["room_galeria","@@assets/room_galeria.png@@"],
+  ["room_consejo","@@assets/room_consejo.png@@"],
+
+  ["calzada","@@assets/calzada.png@@"],
+  ["carro","@@assets/carro.png@@"],
+  ["bandido","@@assets/bandido.png@@"],
+  ["hd_bandido","@@assets/hd_bandido.png@@",80,72],
+  ["almacen","@@assets/almacen.png@@"],
+  ["family_home","@@assets/family_home.png@@"],
+  ["mara","@@assets/mara.png@@"],
+  ["taren","@@assets/taren.png@@"],
+
+  ["puerto","@@assets/puerto.png@@"],
+  ["people", "@@assets/people.png@@",48,64],
+  ["room_casa", "@@assets/room_casa.png@@"],
+  ["room_taberna", "@@assets/room_taberna.png@@"],
+  ["royal_lizard", "@@assets/royal_lizard.png@@"],
+  ["tavern_guest", "@@assets/tavern_guest.png@@"],
+
+  ["room_posada", "@@assets/room_posada.png@@"],
+  ["room_archivo", "@@assets/room_archivo.png@@"],
+  ["room_lonja", "@@assets/room_lonja.png@@"],
+
   ["outskirts","@@assets/outskirts.png@@"],
   ["orchard", "@@assets/orchard.png@@", 96, 96],
   ["wares", "@@assets/wares.png@@", 32, 40],

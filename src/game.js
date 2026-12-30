@@ -66,7 +66,7 @@ var ar = class {
       ? E[this.state.mapId]
       : `Demo jugable`),
       (J(`objective`).textContent = this.started
-        ? T.stages[this.state.quest]
+        ? this.state.mapId==="room_familia" && this.state.quest==="correo" ? "Sal por la puerta sur. Busca al correo en la lonja." : roadGoal(this.state)
         : ``),
       (J(`menuBtn`).hidden = !this.started);
   }
@@ -95,6 +95,7 @@ var ar = class {
     this.showPrompt(null), await this.dialog.show(y[e]);
   }
   async title() {
+    coastAudio(null);
     (this.locked = !0),
       (this.started = !1),
       this.refreshHud(),
@@ -125,7 +126,7 @@ var ar = class {
       a = K(
         `div`,
         { class: this.state.settings.reduceMotion ? "title still" : "title" },
-        K(`p`, { class: `kicker` }, `CORVADAN  ·  DEMO`),
+        K(`p`, { class: `kicker` }, `PUERTO GAVIOTA  ·  DEMO`),
         K(`h1`, {}, `Kaladhon`),
         K(`p`, { class: `sub` }, `La reliquia desaparecida`),
         K(
@@ -174,11 +175,6 @@ var ar = class {
     (this.state.mapId = e), (this.state.x = n.x), (this.state.y = n.y);
   }
   start(e) {
-    for (const id of ["ally_special", "ally_support"]) {
-      if (!e.party.some((member) => member.id === id))
-        e.party.push(N(id, e.party[0].level));
-      if (!e.flags.includes("joined_" + id)) e.flags.push("joined_" + id);
-    }
     (this.state = e),
       (this.started = !0),
       J(`overlay`).replaceChildren(),
@@ -194,10 +190,12 @@ var ar = class {
   async newRun() {
     let e = L(0, 0, this.state.settings);
     (this.state = e),
-      this.spawn(`map_arthanys`, `inicio`),
+      (e.quest="correo"),
+      e.codex.push("puerto_gaviota"),
+      this.spawn("room_familia","inicio"),
       this.start(e),
       (this.locked = !0),
-      await this.say(`intro`),
+      await familyOpening(this),
       await this.autosave(),
       (this.locked = !1);
   }
@@ -221,7 +219,34 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if (e.name === `npc_tharkanar`)
+      if(audienceStep(t) && ["palace_watch","npc_tharkanar","royal_lizard","archivo_service"].includes(e.name))
+        await audienceAction(this,e);
+      else if(e.type==="palace" && e.name!=="npc_tharkanar")await visitPalace(this,e.name);
+      else if(e.type==="road")await roadAction(this,e);
+      else if(e.type==="cargo")await handleCargo(this,e);
+      else if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))
+        await familyAction(this,e);
+      else if (e.type === "dispatch") {
+        await this.say(t.quest==="correo"?"port_order":"port_again");
+        if(t.quest==="correo") {
+          this.setQuest("viaje");
+          this.world.mailMark?.destroy();
+          await this.autosave();
+        }
+      } else if (e.type === "ship") await inspectFleet(this,e);
+      else if (e.type === "portRoad") {
+        if (t.quest==="correo") await this.say("port_wait");
+        else {
+          await this.travel("map_real","inicio");
+        }
+      } else if (e.type === "portal") await this.travel(e.props.to,e.props.spawn);
+      else if (e.type === "notice") await this.say(e.props.text);
+      else if (e.type === "ledger") {
+        await this.say("city_register");
+        this.unlock("puerto_gaviota");
+        await this.autosave();
+      } else if (e.type === "counter") await this.shop();
+      else if (e.name === `npc_tharkanar`)
         t.quest === `audiencia`
           ? (await this.say(`king_quest`),
             this.unlock(`tharkanar`, `guerras`, `druidas`),
@@ -240,7 +265,7 @@ var ar = class {
           t.flags.push(`joined_${e.name}`),
           t.party.push(N(e.name, t.party[0].level)),
           this.world.remove(e.name),
-          Z(`${f[e.name].name} se une al grupo.`);
+          Z(`${f[e.name].name} se une al grupo.`), await this.autosave();
       else if (e.type === `chest`) {
         let n = ie(t, e.name, e.props.loot);
         n
@@ -252,7 +277,7 @@ var ar = class {
         await this.say(e.props.text),
           e.props.text === `sign_road` && this.unlock(`puerto_gaviota`);
       else if (e.type === `cave`) await this.say(`sign_cave`);
-      else if (e.type === `campfire`)
+      else if (e.type === `campfire` || e.type === "bed")
         soundFx("heal"),
           t.party.forEach(P),
           await this.autosave(),

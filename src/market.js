@@ -5,9 +5,10 @@ function sellOne(state, id) {
   state.coins += resale[id];
   return true;
 }
-function openMarket(game) {
+function openMarket(game,port=false) {
+ const shopName=port?"Provisiones de la lonja":"Mercado de Arthanys";
  return new Promise(resolve=>{
-  const st=game.state, overlay=K("div",{class:"modal",role:"dialog","aria-label":"Mercado de Arthanys"});
+  const st=game.state, overlay=K("div",{class:"modal",role:"dialog","aria-label":shopName});
   let selling=false, busy=false;
   const list=K("div",{class:"scroll offers"});
   const wallet=K("strong",{}),notice=K("div",{role:"status",class:"marketNote"});
@@ -18,8 +19,8 @@ function openMarket(game) {
     overlay.remove();await offerJob(game,"fruit");resolve();
   });
   const portrait=K("img",{src:u.find(a=>a[0]==="temp_npc_trader")[1],alt:""});
-  const heading=panelBox("row",portrait,panelBox("",partTitle("Mercado de Arthanys"),wallet),leave);
-  overlay.append(panelBox("card market",heading,panelBox("row",buy,sell),list,notice,job));
+  const heading=panelBox("row",portrait,panelBox("",partTitle(shopName),wallet),leave);
+  overlay.append(panelBox("card market",heading,panelBox("row",buy,sell),list,notice,port?null:job));
   J("overlay").append(overlay);
   function switchMode(mode){
     if(busy)return;
@@ -41,7 +42,7 @@ function openMarket(game) {
   function render(msg){
     wallet.textContent=st.coins+" monedas";
     buy.setAttribute("aria-pressed",!selling);sell.setAttribute("aria-pressed",selling);
-    const ids=selling?Object.keys(resale).filter(id=>st.inventory[id]>0):g;
+    const ids=selling?Object.keys(resale).filter(id=>st.inventory[id]>0):port?["pocion","infusion","tonico"]:g;
     const offset=list.scrollTop;
     list.replaceChildren(...ids.map(id=>{
       const item=h[id],qty=st.inventory[id]||0,price=selling?resale[id]:item.price;

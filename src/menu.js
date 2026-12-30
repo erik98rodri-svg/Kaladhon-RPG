@@ -180,6 +180,10 @@ var lt = [
                 : `#6fa05a`),
             r.fillRect(n * 4, e * 4, 4, 4));
       return (
+        t.objects.filter(o => o.type === "portal").forEach(o => {
+          r.fillStyle = "#71f4ec";
+          r.fillRect(o.tx*4,o.ty*4,4,4);
+        }),
         (r.fillStyle = `#ffd35c`),
         r.fillRect(Math.floor(e.x / 16) * 4, Math.floor(e.y / 16) * 4, 5, 5),
         atlas(e, n)

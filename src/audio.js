@@ -77,3 +77,28 @@ function soundOptions() {
   );
 }
 
+
+// Surf made from filtered noise. Uses the same gain and mute as other effects.
+let surfStop;
+function coastAudio(map){
+  surfStop?.();
+  surfStop=null;
+  if(!fxContext || !["map_gaviota","room_familia","room_almacen"].includes(map))return;
+  const ctx=fxContext,home=["room_familia","room_almacen"].includes(map), wave=ctx.createBufferSource();
+  const buffer=ctx.createBuffer(1,ctx.sampleRate*5,ctx.sampleRate);
+  const channel=buffer.getChannelData(0);
+  for(let i=0;i<channel.length;i++)channel[i]=Math.random()*2-1;
+  const filter=ctx.createBiquadFilter(), level=ctx.createGain();
+  filter.type="lowpass";
+  filter.frequency.value=home?480:1700;
+  level.gain.value=home ? .05 : .11;
+  wave.buffer=buffer;
+  wave.loop=true;
+  const swell=ctx.createOscillator(),depth=ctx.createGain();
+  swell.frequency.value=.155;
+  depth.gain.value=level.gain.value*.78;
+  swell.connect(depth).connect(level.gain);
+  wave.connect(filter).connect(level).connect(fxBus);
+  swell.start();wave.start();
+  surfStop=()=>{swell.stop();wave.stop();level.disconnect();};
+}
