@@ -1,5 +1,10 @@
 # Historial
 
+## 0.3.1 · Vida en Arthanys
+
+- Taberna junto a la higuera con un guardia real lagarto y un viajero humano. Vivienda al oeste del castillo.
+- Cinco interiores sin alfombras, con suelos de tablas y mobiliario propio. La tienda conserva el identificador de la lonja.
+
 ## 0.3.0 · Interiores de Arthanys
 
 - Posada, lonja y archivo con servicios, notas, marcadores de entrada y regreso a la ciudad.

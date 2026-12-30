@@ -1,4 +1,9 @@
 var u = [
+  ["room_casa", "@@assets/room_casa.png@@"],
+  ["room_taberna", "@@assets/room_taberna.png@@"],
+  ["royal_lizard", "@@assets/royal_lizard.png@@"],
+  ["tavern_guest", "@@assets/tavern_guest.png@@"],
+
   ["room_posada", "@@assets/room_posada.png@@"],
   ["room_archivo", "@@assets/room_archivo.png@@"],
   ["room_lonja", "@@assets/room_lonja.png@@"],

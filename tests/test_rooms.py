@@ -17,7 +17,7 @@ class CityRooms(GameCase):
     def test_roundtrip(self):
         self.page.set_default_timeout(60000)
         self.new_game()
-        for room in ('posada','archivo','lonja'):
+        for room in ('taberna','casa','posada','archivo','lonja'):
             self.approach(room)
             self.page.wait_for_function(f'__qa.state.mapId==="room_{room}" && !__qa.locked')
             self.assertTrue(self.js("""()=>{const s=__qa.state;
@@ -32,6 +32,13 @@ class CityRooms(GameCase):
                 self.js('__qa.state.y=96')
                 self.page.wait_for_timeout(800)
                 self.page.screenshot(path='/tmp/'+room+'.png')
+            if room=='taberna':
+                for guest in ('royal_lizard','tavern_guest'):
+                    self.approach(guest)
+                    self.page.wait_for_selector('.dialog')
+                    while self.js('__qa.dialog.open'):
+                        self.js('__qa.dialog.advance()')
+                    self.page.wait_for_function('!__qa.locked')
             self.approach(room+'_note')
             self.page.wait_for_selector('.dialog')
             while self.js('__qa.dialog.open'):
@@ -42,11 +49,12 @@ class CityRooms(GameCase):
             self.approach(room+'_service')
             if room=='lonja':
                 self.button('Salir')
-            if room=='archivo':
+            if room in ('archivo','casa','taberna'):
                 self.page.wait_for_selector('.dialog')
                 while self.js('__qa.dialog.open'):
                     self.js('__qa.dialog.advance()')
-                self.page.wait_for_function('__qa.state.codex.includes("puerto_gaviota")')
+                if room=='archivo':
+                    self.page.wait_for_function('__qa.state.codex.includes("puerto_gaviota")')
             if room=='posada':
                 self.page.wait_for_function('__qa.state.party[0].hp>1')
             self.page.wait_for_function('!__qa.locked')

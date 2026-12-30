@@ -176,6 +176,14 @@ var V = {
       if (this.map.room) {
         i.setDepth(-2);
         this.add.image(0,0,e).setOrigin(0).setScale(.5).setDepth(-1);
+        if (e === "room_taberna") {
+          for (const guest of this.map.objects.filter(o=>o.name==="royal_lizard" || o.name==="tavern_guest")) {
+            const sprite=this.add.image(guest.x+8,guest.y+16,guest.name)
+              .setOrigin(.5,1).setDepth(guest.y+16);
+            if (!t.settings.reduceMotion)
+              this.tweens.add({targets:sprite,scaleY:.96,yoyo:true,repeat:-1,duration:900+guest.x});
+          }
+        }
         for (const x of [104,168]) {
           const glow = this.add.circle(x,45,13,0xffbd59,.14);
           if (!t.settings.reduceMotion)

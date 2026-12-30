@@ -42,9 +42,9 @@ Usa main como referencia estable. Para cada cambio crea una rama desde la últim
 
 El mapa de Corvadan es esquemático. Los precios de reventa y los encargos son propuestas para la demo. El arte del mapa, el sonido y las reglas de combate pueden seguir evolucionando sin cambiar el formato de las partidas.
 
-## Interiores de Arthanys · 0.3.0
+## Interiores de Arthanys · 0.3.1
 
-Desde la hoguera avanza a la izquierda hacia la casa de tejado azul al norte de la calle (posada). Al este, frente al mercado, está la lonja de tejado rojo. El archivo queda al noreste, a la derecha del castillo. Busca los rombos dorados y pulsa E, espacio o el control de interacción. Dentro, usa el mueble de la izquierda y examina las notas a la derecha. Sal por el rombo del sur.
+Desde la hoguera avanza a la izquierda hacia la casa de tejado azul al norte de la calle (posada). Al este, frente al mercado, está la tienda de tejado rojo. La taberna está junto a la higuera, al este de la posada. Habla con los dos clientes junto a las mesas. Hay una vivienda al oeste del castillo. El archivo queda al noreste, a la derecha del castillo. Busca los rombos dorados y pulsa E, espacio o el control de interacción. Dentro, usa el mueble de la izquierda y examina las notas a la derecha. Sal por el rombo del sur.
 
 Se conservan los guardados de 0.2.1. Si quieres regresar a esa versión, guarda y exporta en el exterior antes de cambiar de HTML. Las versiones anteriores desconocen los interiores.
 

@@ -12,3 +12,7 @@ Nada de este archivo es canon mientras el creador no lo apruebe.
 ## Interiores de la demo · Propuesta
 
 La ubicación de los tres servicios, el libro de huéspedes y el albarán son ambientación provisional. P-04 sigue pendiente.
+
+## Vida en Arthanys
+
+El creador identifica a los hombres lagarto como guerreros de la guardia real. Las conversaciones de la taberna y las notas domésticas son propuestas de ambientación para la demo.
