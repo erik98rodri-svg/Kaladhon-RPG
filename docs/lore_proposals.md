@@ -36,3 +36,7 @@ Las frases del prólogo, la cuenta de los seis sacos y los oficios de los vecino
 ## 0.5.0 · Camino Real
 
 La ubicación del puente, el accidente, la hortelana y su torno son propuestas jugables. Los dos asaltantes no tienen afiliación confirmada. El encuentro no revela la existencia de los Moradores.
+
+## 0.5.1 · La convocatoria
+
+Son propuestas para la demo el rango de capitán del guardia de la taberna, el parte del puente y el trámite del permiso en el archivo. El sello es narrativo y no ocupa una ranura.

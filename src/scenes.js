@@ -1,3 +1,4 @@
+function mapZoom(id){return id==="map_real"?1.38:id==="map_gaviota"?1.65:2}
 var H = 82,
   U = {
     road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
@@ -42,7 +43,7 @@ var H = 82,
           title: "Cambiar distancia de cámara",
           click: () => {
             this.kZoom = { 1: 1.65, 1.65: 2, 2: 1 }[this.kZoom ?? 1.65];
-            this.cameras.main.setZoom(this.kZoom * (["map_gaviota","map_real"].includes(this.map?.id)?1.65:2));
+            this.cameras.main.setZoom(this.kZoom * mapZoom(this.map?.id));
             zoom.textContent = this.kZoom + "×";
           },
         },
@@ -210,9 +211,9 @@ var H = 82,
       (this.hero = this.add
         .sprite(0, 0, `roghan`, 0)
         .setOrigin(0.5, 1)
-        .setScale(["map_gaviota","map_real"].includes(e) ? .57 : e==="room_familia" ? .51 : .43)),
+        .setScale(e==="map_real" ? .68 : e==="map_gaviota" ? .57 : e==="room_familia" ? .51 : .43)),
         this.cameras.main
-          .setZoom((["map_gaviota","map_real"].includes(e)?1.65:2) * (this.kZoom ?? 1.65))
+          .setZoom(mapZoom(e) * (this.kZoom ?? 1.65))
           .setBounds(0, 0, this.map.width * 16, this.map.height * 16)
           .startFollow(this.hero, !0, 1, 1, 0, 10)
           .setRoundPixels(!0),

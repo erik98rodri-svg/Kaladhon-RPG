@@ -3,6 +3,7 @@ function roadOpen(st){
   return st.defeated.includes("asalto_real") || !["correo","viaje"].includes(st.quest);
 }
 function roadGoal(st){
+  if(audienceStep(st))return audienceGoals[audienceStep(st)];
   if(st.quest!=="viaje" || st.mapId!=="map_real")return T.stages[st.quest];
   return roadOpen(st)?"Cruza el puente y entra en Arthanys.":"Ayuda al carretero en el puente del este.";
 }
@@ -19,7 +20,7 @@ function buildRoad(){
     roomPoint("spawn","inicio",2,29),
     roomPoint("spawn","desde_capital",65,29),
     roomPoint("portal","puerto",0,29,{label:"Volver a Puerto Gaviota",to:"map_gaviota",spawn:"desde_ciudad"}),
-    roomPoint("road","capital",67,28,{label:"Entrar en Arthanys"}),
+    {...roomPoint("road","capital",67,28,{label:"Hablar con la guardia"}),row:5},
     roomPoint("road","flecha",23,25,{label:"Arthanys →"}),
     {...roomPoint("road","huerta",20,10,{label:"Hablar con la hortelana"}),row:9},
     roomPoint("road","pozo",29,11,{label:"Examinar el pozo"}),
@@ -43,12 +44,7 @@ function prepareRoad(scene,st){
 function drawRoad(scene,st){
   const add=scene.add;
   add.image(0,0,"calzada").setOrigin(0).setScale(.75).setDepth(-1);
-  add.ellipse(377,411,15,4,0x50221a,.32);
-  add.rectangle(376,397,5,30,0x68422b);
-  add.rectangle(377,398,2,26,0xc17a40);
-  add.rectangle(376,386,65,17,0x4c281d).setStrokeStyle(1,0xe5a553);
-  add.text(376,386,"Arthanys →",{font:"bold 10px Georgia",color:"#fff1bb",backgroundColor:"#693e24",padding:{x:4,y:2}}).setOrigin(.5).setResolution(3);
-  add.circle(1080,460,6,0x40252b).setStrokeStyle(2,0xffd57a);
+  directionSign(scene,23,25,1);
   if(!roadOpen(st)){
     add.ellipse(800,475,93,42,0x37202a,.32);
     add.image(805,462,"carro").setDisplaySize(114,114).setDepth(502);
@@ -73,7 +69,14 @@ async function roadAction(game,obj){
   switch(obj.name){
     case "capital":
       if(!roadOpen(st))return;
-      if(st.quest==="viaje")game.setQuest("audiencia");
+      if(st.quest==="viaje"){
+        await game.dialog.show([
+          {who:"Guardia real",text:"Alto. Nombre y motivo de la visita."},
+          {who:"Roghan",text:"Roghan. Traigo una convocatoria del rey. En el puente han tratado de robar a un carretero."},
+          {who:"Guardia real",text:"Pasa. Antes de ir a palacio, da parte al capitán. Busca al hombre lagarto de la taberna, al oeste de la plaza."}
+        ]);
+        game.setQuest("audiencia");
+      }
       return game.travel("map_arthanys","desde_puerto");
     case "flecha":return say("Camino Real","Arthanys →");
     case "huerta":
@@ -98,7 +101,7 @@ async function roadAction(game,obj){
         st.flags.push("cart_lift");
       }
       await game.autosave();
-      const thieves=[0,1].map(i=>game.world.add.image(711+i*20,440+i*57,"hd_bandido",0).setScale(.52).setFlipX(true).setDepth(550));
+      const thieves=[0,1].map(i=>game.world.add.image(711+i*20,440+i*57,"hd_bandido",0).setScale(.62).setFlipX(true).setDepth(550));
       await say("Bandido","El carro se queda aquí, grandullón. Tú sigue andando y déjanos la carga.");
       thieves.forEach(s=>s.destroy());
       game.locked=false;

@@ -2447,7 +2447,7 @@ function populateCity(scene,routes=plazaRoutes) {
 }
 function addResident(scene,obj,row) {
   const sprite=scene.add.sprite(obj.x+8,obj.y+16,"people",16*row)
-    .setOrigin(.5,1).setScale(["map_real","map_gaviota"].includes(scene.map.id) ? .57 : .45).setDepth(obj.y+16);
+    .setOrigin(.5,1).setScale(scene.map.id==="map_real" ? .68 : scene.map.id==="map_gaviota" ? .57 : .45).setDepth(obj.y+16);
   scene.sprites.set(obj.name,sprite);
   scene.residents.push({obj,row,sprite});
 }
@@ -2793,8 +2793,7 @@ function warehouseLight(scene,still){
 }
 
 // A timber waypost on each side of the main market street.
-function portSigns(scene,still){
-  for(const [x,y,dir] of [[26,29,-1],[54,29,1]]){
+function directionSign(scene,x,y,dir){
     const sign=scene.add.container(x*16+8,y*16+15).setDepth(y*16+15);
     const board=scene.add.graphics();
     board.fillStyle(0x714431).fillRect(-1,-18,3,18);
@@ -2803,7 +2802,9 @@ function portSigns(scene,still){
     board.fillStyle(0xffdf96).fillRect(-6,-14,11,2).fillTriangle(3,-17,8,-13,3,-10);
     board.scaleX=dir;
     sign.add(board);
-  }
+}
+function portSigns(scene,still){
+  for(const [x,y,dir] of [[26,29,-1],[54,29,1]])directionSign(scene,x,y,dir);
   if(still)return;
   // Short, broken foam lines on the water just beyond the western boat ramp.
   for(let i=0;i<10;i++){
@@ -2820,6 +2821,7 @@ function roadOpen(st){
   return st.defeated.includes("asalto_real") || !["correo","viaje"].includes(st.quest);
 }
 function roadGoal(st){
+  if(audienceStep(st))return audienceGoals[audienceStep(st)];
   if(st.quest!=="viaje" || st.mapId!=="map_real")return T.stages[st.quest];
   return roadOpen(st)?"Cruza el puente y entra en Arthanys.":"Ayuda al carretero en el puente del este.";
 }
@@ -2836,7 +2838,7 @@ function buildRoad(){
     roomPoint("spawn","inicio",2,29),
     roomPoint("spawn","desde_capital",65,29),
     roomPoint("portal","puerto",0,29,{label:"Volver a Puerto Gaviota",to:"map_gaviota",spawn:"desde_ciudad"}),
-    roomPoint("road","capital",67,28,{label:"Entrar en Arthanys"}),
+    {...roomPoint("road","capital",67,28,{label:"Hablar con la guardia"}),row:5},
     roomPoint("road","flecha",23,25,{label:"Arthanys →"}),
     {...roomPoint("road","huerta",20,10,{label:"Hablar con la hortelana"}),row:9},
     roomPoint("road","pozo",29,11,{label:"Examinar el pozo"}),
@@ -2860,12 +2862,7 @@ function prepareRoad(scene,st){
 function drawRoad(scene,st){
   const add=scene.add;
   add.image(0,0,"calzada").setOrigin(0).setScale(.75).setDepth(-1);
-  add.ellipse(377,411,15,4,0x50221a,.32);
-  add.rectangle(376,397,5,30,0x68422b);
-  add.rectangle(377,398,2,26,0xc17a40);
-  add.rectangle(376,386,65,17,0x4c281d).setStrokeStyle(1,0xe5a553);
-  add.text(376,386,"Arthanys →",{font:"bold 10px Georgia",color:"#fff1bb",backgroundColor:"#693e24",padding:{x:4,y:2}}).setOrigin(.5).setResolution(3);
-  add.circle(1080,460,6,0x40252b).setStrokeStyle(2,0xffd57a);
+  directionSign(scene,23,25,1);
   if(!roadOpen(st)){
     add.ellipse(800,475,93,42,0x37202a,.32);
     add.image(805,462,"carro").setDisplaySize(114,114).setDepth(502);
@@ -2890,7 +2887,14 @@ async function roadAction(game,obj){
   switch(obj.name){
     case "capital":
       if(!roadOpen(st))return;
-      if(st.quest==="viaje")game.setQuest("audiencia");
+      if(st.quest==="viaje"){
+        await game.dialog.show([
+          {who:"Guardia real",text:"Alto. Nombre y motivo de la visita."},
+          {who:"Roghan",text:"Roghan. Traigo una convocatoria del rey. En el puente han tratado de robar a un carretero."},
+          {who:"Guardia real",text:"Pasa. Antes de ir a palacio, da parte al capitán. Busca al hombre lagarto de la taberna, al oeste de la plaza."}
+        ]);
+        game.setQuest("audiencia");
+      }
       return game.travel("map_arthanys","desde_puerto");
     case "flecha":return say("Camino Real","Arthanys →");
     case "huerta":
@@ -2915,7 +2919,7 @@ async function roadAction(game,obj){
         st.flags.push("cart_lift");
       }
       await game.autosave();
-      const thieves=[0,1].map(i=>game.world.add.image(711+i*20,440+i*57,"hd_bandido",0).setScale(.52).setFlipX(true).setDepth(550));
+      const thieves=[0,1].map(i=>game.world.add.image(711+i*20,440+i*57,"hd_bandido",0).setScale(.62).setFlipX(true).setDepth(550));
       await say("Bandido","El carro se queda aquí, grandullón. Tú sigue andando y déjanos la carga.");
       thieves.forEach(s=>s.destroy());
       game.locked=false;
@@ -2925,6 +2929,50 @@ async function roadAction(game,obj){
       game.world.load_(st.mapId);
       game.refreshHud();
       await say("Carretero","Con los dos empujando hemos podido arrimarlo fuera del paso. ¡Gracias, soldado! Ya puedes cruzar.");
+  }
+  game.refreshHud();
+  await game.autosave();
+}
+
+// Only the campaign that went through the bridge needs the two clearances.
+function audienceStep(state){
+  if(state.quest!=="audiencia" || !state.defeated.includes("asalto_real"))return 0;
+  if(!state.flags.includes("bridge_report"))return 1;
+  return state.flags.includes("royal_roll")?0:2;
+}
+const audienceGoals=[
+  "",
+  "Informa del asalto al guardia de la taberna, al oeste.",
+  "Busca tu nombre en el registro del archivo, al noreste."
+];
+async function audienceAction(game,obj){
+  const state=game.state, step=audienceStep(state);
+  const say=(who,text)=>game.dialog.show([{who,text}]);
+  if(obj.name==="npc_tharkanar"){
+    await say("Guardia de palacio",step===1
+      ?"El capitán todavía espera el parte del puente. Está en la taberna, al oeste de la plaza."
+      :"Tu nombre no figura en la lista de hoy. Lleva la convocatoria al archivo, al noreste de la plaza.");
+    return;
+  }
+  if(obj.name==="royal_lizard"){
+    if(step===2)return say("Capitán","Busca el libro de permisos en el archivo. Está al otro lado de la plaza, al noreste.");
+    await game.dialog.show([
+      {who:"Capitán",text:"Me dicen que un carro ha cortado el paso. ¿Cuántos hombres necesito para despejar el puente?"},
+      {who:"Roghan",text:"Ninguno. El carro ya está a un lado. Dos tipos intentaron llevarse la carga mientras sacaba al carretero."},
+      {who:"Capitán",text:"Mandaré una patrulla por si vuelven. ¿Y tú? Creía que seguías de permiso."},
+      {who:"Roghan",text:"Eso creía yo hasta esta mañana."},
+      {who:"Capitán",text:"Pues en mi lista sigues en Puerto Gaviota. Lleva mi sello al archivo del noreste. Allí pueden corregir el registro."}
+    ]);
+    state.flags.push("bridge_report");
+  }else{
+    if(step===1)return say("Registro de permisos","Roghan · Puerto Gaviota. Permiso vigente. Para modificar este asiento se requiere el sello del capitán de guardia.");
+    await game.dialog.show([
+      {who:"Archivera",text:"El sello del capitán y la convocatoria… Sí, aquí estás. ¿Qué fecha pongo como fin del permiso?"},
+      {who:"Roghan",text:"Ayer cené con mi familia. Pon hoy."},
+      {who:"Archivera",text:"Hoy, entonces. Ya figuras en la lista de audiencias. Te esperan junto al castillo, al norte de la plaza."}
+    ]);
+    state.flags.push("royal_roll");
+    game.unlock("puerto_gaviota");
   }
   game.refreshHud();
   await game.autosave();
@@ -3866,6 +3914,7 @@ function B(e, t, n, r, i) {
   return { x: e, y: t };
 }
 
+function mapZoom(id){return id==="map_real"?1.38:id==="map_gaviota"?1.65:2}
 var H = 82,
   U = {
     road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
@@ -3910,7 +3959,7 @@ var H = 82,
           title: "Cambiar distancia de cámara",
           click: () => {
             this.kZoom = { 1: 1.65, 1.65: 2, 2: 1 }[this.kZoom ?? 1.65];
-            this.cameras.main.setZoom(this.kZoom * (["map_gaviota","map_real"].includes(this.map?.id)?1.65:2));
+            this.cameras.main.setZoom(this.kZoom * mapZoom(this.map?.id));
             zoom.textContent = this.kZoom + "×";
           },
         },
@@ -4078,9 +4127,9 @@ var H = 82,
       (this.hero = this.add
         .sprite(0, 0, `roghan`, 0)
         .setOrigin(0.5, 1)
-        .setScale(["map_gaviota","map_real"].includes(e) ? .57 : e==="room_familia" ? .51 : .43)),
+        .setScale(e==="map_real" ? .68 : e==="map_gaviota" ? .57 : e==="room_familia" ? .51 : .43)),
         this.cameras.main
-          .setZoom((["map_gaviota","map_real"].includes(e)?1.65:2) * (this.kZoom ?? 1.65))
+          .setZoom(mapZoom(e) * (this.kZoom ?? 1.65))
           .setBounds(0, 0, this.map.width * 16, this.map.height * 16)
           .startFollow(this.hero, !0, 1, 1, 0, 10)
           .setRoundPixels(!0),
@@ -5753,7 +5802,9 @@ function journal(st) {
         partTitle(roadGoal(st)),
         K("hr", {}),
         ...past.slice(0, at).map((x) => K("p", {}, "✓ " + x)),
-        at === 2 && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
+        at===2 && st.flags.includes("bridge_report") && K("p",{},"✓ El parte del puente"),
+        at===2 && st.flags.includes("royal_roll") && K("p",{},"✓ El fin del permiso"),
+        at === 2 && !audienceStep(st) && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
       ),
     ),
   ];
@@ -6932,7 +6983,9 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if(e.type==="road")await roadAction(this,e);
+      if(audienceStep(t) && ["npc_tharkanar","royal_lizard","archivo_service"].includes(e.name))
+        await audienceAction(this,e);
+      else if(e.type==="road")await roadAction(this,e);
       else if(e.type==="cargo")await handleCargo(this,e);
       else if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))
         await familyAction(this,e);

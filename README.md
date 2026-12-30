@@ -87,3 +87,7 @@ Tras recibir la convocatoria, sal por el sureste de Puerto Gaviota. La calzada v
 En el puente, pulsa E junto al carretero. Con Roghan solo, concentra los ataques en un bandido hasta derrotarlo. Cruza hacia el arco de la muralla. Las partidas que ya alcanzaron la capital encontrarán el paso despejado.
 
 Prueba el trayecto con `python tests/test_harbor.py Harbor.test_port -v` y la conectividad con `node tests/port_paths.cjs`. Las versiones anteriores no reconocen map_real.
+
+## 0.5.1 · La convocatoria
+
+En el extremo oriental del puente continúa hasta la guardia de la muralla. Tras entrar en la capital, busca al capitán en la taberna occidental. En el archivo del noreste lee el registro de la izquierda y vuelve al castillo. El objetivo y el diario indican el siguiente paso. Para comprobar la secuencia ejecuta `python tests/test_audience.py -v`.

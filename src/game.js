@@ -219,7 +219,9 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if(e.type==="road")await roadAction(this,e);
+      if(audienceStep(t) && ["npc_tharkanar","royal_lizard","archivo_service"].includes(e.name))
+        await audienceAction(this,e);
+      else if(e.type==="road")await roadAction(this,e);
       else if(e.type==="cargo")await handleCargo(this,e);
       else if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))
         await familyAction(this,e);

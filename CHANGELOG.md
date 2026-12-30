@@ -1,5 +1,10 @@
 # Historial
 
+## 0.5.1 · La convocatoria
+
+- Control de la guardia en la puerta de Arthanys. Parte del asalto en la taberna y registro del fin del permiso en el archivo.
+- Flecha de madera compartida con el puerto. Encuadre más amplio del Camino Real y escala compensada de personajes.
+
 ## 0.5.0 · Camino Real
 
 - Calzada entre Puerto Gaviota y Arthanys con granjas y bifurcación.

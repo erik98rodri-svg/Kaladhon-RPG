@@ -64,8 +64,7 @@ function warehouseLight(scene,still){
 }
 
 // A timber waypost on each side of the main market street.
-function portSigns(scene,still){
-  for(const [x,y,dir] of [[26,29,-1],[54,29,1]]){
+function directionSign(scene,x,y,dir){
     const sign=scene.add.container(x*16+8,y*16+15).setDepth(y*16+15);
     const board=scene.add.graphics();
     board.fillStyle(0x714431).fillRect(-1,-18,3,18);
@@ -74,7 +73,9 @@ function portSigns(scene,still){
     board.fillStyle(0xffdf96).fillRect(-6,-14,11,2).fillTriangle(3,-17,8,-13,3,-10);
     board.scaleX=dir;
     sign.add(board);
-  }
+}
+function portSigns(scene,still){
+  for(const [x,y,dir] of [[26,29,-1],[54,29,1]])directionSign(scene,x,y,dir);
   if(still)return;
   // Short, broken foam lines on the water just beyond the western boat ramp.
   for(let i=0;i<10;i++){

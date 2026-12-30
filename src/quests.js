@@ -175,7 +175,9 @@ function journal(st) {
         partTitle(roadGoal(st)),
         K("hr", {}),
         ...past.slice(0, at).map((x) => K("p", {}, "✓ " + x)),
-        at === 2 && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
+        at===2 && st.flags.includes("bridge_report") && K("p",{},"✓ El parte del puente"),
+        at===2 && st.flags.includes("royal_roll") && K("p",{},"✓ El fin del permiso"),
+        at === 2 && !audienceStep(st) && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
       ),
     ),
   ];
