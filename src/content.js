@@ -286,7 +286,7 @@ var d = {
     king_quest: t(
       `Tharkanar I`,
       `Roghan. Durante el caos de las Guerras de Poder desapareció una antigua reliquia elemental.`,
-      `Te encomiendo abandonar las murallas de Arthanys y recuperarla.`,
+      `Quiero esa reliquia en mi cámara. Tu permiso ha terminado, Roghan. Sal de Arthanys y recupérala.`,
       `Según los archivos, podría estar oculta en una de las antiguas atalayas que dejaron las desaparecidas Órdenes de Druidas.`,
       `En Dongar hay un gran bosque con una antigua atalaya. Empieza por allí.`,
     ),
@@ -456,7 +456,7 @@ var d = {
     stages: {
       correo:"Ve al norte y habla con el correo (!) en la lonja.",
       viaje:"Toma el camino del sureste hacia Arthanys.",
-      audiencia: `Habla con el rey Tharkanar I junto al castillo.`,
+      audiencia: `Habla con Tharkanar I en el salón real del castillo.`,
       partir: `Sal de Arthanys por la puerta sur.`,
       atalaya: `Llega a la antigua atalaya del bosque de Dongar.`,
       puerta: `Examina la puerta de la atalaya.`,

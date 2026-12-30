@@ -12,7 +12,7 @@ const audienceGoals=[
 async function audienceAction(game,obj){
   const state=game.state, step=audienceStep(state);
   const say=(who,text)=>game.dialog.show([{who,text}]);
-  if(obj.name==="npc_tharkanar"){
+  if(obj.name==="palace_watch" || obj.name==="npc_tharkanar"){
     await say("Guardia de palacio",step===1
       ?"El capitán todavía espera el parte del puente. Está en la taberna, al oeste de la plaza."
       :"Tu nombre no figura en la lista de hoy. Lleva la convocatoria al archivo, al noreste de la plaza.");

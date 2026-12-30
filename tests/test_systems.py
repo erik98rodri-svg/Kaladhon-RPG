@@ -260,7 +260,7 @@ class Collisions(GameCase):
     def test_walking_stops_at_npc(self):
         self.new_game()
         self.js('async()=>{__qa.state.quest="audiencia";await __qa.travel("map_arthanys","inicio")}')
-        king = self.js('__t.maps.map_arthanys.objects.find(o=>o.name==="npc_tharkanar")')
+        king = self.js('__t.maps.map_arthanys.objects.find(o=>o.name==="palace_watch")')
         self.js('k=>{__qa.state.x=k.x;__qa.state.y=k.y+40}', king)
         self.page.keyboard.down('w')
         self.page.wait_for_timeout(1500)

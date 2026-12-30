@@ -1,5 +1,10 @@
 # Historial
 
+## 0.6.0 · Castillo de Arthanys
+
+- Vestíbulo, salón real, cocina, galería de armas y cámara del consejo.
+- Guardia en la plaza y audiencia con Tharkanar I en el trono. Caldo reparador, conversaciones y objetos examinables.
+
 ## 0.5.1 · La convocatoria
 
 - Control de la guardia en la puerta de Arthanys. Parte del asalto en la taberna y registro del fin del permiso en el archivo.

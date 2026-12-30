@@ -219,8 +219,9 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if(audienceStep(t) && ["npc_tharkanar","royal_lizard","archivo_service"].includes(e.name))
+      if(audienceStep(t) && ["palace_watch","npc_tharkanar","royal_lizard","archivo_service"].includes(e.name))
         await audienceAction(this,e);
+      else if(e.type==="palace" && e.name!=="npc_tharkanar")await visitPalace(this,e.name);
       else if(e.type==="road")await roadAction(this,e);
       else if(e.type==="cargo")await handleCargo(this,e);
       else if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))

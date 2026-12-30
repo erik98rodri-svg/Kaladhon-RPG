@@ -1,7 +1,7 @@
 function mapZoom(id){return id==="map_real"?1.38:id==="map_gaviota"?1.65:2}
 var H = 82,
   U = {
-    road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
+    palace:"Hablar", road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -186,7 +186,8 @@ var H = 82,
       } else if (this.map.room) {
         i.setDepth(-2);
         this.add.image(0,0,e).setOrigin(0).setScale(.5).setDepth(-1);
-        for (const x of [104,168]) {
+        if(this.map.castle)palaceLights(this,t.settings.reduceMotion);
+        else for (const x of [104,168]) {
           const glow = this.add.circle(x,45,13,0xffbd59,.14);
           if (!t.settings.reduceMotion)
             this.tweens.add({targets:glow,alpha:.04,duration:410+x,yoyo:true,repeat:-1});
@@ -248,7 +249,7 @@ var H = 82,
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          ((r.type==="road" && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
+          ((["road","palace"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||

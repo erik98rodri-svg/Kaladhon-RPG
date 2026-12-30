@@ -40,3 +40,7 @@ La ubicación del puente, el accidente, la hortelana y su torno son propuestas j
 ## 0.5.1 · La convocatoria
 
 Son propuestas para la demo el rango de capitán del guardia de la taberna, el parte del puente y el trámite del permiso en el archivo. El sello es narrativo y no ocupa una ranura.
+
+## 0.6.0 · Castillo
+
+Se proponen cinco dependencias, un ujier, una cocinera, un escriba y guardias. El diálogo sobre los gastos de la corte y el inventario real caracteriza la avaricia de Tharkanar I. Las frases de los habitantes y las marcas del mapa son detalles de la demo pendientes de revisión. Se conserva el destino provisional de Dongar.

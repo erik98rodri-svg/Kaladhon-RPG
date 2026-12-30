@@ -4,6 +4,8 @@ function roadOpen(st){
 }
 function roadGoal(st){
   if(audienceStep(st))return audienceGoals[audienceStep(st)];
+  if(st.quest==="audiencia" && l[st.mapId]?.castle && st.mapId!=="room_trono")
+    return st.mapId==="room_vestibulo"?"Entra por el arco central del salón real.":"Vuelve al vestíbulo para entrar en el salón real.";
   if(st.quest!=="viaje" || st.mapId!=="map_real")return T.stages[st.quest];
   return roadOpen(st)?"Cruza el puente y entra en Arthanys.":"Ayuda al carretero en el puente del este.";
 }

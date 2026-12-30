@@ -91,3 +91,9 @@ Prueba el trayecto con `python tests/test_harbor.py Harbor.test_port -v` y la co
 ## 0.5.1 · La convocatoria
 
 En el extremo oriental del puente continúa hasta la guardia de la muralla. Tras entrar en la capital, busca al capitán en la taberna occidental. En el archivo del noreste lee el registro de la izquierda y vuelve al castillo. El objetivo y el diario indican el siguiente paso. Para comprobar la secuencia ejecuta `python tests/test_audience.py -v`.
+
+## 0.6.0 · Castillo de Arthanys
+
+Accede por la guardia del norte de la plaza después del parte y el registro. En el vestíbulo, la cocina queda a la izquierda, el salón real en el centro y la galería a la derecha. Cruza la galería para visitar el consejo. El caldo restaura al grupo. Acércate al trono para recibir la misión y regresa a la plaza por la salida sur del vestíbulo.
+
+Regenera las cinco salas con `python tools/palace.py` y Pillow. Verifica los accesos con `node tests/port_paths.cjs` y el viaje completo desde la plaza con `python tests/test_audience.py -v`.

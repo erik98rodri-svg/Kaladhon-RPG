@@ -7,7 +7,7 @@ class CityRooms(GameCase):
     def approach(self, name):
         self.js("""name=>{
             const g=__qa, obj=g.world.map.objects.find(o=>o.name===name);
-            const dy=name==='calle'?-1:1;
+            const dy=['calle','salida'].includes(name)?-1:1;
             if(g.world.blocked(obj.tx,obj.ty+dy)) throw Error('Blocked: '+name);
             g.state.x=obj.x; g.state.y=obj.y+dy*16;
         }""",name)
