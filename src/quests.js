@@ -229,7 +229,7 @@ function fieldbook(st) {
   ];
 }
 function atlas(st, local) {
-  const home = st.mapId === "map_arthanys" ? "Arthanys" : "Dongar";
+  const home = st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
   const sites = [
     ["Arthanys", 26, 27, "Capital de Rodgar. Aquí comienza la misión."],
     ["Rodgar", 36, 42],

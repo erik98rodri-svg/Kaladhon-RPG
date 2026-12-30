@@ -7,6 +7,7 @@ var V = {
   },
   H = 82,
   U = {
+    portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -171,6 +172,20 @@ var V = {
         cityLife(this);
         this.add.image(0, 0, "cityHD").setOrigin(0).setScale(0.5).setDepth(-1);
         this.add.image(0,384,"outskirts").setOrigin(0).setScale(.5).setDepth(-1);
+      }
+      if (this.map.room) {
+        i.setDepth(-2);
+        this.add.image(0,0,e).setOrigin(0).setScale(.5).setDepth(-1);
+        for (const x of [104,168]) {
+          const glow = this.add.circle(x,45,13,0xffbd59,.14);
+          if (!t.settings.reduceMotion)
+            this.tweens.add({targets:glow,alpha:.04,duration:410+x,yoyo:true,repeat:-1});
+        }
+      }
+      for (const door of this.map.objects.filter(o=>o.type==="portal")) {
+        const x = door.x+8, y = door.y+12;
+        this.add.circle(x,y,7,0x382334,.86).setDepth(600);
+        this.add.polygon(x,y,[0,4,4,0,8,4,4,8],0xffda80).setDepth(601);
       }
       this.kShadow = this.add.ellipse(0, 0, 15, 5, 0x15132b, 0.42);
       for (const obj of this.map.objects)
@@ -344,7 +359,7 @@ var V = {
             (e) => u(e) < (e.type === `tower` || e.type === `cave` ? 30 : 23),
           )
           .sort((e, t) => u(e) - u(t))[0] ?? null),
-        r.showPrompt(this.near ? U[this.near.type] : null),
+        r.showPrompt(this.near ? this.near.props?.label ?? U[this.near.type] : null),
         (this.grace = Math.max(0, this.grace - n));
       let f = this.map.objects.find(
         (e) =>

@@ -272,6 +272,10 @@ var d = {
       `Guerrero humano`,
       `Cubriré el flanco. Cuenta conmigo.`,
     ),
+    posada_note: t("Libro de huéspedes", "Dos habitaciones para los carreteros de Puerto Gaviota. Salen al alba. Dejar pan junto a la puerta."),
+    lonja_note: t("Albarán", "De Puerto Gaviota llegaron seis rollos de lona y dos barriles de sal. El tercero sigue en el muelle."),
+    archivo_note: t("Estante de mapas", "Rodgar al noroeste. Al otro lado de las aguas, hacia el este, se extiende Dongar."),
+    city_register: t("Registro de Arthanys", "Puerto Gaviota · Principal puerto de Kaladhon. Los carros de mercancías llegan a la lonja de la plaza."),
     sign_plaza: t(`Letrero`, `Arthanys. Capital de Rodgar y de todo Kaladhon.`),
     sign_road: t(
       `Letrero`,

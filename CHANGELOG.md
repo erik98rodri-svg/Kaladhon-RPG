@@ -1,5 +1,11 @@
 # Historial
 
+## 0.3.0 · Interiores de Arthanys
+
+- Posada, lonja y archivo con servicios, notas, marcadores de entrada y regreso a la ciudad.
+- Autoguardado al cruzar el umbral y validación de posiciones interiores.
+- Prueba de recorrido y recuperación en los tres mapas.
+
 ## 0.2.1 · Base técnica
 
 - Importar una partida desde la pantalla de título pide confirmación cuando hay un autoguardado, también si no se puede leer.

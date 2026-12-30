@@ -41,3 +41,11 @@ Para sustituir una imagen, conserva su tamaño de celda o actualiza el registro 
 Usa main como referencia estable. Para cada cambio crea una rama desde la última versión integrada, incluye el HTML regenerado y revisa las diferencias antes de incorporarlas. Los nuevos niveles de Claude y las revisiones de Codex deben partir del mismo estado. No intercambies solo copias sueltas del HTML como fuente de desarrollo.
 
 El mapa de Corvadan es esquemático. Los precios de reventa y los encargos son propuestas para la demo. El arte del mapa, el sonido y las reglas de combate pueden seguir evolucionando sin cambiar el formato de las partidas.
+
+## Interiores de Arthanys · 0.3.0
+
+Desde la hoguera avanza a la izquierda hacia la casa de tejado azul al norte de la calle (posada). Al este, frente al mercado, está la lonja de tejado rojo. El archivo queda al noreste, a la derecha del castillo. Busca los rombos dorados y pulsa E, espacio o el control de interacción. Dentro, usa el mueble de la izquierda y examina las notas a la derecha. Sal por el rombo del sur.
+
+Se conservan los guardados de 0.2.1. Si quieres regresar a esa versión, guarda y exporta en el exterior antes de cambiar de HTML. Las versiones anteriores desconocen los interiores.
+
+Para regenerar los fondos de pixel art, ejecuta python tools/rooms.py con Pillow y luego python build.py. La compilación normal usa los PNG incluidos. Ejecuta python tests/test_rooms.py con las mismas dependencias que tests/test_systems.py.

@@ -8,3 +8,7 @@ Nada de este archivo es canon mientras el creador no lo apruebe.
 - **Origen:** el texto de la propuesta no estaba en el repositorio.
 - **Posible texto, sin verificar:** un borrador anterior de Claude, fuera del repositorio, numeraba así: «“Morador mayor” como jefe; ataques “Humo negro” (debilita) y “Nube de humo”; Moradores en grupo y en el bosque de Dongar.» El creador debe confirmar que corresponde a esta P-04 y decidir si la aprueba.
 - **Estado:** pendiente.
+
+## Interiores de la demo · Propuesta
+
+La ubicación de los tres servicios, el libro de huéspedes y el albarán son ambientación provisional. P-04 sigue pendiente.

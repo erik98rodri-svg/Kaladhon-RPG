@@ -221,7 +221,14 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if (e.name === `npc_tharkanar`)
+      if (e.type === "portal") await this.travel(e.props.to,e.props.spawn);
+      else if (e.type === "notice") await this.say(e.props.text);
+      else if (e.type === "ledger") {
+        await this.say("city_register");
+        this.unlock("puerto_gaviota");
+        await this.autosave();
+      } else if (e.type === "counter") await this.shop();
+      else if (e.name === `npc_tharkanar`)
         t.quest === `audiencia`
           ? (await this.say(`king_quest`),
             this.unlock(`tharkanar`, `guerras`, `druidas`),
@@ -252,7 +259,7 @@ var ar = class {
         await this.say(e.props.text),
           e.props.text === `sign_road` && this.unlock(`puerto_gaviota`);
       else if (e.type === `cave`) await this.say(`sign_cave`);
-      else if (e.type === `campfire`)
+      else if (e.type === `campfire` || e.type === "bed")
         soundFx("heal"),
           t.party.forEach(P),
           await this.autosave(),
