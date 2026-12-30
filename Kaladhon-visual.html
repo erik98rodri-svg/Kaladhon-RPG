@@ -6090,11 +6090,13 @@ var ar = class {
       (this.started = !1),
       this.refreshHud(),
       this.showPrompt(null);
+    let autoUnreadable = !1;
     let e = async (e) => {
         try {
           return await ct(e);
-        } catch (e) {
-          return Z(e.message), null;
+        } catch (error) {
+          if (e === `auto`) autoUnreadable = !0;
+          return Z(error.message), null;
         }
       },
       [t, n] = await Promise.all([e(`auto`), e(`manual`)]),
@@ -6127,11 +6129,18 @@ var ar = class {
             r ? {} : { class: `primary` },
           ),
           n ? q(`Cargar guardado manual`, () => i(n)) : null,
-          Q(`Importar partida`, (e) => {
+          Q(`Importar partida`, async (fileText) => {
             try {
-              i(at(e));
-            } catch (e) {
-              Z(e.message);
+              const imported = at(fileText);
+              // Un autoguardado ilegible también es progreso que se perdería.
+              (!(t || autoUnreadable) ||
+                (await ee(
+                  `La partida importada reemplazará el autoguardado. El guardado manual se conserva. ¿Importar?`,
+                  `Importar`,
+                ))) &&
+                i(imported);
+            } catch (error) {
+              Z(error.message);
             }
           }),
         ),
