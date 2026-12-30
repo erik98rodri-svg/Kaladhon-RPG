@@ -64,6 +64,10 @@ castleRoom("room_vestibulo","Vestíbulo","map_arthanys","desde_castillo",[
   ...[["cocina",3,"Cocina"],["trono",8,"Salón real"],["galeria",13,"Galería"]].flatMap(([name,x,title])=>[
     castleDoor(name,x,4,"room_"+name,"inicio",title),roomPoint("spawn",name,x,6)
   ]),
+  castleDoor("enfermeria",2,9,"room_enfermeria","inicio","Enfermería"),
+  roomPoint("spawn","enfermeria",4,9),
+  castleDoor("jardin",14,9,"room_jardin","inicio","Jardín medicinal"),
+  roomPoint("spawn","jardin",12,9),
   castlePerson("usher",5,7,8,"Hablar con el ujier"),
   castlePerson("sentinel",11,7,5,"Hablar con el centinela")
 ],[]);
@@ -86,8 +90,48 @@ castleRoom("room_consejo","Cámara del consejo","room_galeria","consejo",[
   roomPoint("palace","war_map",8,7,{label:"Estudiar el mapa"}),
   castlePerson("scribe",12,6,11,"Hablar con el escriba")
 ],[[5,6,7,2]]);
+castleRoom("room_enfermeria","Enfermería","room_vestibulo","enfermeria",[
+  castlePerson("healer",6,6,9,"Hablar con la sanadora"),
+  roomPoint("palace","bandages",8,5,{label:"Examinar los vendajes"})
+],[[3,5,2,3],[12,5,2,3],[7,4,3,2]]);
+castleRoom("room_jardin","Jardín medicinal","room_vestibulo","jardin",[
+  ...["ámbar","azul","rosa"].map((color,i)=>roomPoint("palace","bloom"+i,4+i*4,7,{label:"Flor "+color}))
+],[[3,6,3,2],[7,6,3,2],[11,6,3,2]]);
+const gardenSteps=[
+  "Habla con la sanadora en el ala oeste del vestíbulo.",
+  "Busca la flor azul de corazón blanco en el jardín, al este del vestíbulo.",
+  "Lleva la flor a la sanadora del ala oeste.",
+  "La sanadora ha recibido la flor. Has ganado 18 monedas."
+];
+function gardenStage(st){
+  return st.flags.includes("petal_paid")?3:st.flags.includes("petal_found")?2:st.flags.includes("petal_taken")?1:0;
+}
+async function gardenJob(game,name){
+  const st=game.state,stage=gardenStage(st);
+  const say=(who,text)=>game.dialog.show([{who,text}]);
+  if(name==="healer"){
+    if(stage===0){
+      await say("Sanadora","Un muchacho de la ronda lleva dos noches sin pegar ojo. Me falta una flor para su ungüento. La reconocerás por los pétalos azules y el corazón blanco.");
+      if(!await ee("¿Buscar la flor en el jardín del ala este por 18 monedas?","Aceptar","Más tarde"))return;
+      st.flags.push("petal_taken");
+    }else if(stage===2){
+      await say("Sanadora","Justo la que necesitaba. Cuando despierte, dile que le he guardado su cena. Aquí tienes las 18 monedas.");
+      st.flags.push("petal_paid");
+      st.coins+=18;
+      soundFx("coins");
+    }else return say("Sanadora",stage===1?gardenSteps[1]:"Por fin duerme. Gracias por echarme una mano.");
+  }else{
+    if(stage!==1)return say("Jardín medicinal",stage?"Las abejas vuelven a posarse en las flores.":"Una tablilla pide consultar a la sanadora antes de cortar flores.");
+    if(name!=="bloom1")return say("Roghan",name==="bloom0"?"Estos pétalos son dorados. Mejor dejarlos aquí.":"Son rosas. La sanadora dijo que buscara una flor azul.");
+    await say("Roghan","Pétalos azules, corazón blanco. Con una bastará.");
+    st.flags.push("petal_found");
+  }
+  game.refreshHud();
+  await game.autosave();
+}
 const palaceLines={
-  usher:["Ujier","El arco central da al salón real. A la izquierda está la cocina. Por la galería de la derecha se llega al consejo."],
+  bandages:["Mesa de curas","Hay tiras de lino recién hervidas. En una esquina se distingue aún el bordado de un mantel de palacio."],
+  usher:["Ujier","El arco central da al salón real. A la izquierda está la cocina. La galería lleva al consejo. En las paredes laterales están la enfermería al oeste y el jardín al este."],
   sentinel:["Centinela","Si vas a ver al rey, deja que hable primero. Y si pregunta por el coste del viaje, que sea él quien diga una cifra."],
   guard_left:["Guardia real","Acércate por el centro. Su Majestad oye perfectamente cuando le conviene."],
   guard_right:["Guardia real","Ayer mandó retirar dos candelabros para ahorrar cera. Esta mañana ha encargado una corona nueva."],
@@ -98,6 +142,7 @@ const palaceLines={
   scribe:["Escriba","Cada vez que copio el inventario real me devuelven el pliego. El rey quiere que incluya también las reliquias que aún no tiene."]
 };
 async function visitPalace(game,name){
+  if(name==="healer" || name.startsWith("bloom"))return gardenJob(game,name);
   if(name==="palace_watch")return game.travel("room_vestibulo","inicio");
   if(name==="stew"){
     game.state.party.forEach(P);

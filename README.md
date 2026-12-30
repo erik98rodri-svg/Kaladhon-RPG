@@ -96,4 +96,10 @@ En el extremo oriental del puente continúa hasta la guardia de la muralla. Tras
 
 Accede por la guardia del norte de la plaza después del parte y el registro. En el vestíbulo, la cocina queda a la izquierda, el salón real en el centro y la galería a la derecha. Cruza la galería para visitar el consejo. El caldo restaura al grupo. Acércate al trono para recibir la misión y regresa a la plaza por la salida sur del vestíbulo.
 
-Regenera las cinco salas con `python tools/palace.py` y Pillow. Verifica los accesos con `node tests/port_paths.cjs` y el viaje completo desde la plaza con `python tests/test_audience.py -v`.
+Regenera las salas con `python tools/palace.py` y Pillow. Verifica los accesos con `node tests/port_paths.cjs` y el viaje completo desde la plaza con `python tests/test_audience.py -v`.
+
+## 0.6.1 · Las alas del castillo
+
+Las puertas de las paredes laterales del vestíbulo dan a la enfermería al oeste y al jardín medicinal al este. Habla con la sanadora para iniciar **Un respiro para la ronda**. Examina los tres arriates desde el pasillo y regresa a la enfermería. El diario conserva la pista. El encargo es opcional y no condiciona la audiencia.
+
+El castillo tiene siete salas. Para regenerarlas ejecuta `python tools/palace.py`. La prueba `python tests/test_audience.py -v` incluye la misión y la comprobación de escala del rey.

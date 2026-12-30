@@ -8,7 +8,7 @@ for (const name of ["interiors","harbor","family","wharf","road","player"]) {
   const script=fs.readFileSync("src/"+name+".js","utf8");
   vm.runInContext(script,context,{filename:name+".js"});
 }
-for (const key of ["room_familia","room_almacen","map_gaviota","map_real","room_vestibulo","room_cocina","room_trono","room_galeria","room_consejo"]) {
+for (const key of ["room_familia","room_almacen","map_gaviota","map_real","room_vestibulo","room_cocina","room_trono","room_galeria","room_consejo","room_enfermeria","room_jardin"]) {
   const map=context.l[key], start=map.objects.find(p=>p.name==="inicio");
   const blocked=(x,y)=>x<0||y<0||x>=map.width||y>=map.height||
     map.solid.has(map.tiles[y*map.width+x])||

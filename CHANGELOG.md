@@ -1,5 +1,11 @@
 # Historial
 
+## 0.6.1 · Las alas del castillo
+
+- Puertas laterales en el vestíbulo hacia la enfermería y el jardín medicinal.
+- Encargo opcional Un respiro para la ronda, con pistas, diario y recompensa de 18 monedas.
+- Tharkanar I recupera su sprite animado a escala de los demás habitantes.
+
 ## 0.6.0 · Castillo de Arthanys
 
 - Vestíbulo, salón real, cocina, galería de armas y cámara del consejo.

@@ -44,3 +44,7 @@ Son propuestas para la demo el rango de capitán del guardia de la taberna, el p
 ## 0.6.0 · Castillo
 
 Se proponen cinco dependencias, un ujier, una cocinera, un escriba y guardias. El diálogo sobre los gastos de la corte y el inventario real caracteriza la avaricia de Tharkanar I. Las frases de los habitantes y las marcas del mapa son detalles de la demo pendientes de revisión. Se conserva el destino provisional de Dongar.
+
+## 0.6.1 · Las alas del castillo
+
+La sanadora y el guardia de ronda forman parte de un encargo opcional de la demo. La flor azul es un recurso narrativo ficticio. El encargo no define propiedades mágicas ni modifica el canon de la reliquia.

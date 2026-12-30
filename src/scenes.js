@@ -108,7 +108,7 @@ var H = 82,
           (e.type === `ally` && !t.flags.includes(`joined_${e.name}`))
         )
           addResident(this,e,residentRows[e.name]);
-        else if (e.row !== undefined || e.name in residentRows && e.type==="notice")
+        else if (e.row !== undefined || e.name in residentRows && (e.type==="notice" || e.type==="palace"))
           addResident(this,e,e.row ?? residentRows[e.name]);
         else if (e.type === `chest`)
           this.sprites.set(

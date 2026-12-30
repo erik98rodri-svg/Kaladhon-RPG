@@ -60,29 +60,67 @@ def table(x,y,w):
 def candle(x,y):
     box(x-3,y,7,2,'e6a14c');box(x-1,y-7,3,7,'ffe2a6')
     oval(x-2,y-13,5,7,'ff9229');box(x,y-11,1,4,'fffbd5')
-def king():
+def throne():
     for y,w in [(93,84),(87,76),(81,68)]:trim(136-w//2,y,w,9,'978697')
     trim(119,49,34,41,'bd8138');trim(122,51,28,36,'812037')
     for x in [118,150]:
         trim(x,47,5,40);oval(x-1,45,7,7,'ffc957')
-    poly('4c162d',120,89,123,69,136,62,149,69,152,89)
-    box(128,70,16,18,'392445')
-    for dx in [-1,1]:
-        x=136+dx*10
-        oval(x-5,67,10,10,'f3e7d4');box(x-3,75,7,10,'bc3045')
-        box(x-2,79,5,4,'e0a16c');box(x-2,68,2,3,'65536a')
-        trim(x-5,83,10,8)
-        box(133+dx*4,85,6,5,'322238')
-    oval(128,57,17,17,'e4aa74')
-    box(130,62,13,2,'783a33')
-    for x in [131,139]:box(x,64,3,2,'302034')
-    poly('beb0a1',128,63,131,67,136,69,142,67,144,63,143,72,136,78,129,72)
-    box(134,68,5,1,'612e32')
-    poly('ffd366',128,60,126,51,132,55,136,49,140,55,146,51,144,60)
-    box(128,58,17,2,'d38a35');box(135,55,3,4,'ca2740')
-    oval(134,77,5,5,'ffc84c');box(136,78,2,2,'3c90a1')
+    trim(123,83,26,8,'8f263d')
 
-for room in ['vestibulo','trono','cocina','galeria','consejo']:
+def side_doors():
+    for x,dx in [(16,16),(240,-16)]:
+        box(x,118,16,45,'211d30')
+        for y in (114,159):trim(x-2,y,20,7,'816c72')
+        for y in (133,142,151):trim(x,y,16,8,'675b69')
+        trim(x+dx,121,16,7,'764230')
+        box(x+dx+2,123,12,2,'ca8f4e')
+    box(38,118,4,12,'ffedc5');box(34,122,12,4,'ffedc5')
+    oval(226,117,6,9,'88ac56');oval(232,119,6,7,'b1d769')
+    box(231,124,2,6,'c8dc80')
+
+def ward():
+    for x in (48,192):
+        trim(x,82,32,49,'6e4535')
+        box(x+3,85,26,39,'b89a88')
+        trim(x+5,86,22,12,'f1dfbd')
+        box(x+3,99,26,26,'366268')
+        box(x+4,100,23,20,'49837d')
+        box(x+3,100,26,3,'e5cc98')
+        for a in (x,x+27):trim(a,119,5,14)
+    table(112,66,48)
+    for x,c in [(118,'7eaf85'),(127,'e9a43c'),(149,'79a8be')]:
+        box(x-1,59,3,7,'ae8973')
+        oval(x-4,63,9,10,'473148');oval(x-3,64,7,7,c)
+        box(x-2,65,2,3,'fff9da')
+    for x in (134,139):oval(x,69,6,6,'f8dfaf')
+    for x in (48,208):
+        box(x,37,16,6,'fff0bf');box(x+5,32,6,16,'fff0bf')
+
+def garden():
+    for x in (56,136,216):
+        arch(x,'8acbc0')
+        for i in range(24):
+            oval(x+rng.randrange(-13,10),rng.randrange(40,59),6,7,rng.choice(['395958','457754','89aa58']))
+        trim(x-15,62,31,5,'887879')
+    for x in (32,72,101,166,191,232):
+        for j in range(4,4+rng.randrange(5,15)):
+            a=x+rng.randrange(-3,4)
+            oval(a,j*4,5,7,'345553');oval(a+1,j*4,3,4,'8eb357')
+    for x,c in [(48,'ffb54b'),(112,'77caff'),(176,'ef829b')]:
+        trim(x,96,48,30,'77605b')
+        box(x+3,99,42,19,'513536')
+        for i in range(65):
+            a=x+rng.randrange(3,40);y=rng.randrange(94,115)
+            oval(a,y,6,5,rng.choice(['255048','407b48','659647','b0bb52']))
+        for i in range(8):
+            a=x+6+10*(i%4)+rng.randrange(3);y=92+(i//4)*12+rng.randrange(4)
+            box(a,y,1,10,'577836')
+            for dx,dy in [(0,-2),(0,2),(-2,0),(2,0)]:oval(a+dx-1,y+dy-1,3,3,c)
+            box(a,y,2,2,'fff8be')
+    for x in (40,230):
+        for i in range(6):oval(x+rng.randrange(-4,5),135+i*4,6,6,'709349')
+
+for room in ['vestibulo','trono','cocina','galeria','consejo','enfermeria','jardin']:
     rng=Random(81)
     img=Image.new('RGB',(272,208),'#151523')
     pen=ImageDraw.Draw(img)
@@ -130,7 +168,7 @@ for room in ['vestibulo','trono','cocina','galeria','consejo']:
         banner(x)
         candle(x,68)
     if room=='trono':
-        king()
+        throne()
         for x in [48,208]:
             table(x,125,16);candle(x+8,127)
     if room=='cocina':
@@ -153,4 +191,7 @@ for room in ['vestibulo','trono','cocina','galeria','consejo']:
         poly('738154',105,99,124,96,132,101,153,97,167,106,141,111,125,107,117,112)
         for x in [91,180]:candle(x,102)
         for x in [117,125,152]:box(x,100,2,5,'9f2c30')
+    if room=='vestibulo':side_doors()
+    if room=='enfermeria':ward()
+    if room=='jardin':garden()
     img.resize((544,416),Image.Resampling.NEAREST).save('assets/room_'+room+'.png')

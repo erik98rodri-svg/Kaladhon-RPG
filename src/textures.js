@@ -1,4 +1,6 @@
 var u = [
+  ["room_enfermeria","@@assets/room_enfermeria.png@@"],
+  ["room_jardin","@@assets/room_jardin.png@@"],
   ["room_vestibulo","@@assets/room_vestibulo.png@@"],
   ["room_cocina","@@assets/room_cocina.png@@"],
   ["room_trono","@@assets/room_trono.png@@"],

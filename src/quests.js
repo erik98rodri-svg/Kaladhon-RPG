@@ -62,6 +62,7 @@ function jobList(st) {
   return panelBox(
     "jobs",
     partTitle("Encargos opcionales"),
+    panelBox("detail",partTitle((gardenStage(st)===3?"✓ ":"")+"Un respiro para la ronda"),K("p",{},gardenSteps[gardenStage(st)])),
     panelBox("detail",partTitle((farmStage(st)===3?"✓ ":"")+"Agua para la huerta"),K("p",{},farmSteps[farmStage(st)])),
     panelBox("detail",partTitle((saltStage(st)===3?"✓ ":"")+"La cuenta de la sal"),K("p",{},saltSteps[saltStage(st)])),
     panelBox("detail",partTitle((boatStage(st)===3?"✓ ":"")+"El primer viaje de Taren"),K("p",{},boatSteps[boatStage(st)])),
