@@ -1,0 +1,42 @@
+# Kaladhon · La reliquia desaparecida
+
+Demo web de rol por turnos. Abre **Kaladhon-visual.html** con un navegador moderno. El archivo incluye Phaser, imágenes y efectos. Las fuentes web tienen alternativas si no hay conexión.
+
+## Jugar y conservar partidas
+
+Usa WASD o flechas para moverte, E o espacio para interactuar y M o Esc para abrir el menú. El guardado del navegador es local. Antes de cambiar de archivo, navegador o dirección web, exporta la partida desde **Menú → Partida**. Usa **Importar partida** en la nueva versión. No subas tus partidas a GitHub.
+
+En la plaza, busca al mercader a la derecha y la higuera a la izquierda de la hoguera. Habla con el guardia junto a la salida sur para obtener otro encargo.
+
+## Editar y generar la demo
+
+Esta versión se reconstruyó a partir de la exportación HTML de la demo. Conserva identificadores abreviados y un paquete de Phaser ya compilado. El código de juego vive en archivos JavaScript que comparten un módulo de navegador. Si se recupera el proyecto TypeScript original, comparar primero los cambios acumulados.
+
+1. Edita los archivos de trabajo. Evita modificar directamente el HTML generado.
+2. Desde la raíz, ejecuta `python build.py` con Python 3.9 o posterior. En macOS o Linux también funciona `python3 build.py`. No requiere instalar paquetes.
+3. Abre el HTML y comprueba `python build.py --check`. Guarda los cambios de código y el HTML juntos en la misma rama.
+
+| Archivos | Contenido |
+| --- | --- |
+| src/index.html | Plantilla y orden de carga. Las marcas con doble arroba insertan archivos. |
+| src/maps.js, src/content.js | Mapas de casillas, objetos, habilidades, encuentros y textos. |
+| src/scenes.js, src/effects.js, src/battle.js | Escenas Phaser, animaciones y turnos. |
+| src/game.js, src/player.js | Progreso, movimiento, interacción y coordinación. |
+| src/market.js, src/inventory.js, src/widgets.js | Comercio, mochila, equipo y utilidades. |
+| src/quests.js, src/menu.js, src/storage.js | Encargos, diario, atlas, menús y guardados. |
+| src/audio.js, src/textures.js, assets/ | Audio, carga de imágenes, hojas de sprites y fondos. |
+| src/*.css | Estilos por pantalla. |
+| vendor/ | Phaser 3.90.0 incluido en la demo y licencia MIT. |
+
+Para sustituir una imagen, conserva su tamaño de celda o actualiza el registro de texturas. Para añadir un nivel, mantén únicos los nombres de cofres y encuentros y comprueba las entradas y salidas en ambos sentidos. El validador de partidas de src/storage.js enumera los mapas permitidos. Actualízalo al añadir zonas. Conserva las claves de progreso de las partidas antiguas.
+
+## Herramientas opcionales
+
+- `python tools/art.py` requiere Pillow. Regenera los PNG de Dongar, las afueras, la cueva, la atalaya, la verja, el mercader y el guardia. Sobrescribe esos recursos. Ejecuta build.py después.
+- `python tests/smoke.py Kaladhon-visual.html` requiere Playwright para Python y Chromium de Linux en /usr/bin/chromium. Ejecutar solo con código de confianza en un entorno de prueba aislado. Usa una partida temporal y el modo #qa para probar comercio, encargos, guardado, sonido, combate y escenas. Las capturas van a /tmp.
+
+## Colaboración
+
+Usa main como referencia estable. Para cada cambio crea una rama desde la última versión integrada, incluye el HTML regenerado y revisa las diferencias antes de incorporarlas. Los nuevos niveles de Claude y las revisiones de Codex deben partir del mismo estado. No intercambies solo copias sueltas del HTML como fuente de desarrollo.
+
+El mapa de Corvadan es esquemático. Los precios de reventa y los encargos son propuestas para la demo. El arte del mapa, el sonido y las reglas de combate pueden seguir evolucionando sin cambiar el formato de las partidas.
