@@ -465,3 +465,11 @@ select {
   }
 }
 /*$vite$:1*/
+
+@media (width <= 560px) {
+  .modal[role="alertdialog"] {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+  }
+}

@@ -99,11 +99,13 @@ var ar = class {
       (this.started = !1),
       this.refreshHud(),
       this.showPrompt(null);
+    let autoUnreadable = !1;
     let e = async (e) => {
         try {
           return await ct(e);
-        } catch (e) {
-          return Z(e.message), null;
+        } catch (error) {
+          if (e === `auto`) autoUnreadable = !0;
+          return Z(error.message), null;
         }
       },
       [t, n] = await Promise.all([e(`auto`), e(`manual`)]),
@@ -112,6 +114,13 @@ var ar = class {
         .sort((e, t) => t.savedAt.localeCompare(e.savedAt))[0],
       i = (e) => {
         a.remove(), this.start(e);
+      },
+      loadFromTitle = async (state) => {
+        if (state === n && (t || autoUnreadable) && !(await ee(
+          "Al continuar desde el guardado manual, el próximo autoguardado reemplazará el anterior. ¿Continuar?",
+          "Cargar",
+        ))) return;
+        i(state);
       },
       a = K(
         `div`,
@@ -122,11 +131,11 @@ var ar = class {
         K(
           `div`,
           { class: `col` },
-          r ? q(`Continuar`, () => i(r), { class: `primary` }) : null,
+          r ? q(`Continuar`, () => loadFromTitle(r), { class: `primary` }) : null,
           q(
             `Nueva partida`,
             async () => {
-              (!t ||
+              (!(t || autoUnreadable) ||
                 (await ee(
                   `La nueva partida reemplazará el autoguardado. El guardado manual se conserva. ¿Empezar?`,
                   `Empezar`,
@@ -135,12 +144,19 @@ var ar = class {
             },
             r ? {} : { class: `primary` },
           ),
-          n ? q(`Cargar guardado manual`, () => i(n)) : null,
-          Q(`Importar partida`, (e) => {
+          n ? q(`Cargar guardado manual`, () => loadFromTitle(n)) : null,
+          Q(`Importar partida`, async (fileText) => {
             try {
-              i(at(e));
-            } catch (e) {
-              Z(e.message);
+              const imported = at(fileText);
+              // Un autoguardado ilegible también es progreso que se perdería.
+              (!(t || autoUnreadable) ||
+                (await ee(
+                  `El próximo autoguardado reemplazará el anterior. El guardado manual se conserva. ¿Importar?`,
+                  `Importar`,
+                ))) &&
+                i(imported);
+            } catch (error) {
+              Z(error.message);
             }
           }),
         ),

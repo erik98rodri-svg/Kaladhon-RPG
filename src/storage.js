@@ -41,16 +41,16 @@ function it(e) {
       n(`personaje`);
     for (let [t, r] of Object.entries(e.equipment))
       ([`weapon`, `armor`, `acc1`, `acc2`].includes(t) &&
-        Object.hasOwn(h, r)) ||
+        typeof r === "string" && Object.hasOwn(h, r) && oe(r).includes(t)) ||
         n(`equipo`);
   }
   t.party[0].id !== `roghan` && n(`falta el protagonista`),
     (!tt(t.inventory) ||
       Object.entries(t.inventory).some(
-        ([e, t]) => !Object.hasOwn(h, e) || !nt(t, 1, 9),
+        ([e, t]) => !Object.hasOwn(h, e) || !Number.isInteger(t) || !nt(t, 1, 9),
       )) &&
       n(`inventario`),
-    nt(t.coins) || n(`monedas`),
+    (Number.isInteger(t.coins) && nt(t.coins)) || n(`monedas`),
     (rt(t.flags) && rt(t.defeated) && rt(t.opened)) || n(`progreso`),
     (!rt(t.codex) || t.codex.some((e) => !Object.hasOwn(S, e))) && n(`códice`),
     (!tt(t.bestiary) ||
