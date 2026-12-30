@@ -33,7 +33,8 @@ Para sustituir una imagen, conserva su tamaño de celda o actualiza el registro 
 ## Herramientas opcionales
 
 - `python tools/art.py` requiere Pillow. Regenera los PNG de Dongar, las afueras, la cueva, la atalaya, la verja, el mercader y el guardia. Sobrescribe esos recursos. Ejecuta build.py después.
-- `python tests/smoke.py Kaladhon-visual.html` requiere Playwright para Python y Chromium de Linux en /usr/bin/chromium. Ejecutar solo con código de confianza en un entorno de prueba aislado. Usa una partida temporal y el modo #qa para probar comercio, encargos, guardado, sonido, combate y escenas. Las capturas van a /tmp.
+- `python tests/test_systems.py` comprueba guardados, colisiones, combate, niveles e inventario sobre el HTML generado. Requiere Playwright para Python y Chromium.
+- `python tests/smoke.py Kaladhon-visual.html` requiere Playwright para Python y Chromium (el de /usr/bin/chromium, el de CHROMIUM_PATH o el de Playwright). Ejecutar solo con código de confianza en un entorno de prueba aislado. Usa una partida temporal y el modo #qa para probar comercio, encargos, guardado, sonido, combate y escenas. Las capturas van a /tmp.
 
 ## Colaboración
 

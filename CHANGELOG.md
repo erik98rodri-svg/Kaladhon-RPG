@@ -1,5 +1,12 @@
 # Historial
 
+## 0.2.1 · Base técnica
+
+- Importar una partida desde la pantalla de título pide confirmación cuando hay un autoguardado, también si no se puede leer.
+- Pruebas de exportación e importación, guardados inválidos, colisiones, final de combate, subida de nivel y límites del inventario en tests/test_systems.py.
+- tests/smoke.py admite la variable CHROMIUM_PATH y el Chromium de Playwright.
+- Guía de trabajo CLAUDE.md, registro de decisiones en docs/decisions/ y propuestas en docs/lore_proposals.md (P-04 pendiente de verificación).
+
 ## 0.2.0 · Mercado de Arthanys
 
 - Separación de código, recursos y estilos con generación reproducible del HTML.

@@ -1,0 +1,10 @@
+# Propuestas de lore
+
+Nada de este archivo es canon mientras el creador no lo apruebe.
+
+## P-04 · Pendiente de verificación
+
+- **Dónde se cita:** `src/content.js`, ficha `morador_boss`: «Morador de gran tamaño creado para la demo (variante TEMP).», fuente «Propuesta P-04».
+- **Origen:** el texto de la propuesta no estaba en el repositorio.
+- **Posible texto, sin verificar:** un borrador anterior de Claude, fuera del repositorio, numeraba así: «“Morador mayor” como jefe; ataques “Humo negro” (debilita) y “Nube de humo”; Moradores en grupo y en el bosque de Dongar.» El creador debe confirmar que corresponde a esta P-04 y decidir si la aprueba.
+- **Estado:** pendiente.
