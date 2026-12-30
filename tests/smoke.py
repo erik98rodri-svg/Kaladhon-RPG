@@ -1,7 +1,9 @@
 from playwright.sync_api import sync_playwright
-import sys
+import os,sys
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ # CHROMIUM_PATH o el Chromium del sistema; si no, el que instala Playwright.
+ path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/chromium' if os.path.exists('/usr/bin/chromium') else None)
+ b=p.chromium.launch(executable_path=path,args=['--no-sandbox'])
  t=b.new_page()
  t.add_init_script("window.played=0;const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){window.played++;return start.apply(this,args)}")
  errors=[];t.on('pageerror',lambda e: errors.append(str(e)))
