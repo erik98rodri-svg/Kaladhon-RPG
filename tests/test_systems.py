@@ -163,6 +163,31 @@ class ExportImport(GameCase):
         self.page.wait_for_function('__qa.state.coins===99')
 
 
+    def test_mobile_title_confirmation(self):
+        self.page.set_viewport_size(dict(width=390, height=844))
+        self.save_auto(11)
+        self.reload()
+        self.import_file(self.save_file(coins=99))
+        self.button("Cancelar")
+        self.assertEqual(self.auto_coins(), 11)
+        self.import_file(self.save_file(coins=99))
+        self.page.get_by_role("alertdialog").get_by_role("button", name="Importar").click()
+        self.page.wait_for_function("__qa.state.coins===99")
+
+    def test_unreadable_auto_protected(self):
+        self.js("""async()=>{const s=__t.newState(288,208);s.schema=99;
+          await __t.save("auto",s);s.schema=1;s.coins=88;await __t.save("manual",s)}""")
+        self.reload()
+        for name in ["Nueva partida", "Continuar", "Cargar guardado manual"]:
+            self.button(name)
+            self.button("Cancelar")
+            self.assertFalse(self.js("__qa.started"))
+            self.assertTrue(self.js("async()=>{try{await __t.load('auto');return false}catch{return true}}"))
+        self.button("Cargar guardado manual")
+        self.button("Cargar")
+        self.page.wait_for_function("__qa.state.coins===88")
+
+
 class InvalidFiles(GameCase):
     def test_rejected_contents(self):
         good = json.loads(self.save_file())['state']
@@ -187,6 +212,10 @@ class InvalidFiles(GameCase):
             'nivel': wrap(party=[{**hero, 'level': 11}]),
             'objeto equipado': wrap(party=[{**hero, 'equipment': {'weapon': 'x'}}]),
             'objeto': wrap(inventory={'x': 1}),
+            'poción como arma': wrap(party=[{**hero, 'equipment': {'weapon': 'pocion'}}]),
+            'maza como peto': wrap(party=[{**hero, 'equipment': {'armor': 'maza'}}]),
+            'pociones fraccionarias': wrap(inventory={'pocion': 1.5}),
+            'monedas fraccionarias': wrap(coins=12.5),
             'cantidad 10': wrap(inventory={'pocion': 10}),
             'monedas': wrap(coins=-5),
             'progreso': wrap(flags=[1]),

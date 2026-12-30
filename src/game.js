@@ -115,6 +115,13 @@ var ar = class {
       i = (e) => {
         a.remove(), this.start(e);
       },
+      loadFromTitle = async (state) => {
+        if (state === n && (t || autoUnreadable) && !(await ee(
+          "Al continuar desde el guardado manual, el próximo autoguardado reemplazará el anterior. ¿Continuar?",
+          "Cargar",
+        ))) return;
+        i(state);
+      },
       a = K(
         `div`,
         { class: this.state.settings.reduceMotion ? "title still" : "title" },
@@ -124,11 +131,11 @@ var ar = class {
         K(
           `div`,
           { class: `col` },
-          r ? q(`Continuar`, () => i(r), { class: `primary` }) : null,
+          r ? q(`Continuar`, () => loadFromTitle(r), { class: `primary` }) : null,
           q(
             `Nueva partida`,
             async () => {
-              (!t ||
+              (!(t || autoUnreadable) ||
                 (await ee(
                   `La nueva partida reemplazará el autoguardado. El guardado manual se conserva. ¿Empezar?`,
                   `Empezar`,
@@ -137,14 +144,14 @@ var ar = class {
             },
             r ? {} : { class: `primary` },
           ),
-          n ? q(`Cargar guardado manual`, () => i(n)) : null,
+          n ? q(`Cargar guardado manual`, () => loadFromTitle(n)) : null,
           Q(`Importar partida`, async (fileText) => {
             try {
               const imported = at(fileText);
               // Un autoguardado ilegible también es progreso que se perdería.
               (!(t || autoUnreadable) ||
                 (await ee(
-                  `La partida importada reemplazará el autoguardado. El guardado manual se conserva. ¿Importar?`,
+                  `El próximo autoguardado reemplazará el anterior. El guardado manual se conserva. ¿Importar?`,
                   `Importar`,
                 ))) &&
                 i(imported);

@@ -495,6 +495,14 @@ select {
   }
 }
 /*$vite$:1*/
+
+@media (width <= 560px) {
+  .modal[role="alertdialog"] {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+  }
+}
 </style>
 <style>:root {
   --bg: #0e151d;
@@ -4512,16 +4520,16 @@ function it(e) {
       n(`personaje`);
     for (let [t, r] of Object.entries(e.equipment))
       ([`weapon`, `armor`, `acc1`, `acc2`].includes(t) &&
-        Object.hasOwn(h, r)) ||
+        typeof r === "string" && Object.hasOwn(h, r) && oe(r).includes(t)) ||
         n(`equipo`);
   }
   t.party[0].id !== `roghan` && n(`falta el protagonista`),
     (!tt(t.inventory) ||
       Object.entries(t.inventory).some(
-        ([e, t]) => !Object.hasOwn(h, e) || !nt(t, 1, 9),
+        ([e, t]) => !Object.hasOwn(h, e) || !Number.isInteger(t) || !nt(t, 1, 9),
       )) &&
       n(`inventario`),
-    nt(t.coins) || n(`monedas`),
+    (Number.isInteger(t.coins) && nt(t.coins)) || n(`monedas`),
     (rt(t.flags) && rt(t.defeated) && rt(t.opened)) || n(`progreso`),
     (!rt(t.codex) || t.codex.some((e) => !Object.hasOwn(S, e))) && n(`códice`),
     (!tt(t.bestiary) ||
@@ -6106,6 +6114,13 @@ var ar = class {
       i = (e) => {
         a.remove(), this.start(e);
       },
+      loadFromTitle = async (state) => {
+        if (state === n && (t || autoUnreadable) && !(await ee(
+          "Al continuar desde el guardado manual, el próximo autoguardado reemplazará el anterior. ¿Continuar?",
+          "Cargar",
+        ))) return;
+        i(state);
+      },
       a = K(
         `div`,
         { class: this.state.settings.reduceMotion ? "title still" : "title" },
@@ -6115,11 +6130,11 @@ var ar = class {
         K(
           `div`,
           { class: `col` },
-          r ? q(`Continuar`, () => i(r), { class: `primary` }) : null,
+          r ? q(`Continuar`, () => loadFromTitle(r), { class: `primary` }) : null,
           q(
             `Nueva partida`,
             async () => {
-              (!t ||
+              (!(t || autoUnreadable) ||
                 (await ee(
                   `La nueva partida reemplazará el autoguardado. El guardado manual se conserva. ¿Empezar?`,
                   `Empezar`,
@@ -6128,14 +6143,14 @@ var ar = class {
             },
             r ? {} : { class: `primary` },
           ),
-          n ? q(`Cargar guardado manual`, () => i(n)) : null,
+          n ? q(`Cargar guardado manual`, () => loadFromTitle(n)) : null,
           Q(`Importar partida`, async (fileText) => {
             try {
               const imported = at(fileText);
               // Un autoguardado ilegible también es progreso que se perdería.
               (!(t || autoUnreadable) ||
                 (await ee(
-                  `La partida importada reemplazará el autoguardado. El guardado manual se conserva. ¿Importar?`,
+                  `El próximo autoguardado reemplazará el anterior. El guardado manual se conserva. ¿Importar?`,
                   `Importar`,
                 ))) &&
                 i(imported);
