@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>@@src/base.css@@</style></head><body>
+<title>Kaladhon</title>
+<meta name="claude:search" content="Demo jugable de un RPG 2D en pixel art con combate por turnos. Se explora Arthanys y un bosque de Dongar con Roghan, en busca de una reliquia. Videojuego de rol medieval.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Pixelify+Sans:wght@400;600&display=swap">
+<style rel="stylesheet" crossorigin>@@src/game.css@@</style>
+<style>@@src/visual.css@@</style><style>@@src/skills.css@@</style><style>@@src/menus.css@@</style><main id="app">
+  <header id="hud">
+    <div><div id="place">Cargando…</div><div id="objective"></div></div>
+    <button type="button" id="menuBtn" hidden>Menú</button>
+  </header>
+  <div id="stage">
+    <div id="screen"></div>
+    <div id="prompt" hidden></div>
+    <div id="overlay"></div>
+    <div id="toast" role="status" hidden></div>
+  </div>
+  <section id="panel" hidden aria-label="Combate"></section>
+  <nav id="touch" aria-label="Controles táctiles">
+    <div class="pad">
+      <button type="button" data-key="up" aria-label="Arriba">▲</button>
+      <button type="button" data-key="left" aria-label="Izquierda">◀</button>
+      <button type="button" data-key="right" aria-label="Derecha">▶</button>
+      <button type="button" data-key="down" aria-label="Abajo">▼</button>
+    </div>
+    <button type="button" id="act">Interactuar</button>
+  </nav>
+</main>
+<script type="module" crossorigin>
+@@src/bootstrap.js@@
+@@src/maps.js@@
+@@src/textures.js@@
+@@src/content.js@@
+@@vendor/phaser.js@@
+@@src/player.js@@
+@@src/scenes.js@@
+@@src/effects.js@@
+@@src/widgets.js@@
+@@src/storage.js@@
+@@src/inventory.js@@
+@@src/audio.js@@
+@@src/quests.js@@
+@@src/menu.js@@
+@@src/battle.js@@
+@@src/market.js@@
+@@src/game.js@@
+</script>
+
+</body></html>
