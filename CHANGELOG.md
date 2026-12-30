@@ -1,5 +1,10 @@
 # Historial
 
+## 0.3.2 · Habitantes de Arthanys
+
+- Doce personajes de exploración comparten proporciones y sombreado. Cinco vecinos humanos recorren las calles, se detienen cerca de Roghan y tienen diálogo propio.
+- Los vecinos respetan las pausas y el ajuste de movimiento reducido. No cambian los guardados.
+
 ## 0.3.1 · Vida en Arthanys
 
 - Taberna junto a la higuera con un guardia real lagarto y un viajero humano. Vivienda al oeste del castillo.

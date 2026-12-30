@@ -1,4 +1,5 @@
 var u = [
+  ["people", "@@assets/people.png@@",48,64],
   ["room_casa", "@@assets/room_casa.png@@"],
   ["room_taberna", "@@assets/room_taberna.png@@"],
   ["royal_lizard", "@@assets/royal_lizard.png@@"],

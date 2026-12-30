@@ -1,11 +1,4 @@
-var V = {
-    npc_tharkanar: `temp_tharkanar`,
-    npc_trader: `temp_npc_trader`,
-    npc_guard: `temp_npc_guard`,
-    ally_support: `temp_ally_support`,
-    ally_special: `temp_ally_special`,
-  },
-  H = 82,
+var H = 82,
   U = {
     portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
@@ -59,6 +52,7 @@ var V = {
     }
     load_(e) {
       let t = this.game_.state;
+      this.residents=[];
       this.children.removeAll(!0), this.sprites.clear(), (this.map = l[e]);
       if (e === "map_arthanys") {
         this.map = {
@@ -68,6 +62,7 @@ var V = {
             { type: "fig", name: "plaza_fig", tx: 11, ty: 13, x: 176, y: 208 },
           ],
         };
+        populateCity(this);
         this.sprites.set(
           "plaza_fig",
           this.add
@@ -100,19 +95,9 @@ var V = {
           e.type === `npc` ||
           (e.type === `ally` && !t.flags.includes(`joined_${e.name}`))
         )
-          this.sprites.set(
-            e.name,
-            this.add
-              .sprite(
-                e.x + 8,
-                n,
-                e.name === "npc_tharkanar" ? "kingHD" : V[e.name],
-                0,
-              )
-              .setScale(e.type === "npc" ? 0.58 : 1)
-              .setOrigin(0.5, 1)
-              .setDepth(n),
-          );
+          addResident(this,e,residentRows[e.name]);
+        else if (e.row !== undefined || e.name in residentRows && e.type==="notice")
+          addResident(this,e,e.row ?? residentRows[e.name]);
         else if (e.type === `chest`)
           this.sprites.set(
             e.name,
@@ -176,14 +161,6 @@ var V = {
       if (this.map.room) {
         i.setDepth(-2);
         this.add.image(0,0,e).setOrigin(0).setScale(.5).setDepth(-1);
-        if (e === "room_taberna") {
-          for (const guest of this.map.objects.filter(o=>o.name==="royal_lizard" || o.name==="tavern_guest")) {
-            const sprite=this.add.image(guest.x+8,guest.y+16,guest.name)
-              .setOrigin(.5,1).setDepth(guest.y+16);
-            if (!t.settings.reduceMotion)
-              this.tweens.add({targets:sprite,scaleY:.96,yoyo:true,repeat:-1,duration:900+guest.x});
-          }
-        }
         for (const x of [104,168]) {
           const glow = this.add.circle(x,45,13,0xffbd59,.14);
           if (!t.settings.reduceMotion)
@@ -328,6 +305,7 @@ var V = {
         (this.walk = 0), this.draw();
         return;
       }
+      updateResidents(this,n,e,i);
       i.playSeconds += n;
       let o = +r.input.held.has(`right`) - r.input.held.has(`left`),
         s = +r.input.held.has(`down`) - r.input.held.has(`up`);
@@ -366,7 +344,7 @@ var V = {
           .filter(
             (e) => u(e) < (e.type === `tower` || e.type === `cave` ? 30 : 23),
           )
-          .sort((e, t) => u(e) - u(t))[0] ?? null),
+          .sort((e,t) => Number(!!e.speed)-Number(!!t.speed) || u(e)-u(t))[0] ?? null),
         r.showPrompt(this.near ? this.near.props?.label ?? U[this.near.type] : null),
         (this.grace = Math.max(0, this.grace - n));
       let f = this.map.objects.find(

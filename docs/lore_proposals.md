@@ -16,3 +16,7 @@ La ubicación de los tres servicios, el libro de huéspedes y el albarán son am
 ## Vida en Arthanys
 
 El creador identifica a los hombres lagarto como guerreros de la guardia real. Las conversaciones de la taberna y las notas domésticas son propuestas de ambientación para la demo.
+
+## Conversaciones en la plaza
+
+Los cinco oficios y las frases de los vecinos son ambientación provisional para la capital de mayoría humana.

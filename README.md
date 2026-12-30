@@ -49,3 +49,9 @@ Desde la hoguera avanza a la izquierda hacia la casa de tejado azul al norte de 
 Se conservan los guardados de 0.2.1. Si quieres regresar a esa versión, guarda y exporta en el exterior antes de cambiar de HTML. Las versiones anteriores desconocen los interiores.
 
 Para regenerar los fondos de pixel art, ejecuta python tools/rooms.py con Pillow y luego python build.py. La compilación normal usa los PNG incluidos. Ejecuta python tests/test_rooms.py con las mismas dependencias que tests/test_systems.py.
+
+## Habitantes de Arthanys · 0.3.2
+
+Acércate a la panadera, la tejedora, el mensajero, el porteador o el aprendiz y pulsa E cuando aparezca el aviso. Tienen prioridad los servicios y puertas si ambos están al alcance. Los vecinos dejan pasar a Roghan. Sus rutas se reinician al regresar a la plaza y se detienen con la opción de movimiento reducido.
+
+Para regenerar las animaciones de exploración ejecuta python tools/people.py con Pillow, después python build.py. Comprueba los recorridos con python tests/test_people.py.
