@@ -75,10 +75,11 @@ with sync_playwright() as p:
  t.reload();click('Continuar');t.wait_for_function('!__qa.locked')
  assert t.evaluate('__qa.state.coins')==67
  t.locator('#menuBtn').click();click('Misión');snap('misiones')
+ played_before=t.evaluate('played')
  click('Ajustes');click('Silenciar');click('Probar sonido')
- assert t.evaluate('played')==0
+ assert t.evaluate('played')==played_before
  click('Activar');click('Probar sonido')
- t.wait_for_function("played>0")
+ t.wait_for_function("played>"+str(played_before))
  click('Cerrar')
  use("chest_city")
  t.wait_for_function('!__qa.locked')

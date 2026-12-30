@@ -2,6 +2,42 @@ from test_systems import GameCase
 import unittest,os
 
 class Harbor(GameCase):
+    def test_family(self):
+        self.page.set_default_timeout(60000)
+        self.new_game()
+        self.snap('familia41')
+        self.approach(4,5,'mara')
+        self.talk()
+        for answer in ['Más tarde','Ayudar']:
+            self.approach(9,5,'taren')
+            self.page.wait_for_function('__qa.dialog.open')
+            while self.js('__qa.dialog.open'):
+                self.js('__qa.dialog.advance()')
+            self.button(answer)
+            self.page.wait_for_function('!__qa.locked')
+            self.assertEqual(self.js('__qa.state.flags.includes("boat_help")'),answer=='Ayudar')
+        self.approach(7,8,'salir_casa')
+        self.page.wait_for_function('__qa.state.mapId==="map_gaviota" && !__qa.locked')
+        self.snap('calle41')
+        self.approach(53,23,'canvas')
+        self.talk()
+        self.reload()
+        self.button("Continuar")
+        self.page.wait_for_function('__qa.state.flags.includes("boat_line") && !__qa.locked')
+        self.approach(6,24,'boat')
+        self.page.wait_for_function('__qa.dialog.open')
+        while self.js('__qa.dialog.open'):
+            self.js('__qa.dialog.advance()')
+        self.page.wait_for_timeout(650)
+        self.snap('rampa41')
+        self.talk()
+        self.assertTrue(self.js('__qa.state.flags.includes("boat_done")'))
+        self.approach(30,39,'puerta_familiar')
+        self.page.wait_for_function('__qa.state.mapId==="room_familia" && !__qa.locked')
+        self.approach(9,5,'taren')
+        self.talk()
+        self.assertEqual(self.js('[__qa.state.party.length,__qa.state.inventory,__qa.state.coins,__qa.state.quest]'),[1,{},0,"correo"])
+
     def snap(self,name):
         if os.getenv("ROOM_SHOTS"):
             self.page.wait_for_timeout(650)
@@ -22,6 +58,10 @@ class Harbor(GameCase):
     def test_port(self):
         self.page.set_default_timeout(60000)
         self.new_game()
+        self.snap('hogar41')
+        self.assertEqual(self.js('__qa.state.mapId'),'room_familia')
+        self.approach(7,8,'salir_casa')
+        self.page.wait_for_function('__qa.state.mapId==="map_gaviota" && !__qa.locked')
         self.snap('inicio40')
         party='[__qa.state.party.map(m=>[m.id,m.level,m.equipment]),__qa.state.inventory,__qa.state.coins]'
         self.assertEqual(self.js(party),[[['roghan',1,{}]],{},0])

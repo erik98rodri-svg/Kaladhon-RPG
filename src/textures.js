@@ -1,4 +1,8 @@
 var u = [
+  ["family_home","@@assets/family_home.png@@"],
+  ["mara","@@assets/mara.png@@"],
+  ["taren","@@assets/taren.png@@"],
+
   ["puerto","@@assets/puerto.png@@"],
   ["people", "@@assets/people.png@@",48,64],
   ["room_casa", "@@assets/room_casa.png@@"],

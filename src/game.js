@@ -66,7 +66,7 @@ var ar = class {
       ? E[this.state.mapId]
       : `Demo jugable`),
       (J(`objective`).textContent = this.started
-        ? T.stages[this.state.quest]
+        ? this.state.mapId==="room_familia" && this.state.quest==="correo" ? "Sal por la puerta sur. Busca al correo en la lonja." : T.stages[this.state.quest]
         : ``),
       (J(`menuBtn`).hidden = !this.started);
   }
@@ -95,6 +95,7 @@ var ar = class {
     this.showPrompt(null), await this.dialog.show(y[e]);
   }
   async title() {
+    coastAudio(null);
     (this.locked = !0),
       (this.started = !1),
       this.refreshHud(),
@@ -191,7 +192,7 @@ var ar = class {
     (this.state = e),
       (e.quest="correo"),
       e.codex.push("puerto_gaviota"),
-      this.spawn("map_gaviota","inicio"),
+      this.spawn("room_familia","inicio"),
       this.start(e),
       (this.locked = !0),
       await this.say(`intro`),
@@ -218,7 +219,9 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if (e.type === "dispatch") {
+      if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))
+        await familyAction(this,e);
+      else if (e.type === "dispatch") {
         await this.say(t.quest==="correo"?"port_order":"port_again");
         if(t.quest==="correo") {
           this.setQuest("viaje");

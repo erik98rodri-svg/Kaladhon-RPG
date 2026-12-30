@@ -63,3 +63,9 @@ Elige **Nueva partida** para comenzar desde cero. Exporta antes cualquier progre
 La demo permite invitar al guerrero y al hechicero de la plaza tras llegar a la capital. Para seguir solo, evita hablar con ellos. El viaje entre las ciudades es directo hasta que se construya el siguiente nivel.
 
 Ejecuta python tests/test_harbor.py para verificar el inicio, las rutas conectadas, el bloqueo de la salida, la inspección de los barcos, la recuperación del guardado y el viaje. El recorrido de tests/smoke.py prepara existencias y dinero para probar el sistema comercial.
+
+## 0.4.1 · Casa familiar
+
+En una partida nueva, habla con Taren a la derecha para aceptar el encargo opcional. Sal al sur y sigue la calle al norte. Desde la lonja, gira al este y sube por el paso de la derecha hasta el taller de velas. Regresa por la calle del mercado y ve al oeste hasta las barcas. Busca el rombo turquesa en cada etapa. El progreso se conserva en el diario. Para volver a casa, usa el rombo junto al tendedero en la calle sur de la lonja.
+
+Se conserva el esquema 1. Las partidas de 0.4.0 pueden visitar la casa sin reiniciar. El volumen de efectos controla el sonido del mar. Las pruebas de tests/test_harbor.py cubren también el encargo. Para regenerar los sprites familiares se usa python tools/family.py con Pillow.

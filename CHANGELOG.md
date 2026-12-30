@@ -1,5 +1,10 @@
 # Historial
 
+## 0.4.1 · El primer viaje de Taren
+
+- Casa familiar, Mara y Taren. Encargo opcional con botadura y estado persistente.
+- Ajustes de escala, límites visibles, calles ampliadas, oleaje y ambiente de hogar.
+
 ## 0.4.0 · Puerto Gaviota
 
 - Inicio en solitario a nivel 1 con inventario y equipo vacíos y cero monedas. Continuar conserva el grupo guardado.

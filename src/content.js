@@ -233,6 +233,16 @@ var d = {
   t = (e, ...t) => t.map((t) => ({ who: e, text: t })),
   y = {
     intro: t("Puerto Gaviota","Tras las Guerras de Poder, Roghan ha vuelto de permiso junto a su familia. Esta mañana, un correo real pregunta por él en la lonja."),
+    family_window:t("Corvadan","En el cristal hay siete muescas de tiza. Una por cada barco que Taren vio entrar ayer."),
+    mara_home:t("Mara","El correo real ha pasado dos veces. Le he dicho que esperaras a que se enfriara la sopa. ¿Me ayudas a convencer a Taren de que no pruebe el barco en la olla?"),
+    mara_news:t("Mara","Escríbenos cuando llegues, Roghan. Algún carretero traerá la carta de vuelta."),
+    taren_offer:t("Taren","Papá, mira. Mamá me ha dejado un retal para la vela. ¿Me ayudas a echarlo al agua? Si consigo un cabo fino, no se lo llevará la corriente."),
+    taren_line:t("Taren","Los veleros guardan los recortes de cuerda. El taller está al este, detrás de la lonja."),
+    taren_ramp:t("Taren","¡Vamos a la rampa! Está al oeste, donde reparan las barcas."),
+    taren_done:t("Taren","Lo he llamado El Regreso. Así, cada vez que lo suelte, sabrá que tiene que volver."),
+    sail_line:t("Velero","¿Para el barco de Taren? Llévate este cabo. Le enseñé a hacer el nudo yo mismo. Te espera en la rampa, al oeste."),
+    launch_ready:t("Taren","¡Papá, sujeta el cabo! Cuando pase la ola, suéltalo."),
+    launch_done:t("Taren","¡Ha vuelto solo! ¿Lo has visto? Ya sé cómo voy a llamarlo. El Regreso."),
     port_order: [
       {who:"Correo real",text:"¿Roghan? Por orden de Tharkanar I, debes presentarte en el castillo de Arthanys."},
       {who:"Roghan",text:"Aún me quedan días de permiso. Mi hijo y yo teníamos planes."},

@@ -1,6 +1,6 @@
 var H = 82,
   U = {
-    ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
+    family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -42,7 +42,7 @@ var H = 82,
           title: "Cambiar distancia de cámara",
           click: () => {
             this.kZoom = { 1: 1.65, 1.65: 2, 2: 1 }[this.kZoom ?? 1.65];
-            this.cameras.main.setZoom(this.kZoom * 2);
+            this.cameras.main.setZoom(this.kZoom * (this.map?.id==="map_gaviota"?1.65:2));
             zoom.textContent = this.kZoom + "×";
           },
         },
@@ -52,10 +52,12 @@ var H = 82,
     }
     load_(e) {
       let t = this.game_.state;
+      coastAudio(e);
       this.residents=[];
+      this.boatMark=this.waitingChild=null;
       this.children.removeAll(!0), this.sprites.clear(), (this.map = l[e]);
       if(e==="map_gaviota"){
-        this.map={...this.map,objects:[...this.map.objects]};
+        this.map={...this.map,objects:this.map.objects.map(point=>({...point}))};
         harborLife(this);
       }
       if (e === "map_arthanys") {
@@ -89,7 +91,8 @@ var H = 82,
       );
       for (let e of this.map.objects) {
         let n = e.y + 16;
-        if(e.type==="dispatch"){
+        if(e.type==="family")showFamily(this,e,e.name==="taren");
+        else if(e.type==="dispatch"){
           addResident(this,e,8);
           this.add.text(e.x+8,e.y-23,"!",{font:"bold 12px Georgia",color:"#ffdc73",backgroundColor:"#462434",padding:{x:3,y:0}}).setOrigin(.5).setDepth(602);
         } else if (e.type === `decor`)
@@ -169,7 +172,10 @@ var H = 82,
         i.setDepth(-2);
         harborLights(this,t.settings.reduceMotion);
       }
-      if (this.map.room) {
+      if(e==="room_familia"){
+        i.setDepth(-2);
+        dressHome(this,t);
+      } else if (this.map.room) {
         i.setDepth(-2);
         this.add.image(0,0,e).setOrigin(0).setScale(.5).setDepth(-1);
         for (const x of [104,168]) {
@@ -183,6 +189,7 @@ var H = 82,
         this.add.circle(x,y,7,0x382334,.86).setDepth(600);
         this.add.polygon(x,y,[0,4,4,0,8,4,4,8],0xffda80).setDepth(601);
       }
+      markBoatGoal(this,t);
       this.kShadow = this.add.ellipse(0, 0, 15, 5, 0x15132b, 0.42);
       for (const obj of this.map.objects)
         if (obj.type === "campfire") {
@@ -194,9 +201,9 @@ var H = 82,
       (this.hero = this.add
         .sprite(0, 0, `roghan`, 0)
         .setOrigin(0.5, 1)
-        .setScale(0.43)),
+        .setScale(e==="map_gaviota" ? .57 : e==="room_familia" ? .51 : .43)),
         this.cameras.main
-          .setZoom(2 * (this.kZoom ?? 1.65))
+          .setZoom((e==="map_gaviota"?1.65:2) * (this.kZoom ?? 1.65))
           .setBounds(0, 0, this.map.width * 16, this.map.height * 16)
           .startFollow(this.hero, !0, 1, 1, 0, 10)
           .setRoundPixels(!0),
@@ -231,7 +238,7 @@ var H = 82,
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          (r.type === "fig" || r.type==="dispatch" ||
+          (r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||

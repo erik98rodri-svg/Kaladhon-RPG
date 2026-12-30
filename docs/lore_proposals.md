@@ -24,3 +24,7 @@ Los cinco oficios y las frases de los vecinos son ambientación provisional para
 ## Puerto Gaviota
 
 Los mercantes de Arthanys llevan el escudo en la vela central por indicación del creador. La conversación con el correo y los diálogos ambientales son propuestas para la demo.
+
+## Familia de Roghan
+
+Mara y Taren son nombres de trabajo. Los diálogos, el barco El Regreso y la ubicación de la entrada junto al tendedero son propuestas de la demo.

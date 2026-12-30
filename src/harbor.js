@@ -23,6 +23,27 @@ function buildHarbor() {
   lane(55,33,64,34); lane(61,34,65,39);
   lane(64,33,68,35); lane(62,37,66,41); lane(60,40,65,43);
   lane(58,43,64,45); lane(56,46,63,47);
+  // Fill the clear edges around the washing line, the market and the southeast bend.
+  lane(29,37,34,40); lane(30,41,33,47);
+  lane(33,38,38,38); lane(35,37,35,39);
+  lane(31,46,43,47); lane(39,45,43,46);
+  lane(57,42,59,43); lane(56,44,58,46);
+  lane(59,40,61,40); lane(61,38,67,39);
+  lane(63,36,68,37); lane(67,30,68,34);
+  lane(65,32,67,34); lane(66,39,66,41);
+  lane(54,29,54,31); lane(53,24,55,24);
+  lane(51,21,52,22); lane(49,22,52,23);
+  lane(40,24,44,24); lane(40,23,40,24);
+  lane(26,22,28,23); lane(28,19,28,22);
+  lane(25,18,28,19); lane(29,17,32,18);
+  lane(8,21,8,22); lane(7,23,8,24);
+  lane(5,24,6,25); lane(4,26,5,26);
+  lane(6,23,7,23); lane(5,18,7,22);
+  lane(18,30,25,32); lane(13,31,16,32);
+  lane(26,32,34,33); lane(29,34,34,34);
+  lane(15,26,17,30); lane(9,24,15,25);
+  lane(24,28,27,29); lane(33,24,33,26);
+  lane(22,16,27,16); lane(1,15,2,15);
   // Harbour walls, bollards and crane bases.
   for(const x of [19,20,21,51,52,53,54]) tiles[15*72+x]=5;
   const objects=[
@@ -30,7 +51,8 @@ function buildHarbor() {
     roomPoint("spawn","desde_ciudad",60,45),
     roomPoint("dispatch","correo",31,30,{label:"Hablar con el correo"}),
     roomPoint("portRoad","camino",60,47,{label:"Camino de Arthanys"}),
-    roomPoint("notice","home_view",32,40,{text:"port_home",label:"Mirar hacia casa"}),
+    roomPoint("portal","puerta_familiar",29,39,{to:"room_familia",spawn:"umbral",label:"Entrar en casa"}),
+    roomPoint("spawn","patio",31,39),
     roomPoint("notice","fish",36,29,{text:"port_fish",label:"Examinar la pesca"}),
     roomPoint("notice","canvas",53,22,{text:"port_canvas",label:"Ver el taller"}),
     roomPoint("notice","boat",6,25,{text:"port_boat",label:"Examinar la barca"}),
@@ -54,10 +76,24 @@ function harborLife(scene) {
     ["salazon","Pescadera",7,8,23,31,15],
     ["velero","Velero",8,39,50,31,19],
   ];
+  const stage=boatStage(scene.game_.state);
+  scene.map.objects=scene.map.objects.map(obj=>{
+    const label=stage===2 && obj.name==="boat" ? "Botar el barco" : stage===1 && obj.name==="canvas" ? "Pedir un cabo" : null;
+    return label ? {...obj,props:{...obj.props,label}} : obj;
+  });
   populateCity(scene,routes);
 }
 function harborLights(scene,still) {
   scene.add.image(0,0,"puerto").setOrigin(0).setScale(.75).setDepth(-1);
+  // Mark the ends of the lanes with visible timber rails.
+  for(const [x,y,width] of [[30,48,14],[68,30,1],[5,18,3],[56,48,3],[62,48,2]]){
+    const base=y*16-(y===48?2:0);
+    scene.add.rectangle(x*16,base-5,width*16,4,0x84472e).setOrigin(0);
+    for(let i=0;i<=width;i++){
+      scene.add.rectangle((x+i)*16,base-5,4,11,0x633924);
+      scene.add.ellipse((x+i)*16,base-10,5,3,0xe7ab61);
+    }
+  }
   if(still) return;
   for(let i=0;i<70;i++){
     const x=18+158*(i%7)+Math.random()*32;
