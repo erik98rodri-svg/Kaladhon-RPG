@@ -23,7 +23,7 @@ var q = (e, t, n = {}) => K(`button`, { type: `button`, ...n, click: t }, e),
     advance() {
       this.step?.();
     }
-    show(e) {
+    show(e,onLine) {
       return new Promise((t) => {
         let n = 0,
           r = 0,
@@ -32,10 +32,14 @@ var q = (e, t, n = {}) => K(`button`, { type: `button`, ...n, click: t }, e),
           o = K(`p`, { class: `say`, "aria-live": `polite` }),
           s = q(`Seguir`, () => this.advance(), { class: `next` }),
           c = K(`div`, { class: `dialog` }, a, o, s);
+        if(onLine)c.append(q("Omitir",()=>{
+          clearInterval(r);this.step=null;c.remove();t();
+        },{class:"skipScene"}));
         J(`overlay`).append(c);
         let l = () => e[n].text,
           u = () => {
             clearInterval(r),
+              onLine?.(e[n]),
               dialogueArt(c, e[n].who),
               (a.textContent = e[n].who),
               (a.hidden = !e[n].who);

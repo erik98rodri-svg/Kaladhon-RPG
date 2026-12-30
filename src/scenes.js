@@ -1,6 +1,6 @@
 var H = 82,
   U = {
-    family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
+    cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -94,7 +94,7 @@ var H = 82,
         if(e.type==="family")showFamily(this,e,e.name==="taren");
         else if(e.type==="dispatch"){
           addResident(this,e,8);
-          this.add.text(e.x+8,e.y-23,"!",{font:"bold 12px Georgia",color:"#ffdc73",backgroundColor:"#462434",padding:{x:3,y:0}}).setOrigin(.5).setDepth(602);
+          if(t.quest==="correo")this.mailMark=this.add.text(e.x+8,e.y-30,"!",{font:"bold 12px Georgia",color:"#ffdc73",backgroundColor:"#462434",padding:{x:3,y:0}}).setOrigin(.5).setDepth(602);
         } else if (e.type === `decor`)
           this.add
             .image(e.x, e.y, e.name)
@@ -172,7 +172,10 @@ var H = 82,
         i.setDepth(-2);
         harborLights(this,t.settings.reduceMotion);
       }
-      if(e==="room_familia"){
+      if(e==="room_almacen"){
+        i.setDepth(-2);
+        warehouseLight(this,t.settings.reduceMotion);
+      } else if(e==="room_familia"){
         i.setDepth(-2);
         dressHome(this,t);
       } else if (this.map.room) {
@@ -189,6 +192,8 @@ var H = 82,
         this.add.circle(x,y,7,0x382334,.86).setDepth(600);
         this.add.polygon(x,y,[0,4,4,0,8,4,4,8],0xffda80).setDepth(601);
       }
+      this.saltMark=null;
+      saltMarker(this,t);
       markBoatGoal(this,t);
       this.kShadow = this.add.ellipse(0, 0, 15, 5, 0x15132b, 0.42);
       for (const obj of this.map.objects)

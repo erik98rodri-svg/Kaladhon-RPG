@@ -62,6 +62,7 @@ function jobList(st) {
   return panelBox(
     "jobs",
     partTitle("Encargos opcionales"),
+    panelBox("detail",partTitle((saltStage(st)===3?"✓ ":"")+"La cuenta de la sal"),K("p",{},saltSteps[saltStage(st)])),
     panelBox("detail",partTitle((boatStage(st)===3?"✓ ":"")+"El primer viaje de Taren"),K("p",{},boatSteps[boatStage(st)])),
     ...Object.entries(jobDefs).map(([id, job]) => {
       const x = jobProgress(st, id);
@@ -232,7 +233,7 @@ function fieldbook(st) {
   ];
 }
 function atlas(st, local) {
-  const home = ["room_familia","map_gaviota"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
+  const home = ["room_familia","map_gaviota","room_almacen"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
   const sites = [
     ["Arthanys", 26, 27, "Capital de Rodgar y sede del rey."],
     ["Rodgar", 36, 42],

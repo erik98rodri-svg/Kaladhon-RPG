@@ -126,7 +126,7 @@ var ar = class {
       a = K(
         `div`,
         { class: this.state.settings.reduceMotion ? "title still" : "title" },
-        K(`p`, { class: `kicker` }, `CORVADAN  ·  DEMO`),
+        K(`p`, { class: `kicker` }, `PUERTO GAVIOTA  ·  DEMO`),
         K(`h1`, {}, `Kaladhon`),
         K(`p`, { class: `sub` }, `La reliquia desaparecida`),
         K(
@@ -195,7 +195,7 @@ var ar = class {
       this.spawn("room_familia","inicio"),
       this.start(e),
       (this.locked = !0),
-      await this.say(`intro`),
+      await familyOpening(this),
       await this.autosave(),
       (this.locked = !1);
   }
@@ -219,12 +219,14 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))
+      if(e.type==="cargo")await handleCargo(this,e);
+      else if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))
         await familyAction(this,e);
       else if (e.type === "dispatch") {
         await this.say(t.quest==="correo"?"port_order":"port_again");
         if(t.quest==="correo") {
           this.setQuest("viaje");
+          this.world.mailMark?.destroy();
           await this.autosave();
         }
       } else if (e.type === "ship") await inspectFleet(this,e);

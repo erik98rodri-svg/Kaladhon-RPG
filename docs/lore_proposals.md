@@ -28,3 +28,7 @@ Los mercantes de Arthanys llevan el escudo en la vela central por indicación de
 ## Familia de Roghan
 
 Mara y Taren son nombres de trabajo. Los diálogos, el barco El Regreso y la ubicación de la entrada junto al tendedero son propuestas de la demo.
+
+## 0.4.2 · Puerto Gaviota
+
+Las frases del prólogo, la cuenta de los seis sacos y los oficios de los vecinos son propuestas de ambientación. El trabajo no condiciona la llamada del rey. La duración del permiso de Roghan sigue abierta.

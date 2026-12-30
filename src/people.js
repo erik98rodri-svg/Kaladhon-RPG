@@ -11,7 +11,7 @@ const plazaRoutes = [
 function populateCity(scene,routes=plazaRoutes) {
   const people=routes.map(([name,title,row,left,right,lane,speed],i)=>{
     const person=roomPoint("notice",name,left,lane,{text:name,label:"Hablar · "+title});
-    person.x+=Math.round((right-left)*16*[.62,.28,.7,.45,.48,.35][i]);
+    person.x+=Math.round((right-left)*16*[.62,.28,.7,.45,.48,.35][i%6]);
     return Object.assign(person,{row,left:left*16,right:right*16,speed,
       dir:i%2?-1:1,rest:0,walked:0});
   });

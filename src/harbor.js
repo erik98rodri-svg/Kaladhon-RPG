@@ -44,9 +44,25 @@ function buildHarbor() {
   lane(15,26,17,30); lane(9,24,15,25);
   lane(24,28,27,29); lane(33,24,33,26);
   lane(22,16,27,16); lane(1,15,2,15);
+  // Widen the lanes in front of the warehouse, around the stalls and on the southern turn.
+  lane(9,22,25,22); lane(9,23,20,23);
+  lane(25,20,26,21); lane(27,24,28,27);
+  lane(19,29,25,29); lane(21,30,23,30);
+  lane(34,30,45,30); lane(42,25,44,29);
+  lane(46,22,50,23); lane(54,24,55,24);
+  lane(54,32,55,34); lane(58,33,61,34);
+  lane(59,42,62,43); lane(59,44,60,46);
+  lane(34,32,37,32); lane(31,35,34,37);
   // Harbour walls, bollards and crane bases.
   for(const x of [19,20,21,51,52,53,54]) tiles[15*72+x]=5;
   const objects=[
+    roomPoint("portal","almacen",12,21,{to:"room_almacen",spawn:"inicio",label:"Entrar al almacén"}),
+    roomPoint("spawn","lonja_oeste",12,22),
+    {...roomPoint("cargo","lonjera",39,30,{label:"Hablar con la comerciante"}),row:2},
+    {...roomPoint("notice","redes",15,23,{label:"Hablar con la redera",text:"port_nets"}),row:7},
+    {...roomPoint("notice","vigia",49,14,{label:"Hablar con el vigía",text:"port_watch"}),row:1},
+    roomPoint("notice","cartel_oeste",26,29,{text:"sign_west",label:"Leer el poste oeste"}),
+    roomPoint("notice","cartel_este",54,29,{text:"sign_east",label:"Leer el poste este"}),
     roomPoint("spawn","inicio",31,41),
     roomPoint("spawn","desde_ciudad",60,45),
     roomPoint("dispatch","correo",31,30,{label:"Hablar con el correo"}),
@@ -74,7 +90,9 @@ function harborLife(scene) {
     ["grumete","Grumete",11,40,48,15,23],
     ["patrona","Patrona",9,57,68,16,18],
     ["salazon","Pescadera",7,8,23,31,15],
-    ["velero","Velero",8,39,50,31,19],
+    ["velero","Velero",8,41,50,31,19],
+    ["recadero","Recadero",11,10,20,22,25],
+    ["viajera","Viajera",9,56,63,34,18],
   ];
   const stage=boatStage(scene.game_.state);
   scene.map.objects=scene.map.objects.map(obj=>{
@@ -84,6 +102,7 @@ function harborLife(scene) {
   populateCity(scene,routes);
 }
 function harborLights(scene,still) {
+  portSigns(scene,still);
   scene.add.image(0,0,"puerto").setOrigin(0).setScale(.75).setDepth(-1);
   // Mark the ends of the lanes with visible timber rails.
   for(const [x,y,width] of [[30,48,14],[68,30,1],[5,18,3],[56,48,3],[62,48,2]]){

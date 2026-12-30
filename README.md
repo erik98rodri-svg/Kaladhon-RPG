@@ -69,3 +69,13 @@ Ejecuta python tests/test_harbor.py para verificar el inicio, las rutas conectad
 En una partida nueva, habla con Taren a la derecha para aceptar el encargo opcional. Sal al sur y sigue la calle al norte. Desde la lonja, gira al este y sube por el paso de la derecha hasta el taller de velas. Regresa por la calle del mercado y ve al oeste hasta las barcas. Busca el rombo turquesa en cada etapa. El progreso se conserva en el diario. Para volver a casa, usa el rombo junto al tendedero en la calle sur de la lonja.
 
 Se conserva el esquema 1. Las partidas de 0.4.0 pueden visitar la casa sin reiniciar. El volumen de efectos controla el sonido del mar. Las pruebas de tests/test_harbor.py cubren también el encargo. Para regenerar los sprites familiares se usa python tools/family.py con Pillow.
+
+## 0.4.2 · La cuenta de la sal
+
+La escena familiar solo aparece al comenzar una partida. Puedes omitirla. Las conversaciones se avanzan con E, Espacio o Seguir. Roghan comienza solo, con las manos vacías y sin dinero.
+
+Desde casa ve al norte, gira al oeste en la lonja y busca la puerta del almacén cerca de la rampa. La encargada tiene un trabajo. Pesa la sal en la balanza de la derecha y lleva la cuenta a la comerciante del puesto azul, al este del correo. Vuelve a hablar con ella para comerciar. La recompensa solo se cobra una vez. Los rombos ámbar indican este encargo y los turquesa el de Taren. Ambos son opcionales.
+
+Ejecuta python tests/test_harbor.py -v en la raíz para probar las tres rutas. La nueva zona usa src/wharf.js y assets/almacen.png. Conserva una copia de la partida previa antes de pasar a una versión anterior, que no conoce el mapa del almacén.
+
+La prueba opcional node tests/port_paths.cjs recorre el suelo del puerto, la casa y el almacén usando el movimiento de Roghan y comprueba el alcance de las interacciones.

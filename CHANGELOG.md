@@ -1,5 +1,11 @@
 # Historial
 
+## 0.4.2 · La cuenta de la sal
+
+- Prólogo familiar con retratos e indicador de hablante. Se puede omitir.
+- Almacén al oeste, comerciantes y encargo opcional de 15 monedas. La lonja vende provisiones.
+- Nuevos habitantes y señales, espuma en la rampa y pasos ampliados. El correo pierde su marca tras entregar la convocatoria.
+
 ## 0.4.1 · El primer viaje de Taren
 
 - Casa familiar, Mara y Taren. Encargo opcional con botadura y estado persistente.

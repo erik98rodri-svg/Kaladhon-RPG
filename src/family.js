@@ -85,3 +85,29 @@ async function familyAction(game,obj){
   await game.autosave();
   Z(boatSteps[boatStage(st)]);
 }
+
+// Keep the family visible above the dialogue box, even on a second playthrough.
+async function familyOpening(game){
+  const scene=game.world;
+  const marker=scene.add.triangle(0,0,0,0,8,0,4,5,0xffde8a).setDepth(650);
+  const speakers={Taren:[168,65],Mara:[56,58],Roghan:[120,71]};
+  const oldFacing=scene.facing;
+  scene.boatMark?.setVisible(false);
+  try{
+    await game.dialog.show(y.intro,line=>{
+      const position=speakers[line.who];
+      marker.setPosition(...position);
+      scene.facing=line.who==="Mara"?"left":"right";
+      if(!game.state.settings.reduceMotion){
+        scene.tweens.killTweensOf(marker);
+        scene.tweens.add({targets:marker,y:position[1]-3,duration:420,yoyo:true,repeat:-1});
+      }
+    });
+  } finally {
+    scene.facing=oldFacing;
+    scene.tweens.killTweensOf(marker);
+    marker.destroy();
+    scene.boatMark?.setVisible(true);
+    game.input.held.clear();
+  }
+}

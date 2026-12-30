@@ -83,8 +83,8 @@ let surfStop;
 function coastAudio(map){
   surfStop?.();
   surfStop=null;
-  if(!fxContext || !["map_gaviota","room_familia"].includes(map))return;
-  const ctx=fxContext,home=map==="room_familia", wave=ctx.createBufferSource();
+  if(!fxContext || !["map_gaviota","room_familia","room_almacen"].includes(map))return;
+  const ctx=fxContext,home=["room_familia","room_almacen"].includes(map), wave=ctx.createBufferSource();
   const buffer=ctx.createBuffer(1,ctx.sampleRate*5,ctx.sampleRate);
   const channel=buffer.getChannelData(0);
   for(let i=0;i<channel.length;i++)channel[i]=Math.random()*2-1;
