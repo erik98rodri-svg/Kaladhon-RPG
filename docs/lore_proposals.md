@@ -20,3 +20,7 @@ El creador identifica a los hombres lagarto como guerreros de la guardia real. L
 ## Conversaciones en la plaza
 
 Los cinco oficios y las frases de los vecinos son ambientación provisional para la capital de mayoría humana.
+
+## Puerto Gaviota
+
+Los mercantes de Arthanys llevan el escudo en la vela central por indicación del creador. La conversación con el correo y los diálogos ambientales son propuestas para la demo.

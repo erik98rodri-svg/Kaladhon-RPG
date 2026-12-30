@@ -1,6 +1,6 @@
 var H = 82,
   U = {
-    portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
+    ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -54,6 +54,10 @@ var H = 82,
       let t = this.game_.state;
       this.residents=[];
       this.children.removeAll(!0), this.sprites.clear(), (this.map = l[e]);
+      if(e==="map_gaviota"){
+        this.map={...this.map,objects:[...this.map.objects]};
+        harborLife(this);
+      }
       if (e === "map_arthanys") {
         this.map = {
           ...this.map,
@@ -85,7 +89,10 @@ var H = 82,
       );
       for (let e of this.map.objects) {
         let n = e.y + 16;
-        if (e.type === `decor`)
+        if(e.type==="dispatch"){
+          addResident(this,e,8);
+          this.add.text(e.x+8,e.y-23,"!",{font:"bold 12px Georgia",color:"#ffdc73",backgroundColor:"#462434",padding:{x:3,y:0}}).setOrigin(.5).setDepth(602);
+        } else if (e.type === `decor`)
           this.add
             .image(e.x, e.y, e.name)
             .setScale(.5)
@@ -158,6 +165,10 @@ var H = 82,
         this.add.image(0, 0, "cityHD").setOrigin(0).setScale(0.5).setDepth(-1);
         this.add.image(0,384,"outskirts").setOrigin(0).setScale(.5).setDepth(-1);
       }
+      if(e==="map_gaviota"){
+        i.setDepth(-2);
+        harborLights(this,t.settings.reduceMotion);
+      }
       if (this.map.room) {
         i.setDepth(-2);
         this.add.image(0,0,e).setOrigin(0).setScale(.5).setDepth(-1);
@@ -167,7 +178,7 @@ var H = 82,
             this.tweens.add({targets:glow,alpha:.04,duration:410+x,yoyo:true,repeat:-1});
         }
       }
-      for (const door of this.map.objects.filter(o=>o.type==="portal")) {
+      for (const door of this.map.objects.filter(o=>["portal","portRoad","ship"].includes(o.type))) {
         const x = door.x+8, y = door.y+12;
         this.add.circle(x,y,7,0x382334,.86).setDepth(600);
         this.add.polygon(x,y,[0,4,4,0,8,4,4,8],0xffda80).setDepth(601);
@@ -220,7 +231,7 @@ var H = 82,
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          (r.type === "fig" ||
+          (r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||
@@ -342,7 +353,7 @@ var H = 82,
               (e.type !== `gate` || i.quest === `audiencia`),
           )
           .filter(
-            (e) => u(e) < (e.type === `tower` || e.type === `cave` ? 30 : 23),
+            (e) => u(e) < (e.type==="portRoad" ? 45 : e.type === `tower` || e.type === `cave` ? 30 : 23),
           )
           .sort((e,t) => Number(!!e.speed)-Number(!!t.speed) || u(e)-u(t))[0] ?? null),
         r.showPrompt(this.near ? this.near.props?.label ?? U[this.near.type] : null),

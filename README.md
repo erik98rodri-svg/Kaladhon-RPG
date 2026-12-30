@@ -6,7 +6,7 @@ Demo web de rol por turnos. Abre **Kaladhon-visual.html** con un navegador moder
 
 Usa WASD o flechas para moverte, E o espacio para interactuar y M o Esc para abrir el menú. El guardado del navegador es local. Antes de cambiar de archivo, navegador o dirección web, exporta la partida desde **Menú → Partida**. Usa **Importar partida** en la nueva versión. No subas tus partidas a GitHub.
 
-En la plaza, busca al mercader a la derecha y la higuera a la izquierda de la hoguera. Habla con el guardia junto a la salida sur para obtener otro encargo.
+En la plaza de Arthanys, busca al mercader a la derecha y la higuera a la izquierda de la hoguera. Habla con el guardia junto a la salida sur para obtener otro encargo.
 
 ## Editar y generar la demo
 
@@ -28,7 +28,7 @@ Esta versión se reconstruyó a partir de la exportación HTML de la demo. Conse
 | src/*.css | Estilos por pantalla. |
 | vendor/ | Phaser 3.90.0 incluido en la demo y licencia MIT. |
 
-Para sustituir una imagen, conserva su tamaño de celda o actualiza el registro de texturas. Para añadir un nivel, mantén únicos los nombres de cofres y encuentros y comprueba las entradas y salidas en ambos sentidos. El validador de partidas de src/storage.js enumera los mapas permitidos. Actualízalo al añadir zonas. Conserva las claves de progreso de las partidas antiguas.
+Para sustituir una imagen, conserva su tamaño de celda o actualiza el registro de texturas. Para añadir un nivel, mantén únicos los nombres de cofres y encuentros y comprueba las entradas y salidas en ambos sentidos. El validador de partidas comprueba que el mapa esté registrado. Conserva las claves de progreso de las partidas antiguas.
 
 ## Herramientas opcionales
 
@@ -55,3 +55,11 @@ Para regenerar los fondos de pixel art, ejecuta python tools/rooms.py con Pillow
 Acércate a la panadera, la tejedora, el mensajero, el porteador o el aprendiz y pulsa E cuando aparezca el aviso. Tienen prioridad los servicios y puertas si ambos están al alcance. Los vecinos dejan pasar a Roghan. Sus rutas se reinician al regresar a la plaza y se detienen con la opción de movimiento reducido.
 
 Para regenerar las animaciones de exploración ejecuta python tools/people.py con Pillow, después python build.py. Comprueba los recorridos con python tests/test_people.py.
+
+## Puerto Gaviota · 0.4.0
+
+Elige **Nueva partida** para comenzar desde cero. Exporta antes cualquier progreso que desees conservar. Continúa por la calle al norte hasta el correo real de verde, marcado con «!». Rodea los puestos por la izquierda para llegar al muelle. Pulsa E en los rombos junto al agua para contemplar las velas. Desde la lonja, avanza al este y sigue el camino hacia el sur. Interactúa con el rombo del sureste para viajar a Arthanys. El rombo del extremo oeste de la plaza permite volver.
+
+La demo permite invitar al guerrero y al hechicero de la plaza tras llegar a la capital. Para seguir solo, evita hablar con ellos. El viaje entre las ciudades es directo hasta que se construya el siguiente nivel.
+
+Ejecuta python tests/test_harbor.py para verificar el inicio, las rutas conectadas, el bloqueo de la salida, la inspección de los barcos, la recuperación del guardado y el viaje. El recorrido de tests/smoke.py prepara existencias y dinero para probar el sistema comercial.

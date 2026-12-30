@@ -6,6 +6,7 @@ class CityPeople(GameCase):
     def test_routes(self):
         self.page.set_default_timeout(60000)
         self.new_game()
+        self.js('async()=>{__qa.state.quest="audiencia";await __qa.travel("map_arthanys","inicio")}')
         routes='__qa.world.residents.filter(r=>r.obj.speed)'
         self.assertEqual(self.js(routes+'.length'),5)
         self.assertTrue(self.js(routes+'''.every(({obj})=>{

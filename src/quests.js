@@ -142,6 +142,8 @@ function journal(st) {
   const keys = Object.keys(T.stages),
     at = keys.indexOf(st.quest);
   const past = [
+    "Recibí la convocatoria en la lonja.",
+    "Llegué a Arthanys.",
     "El rey nos convocó en Arthanys.",
     "Abandonamos la ciudad por el sur.",
     "Llegamos a la atalaya de Dongar.",
@@ -157,20 +159,20 @@ function journal(st) {
         K(
           "p",
           {},
-          at
+          at > 2
             ? "Durante las Guerras de Poder se perdió una reliquia elemental. El rey cree que puede estar en una atalaya de las antiguas Órdenes de Druidas."
-            : "Me han llamado al castillo. El guerrero y el hechicero vienen conmigo.",
+            : !at ? "Un correo de palacio pregunta por mí en la lonja." : "Tharkanar I ha interrumpido mi permiso. Debo presentarme en el castillo.",
         ),
         K("hr", {}),
         K("i", {}, E[st.mapId]),
       ),
       panelBox(
         "leaf",
-        K("small", {}, at === 4 ? "FIN DE LA DEMO" : "OBJETIVO ACTUAL"),
+        K("small", {}, st.quest === "completa" ? "FIN DE LA DEMO" : "OBJETIVO ACTUAL"),
         partTitle(T.stages[st.quest]),
         K("hr", {}),
         ...past.slice(0, at).map((x) => K("p", {}, "✓ " + x)),
-        !at && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
+        at === 2 && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
       ),
     ),
   ];
@@ -229,9 +231,9 @@ function fieldbook(st) {
   ];
 }
 function atlas(st, local) {
-  const home = st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
+  const home = st.mapId==="map_gaviota" ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
   const sites = [
-    ["Arthanys", 26, 27, "Capital de Rodgar. Aquí comienza la misión."],
+    ["Arthanys", 26, 27, "Capital de Rodgar y sede del rey."],
     ["Rodgar", 36, 42],
     ["Dongar", 62, 45],
     ["Stongar", 56, 69],

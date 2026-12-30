@@ -1,5 +1,11 @@
 # Historial
 
+## 0.4.0 · Puerto Gaviota
+
+- Inicio en solitario a nivel 1 con inventario y equipo vacíos y cero monedas. Continuar conserva el grupo guardado.
+- Muelle con tres vistas de los mercantes de Arthanys, seis habitantes, mercado, convocatoria y viaje de ida y vuelta.
+- Actualización del diario, el atlas y las pruebas.
+
 ## 0.3.2 · Habitantes de Arthanys
 
 - Doce personajes de exploración comparten proporciones y sombreado. Cinco vecinos humanos recorren las calles, se detienen cerca de Roghan y tienen diálogo propio.

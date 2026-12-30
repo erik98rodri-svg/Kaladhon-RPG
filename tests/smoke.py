@@ -15,6 +15,7 @@ with sync_playwright() as p:
   print(t.locator('body').inner_text()[:700])
  show()
  t.set_default_timeout(16000)
+ t.set_default_navigation_timeout(60000)
  t.get_by_text('Nueva partida',exact=True).click()
  show()
  def snap(name):
@@ -37,6 +38,10 @@ with sync_playwright() as p:
  def trader():
   use('npc_trader')
   t.get_by_text("Higos para el viaje",exact=False).first.click()
+ # Seed the legacy market fixture explicitly, then recruit through normal interactions.
+ t.evaluate('async()=>{const g=__qa;Object.assign(g.state,{quest:"audiencia",coins:30,inventory:{pocion:2,infusion:1}});await g.travel("map_arthanys","inicio")}')
+ for ally in ("ally_special","ally_support"):
+  use(ally);talk();t.wait_for_function("!__qa.locked")
  t.evaluate('__qa.state.x=218')
  snap('nuevaplaza')
  def trade(label):

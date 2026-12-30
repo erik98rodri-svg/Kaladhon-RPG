@@ -174,11 +174,6 @@ var ar = class {
     (this.state.mapId = e), (this.state.x = n.x), (this.state.y = n.y);
   }
   start(e) {
-    for (const id of ["ally_special", "ally_support"]) {
-      if (!e.party.some((member) => member.id === id))
-        e.party.push(N(id, e.party[0].level));
-      if (!e.flags.includes("joined_" + id)) e.flags.push("joined_" + id);
-    }
     (this.state = e),
       (this.started = !0),
       J(`overlay`).replaceChildren(),
@@ -194,7 +189,9 @@ var ar = class {
   async newRun() {
     let e = L(0, 0, this.state.settings);
     (this.state = e),
-      this.spawn(`map_arthanys`, `inicio`),
+      (e.quest="correo"),
+      e.codex.push("puerto_gaviota"),
+      this.spawn("map_gaviota","inicio"),
       this.start(e),
       (this.locked = !0),
       await this.say(`intro`),
@@ -221,7 +218,20 @@ var ar = class {
     this.locked = !0;
     let t = this.state;
     try {
-      if (e.type === "portal") await this.travel(e.props.to,e.props.spawn);
+      if (e.type === "dispatch") {
+        await this.say(t.quest==="correo"?"port_order":"port_again");
+        if(t.quest==="correo") {
+          this.setQuest("viaje");
+          await this.autosave();
+        }
+      } else if (e.type === "ship") await inspectFleet(this,e);
+      else if (e.type === "portRoad") {
+        if (t.quest==="correo") await this.say("port_wait");
+        else {
+          if(t.quest==="viaje") this.setQuest("audiencia");
+          await this.travel("map_arthanys","desde_puerto");
+        }
+      } else if (e.type === "portal") await this.travel(e.props.to,e.props.spawn);
       else if (e.type === "notice") await this.say(e.props.text);
       else if (e.type === "ledger") {
         await this.say("city_register");
@@ -247,7 +257,7 @@ var ar = class {
           t.flags.push(`joined_${e.name}`),
           t.party.push(N(e.name, t.party[0].level)),
           this.world.remove(e.name),
-          Z(`${f[e.name].name} se une al grupo.`);
+          Z(`${f[e.name].name} se une al grupo.`), await this.autosave();
       else if (e.type === `chest`) {
         let n = ie(t, e.name, e.props.loot);
         n

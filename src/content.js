@@ -232,11 +232,25 @@ var d = {
   },
   t = (e, ...t) => t.map((t) => ({ who: e, text: t })),
   y = {
-    intro: t(
-      ``,
-      `Arthanys, capital de Rodgar y de todo Kaladhon.`,
-      `El rey Tharkanar I ha mandado llamar a Roghan, un Rogavor de roca maciza. Un guerrero humano y un hechicero te acompañan. El rey espera junto al castillo.`,
-    ),
+    intro: t("Puerto Gaviota","Tras las Guerras de Poder, Roghan ha vuelto de permiso junto a su familia. Esta mañana, un correo real pregunta por él en la lonja."),
+    port_order: [
+      {who:"Correo real",text:"¿Roghan? Por orden de Tharkanar I, debes presentarte en el castillo de Arthanys."},
+      {who:"Roghan",text:"Aún me quedan días de permiso. Mi hijo y yo teníamos planes."},
+      {who:"Correo real",text:"Lo sé. La orden lleva el sello del rey. El camino sale por el sureste, al final de la calle del mercado."}
+    ],
+    port_again:t("Correo real","Sigue la calle hacia el este. Al pasar la última casa, baja por el camino del sur."),
+    port_wait:t("Carretero","Un correo te busca en la lonja, bajo el toldo azul. Más vale que hables con él."),
+    port_ship:t("Mercantes de Arthanys","La cruz dorada y los cuatro colores en la vela central. Taren ya reconoce los barcos de Arthanys antes de que echen el ancla."),
+    port_fish:t("Lonja","La pesca de la madrugada descansa sobre sal gruesa."),
+    port_canvas:t("Taller de velas","Las agujas de Mara han remendado más de una de estas velas."),
+    port_home:t("Roghan","Desde aquí veo el tejado de casa, al oeste. Taren habrá vuelto a sacar su barquito al patio."),
+    port_boat:t("Rampa","Las tablas siguen húmedas. La marea acaba de bajar."),
+    estiba:t("Estibador","Antes de mediodía hay que vaciar las bodegas. Luego no hay quien aguante este sol."),
+    marinero:t("Marinero","Acércate a los rombos junto al agua para ver los escudos de las velas."),
+    grumete:t("Grumete","El capitán me ha mandado contar gaviotas. Creo que se ríe de mí."),
+    patrona:t("Patrona","Al alba entramos con la marea. Para la vuelta aún falta viento."),
+    salazon:t("Pescadera","¡Las sardinas a la sombra! Que alguien me ayude con el toldo."),
+    velero:t("Velero","El taller de velas queda al norte de esta calle, al otro lado de los puestos."),
     king_quest: t(
       `Tharkanar I`,
       `Roghan. Durante el caos de las Guerras de Poder desapareció una antigua reliquia elemental.`,
@@ -408,6 +422,8 @@ var d = {
   T = {
     title: `La reliquia desaparecida`,
     stages: {
+      correo:"Ve al norte y habla con el correo (!) en la lonja.",
+      viaje:"Toma el camino del sureste hacia Arthanys.",
       audiencia: `Habla con el rey Tharkanar I junto al castillo.`,
       partir: `Sal de Arthanys por la puerta sur.`,
       atalaya: `Llega a la antigua atalaya del bosque de Dongar.`,

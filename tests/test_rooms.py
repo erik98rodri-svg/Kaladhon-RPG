@@ -17,6 +17,7 @@ class CityRooms(GameCase):
     def test_roundtrip(self):
         self.page.set_default_timeout(60000)
         self.new_game()
+        self.js('async()=>{__qa.state.quest="audiencia";await __qa.travel("map_arthanys","inicio")}')
         for room in ('taberna','casa','posada','archivo','lonja'):
             self.approach(room)
             self.page.wait_for_function(f'__qa.state.mapId==="room_{room}" && !__qa.locked')
