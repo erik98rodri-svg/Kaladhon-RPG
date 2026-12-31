@@ -89,43 +89,17 @@ def throne():
     poly('ffd675',(136,54),(140,59),(136,64),(132,59))
     box(135,57,3,4,'b32b37')
 
-def side_doors():
-    # Cutaway masonry. The corridor floor continues out of view on each side.
-    for left in [True,False]:
+def vestibule_walls():
+    # Keep the original staggered floor untouched in both 32px openings.
+    for left in (True,False):
         def slab(x,y,w,h,c):
             box(x if left else 272-x-w,y,w,h,c)
-        for y in range(128,160,8):
-            slab(0,y,32,8,'483d50')
-            for x in range(0,32,16):
-                slab(x,y,15,7,'726579')
-                slab(x,y,15,1,'948594')
-        for start,end in [(9,128),(160,188)]:
-            slab(10,start,22,end-start,'352c40')
-            for y in range(start,end-7,8):
-                slab(12,y,18,7,'594f65')
-                slab(13,y,15,6,'847789')
-                slab(14,y,14,1,'b6a49b')
-            slab(27,start,3,end-start,'635469')
-            slab(14,start,2,end-start,'ac9a94')
-            for y in (start,end-6):
-                slab(9,y,23,6,'403446')
-                slab(10,y,21,3,'b39877')
-        # Inner half of the rear column emerges from the wall.
-        for y in range(18,65):
-            slab(22,y,8,1,'51465a')
-            slab(23,y,5,1,'9f9296')
-            slab(24,y,2,1,'c6b7a3')
-        for y in (16,57,65):
-            slab(21,y,13,6,'453749')
-            slab(22,y,11,4,'97878a')
-            slab(22,y,11,1,'ebbc80')
-        slab(0,135,32,18,'582536')
-        slab(0,137,32,14,'94283c')
-        for y in (138,149):slab(0,y,32,1,'efb762')
-        for x in (4,15,26):
-            for i in range(-3,4):slab(x+abs(i),144+i,2,1,'f4c778')
-        slab(28,128,3,32,'d6b581')
-        for y in (127,157):slab(25,y,7,3,'f6cf86')
+        for start,end in ((14,128),(160,177)):
+            slab(16,start,5,end-start,'35293e')
+            slab(17,start,3,end-start-1,'65546a')
+            slab(17,start,1,end-start-1,'79677a')
+            slab(17,start,3,1,'97808b')
+            slab(17,end-2,3,1,'4c3b50')
 
 def ward():
     for x in (48,192):
@@ -186,7 +160,8 @@ for room in ['vestibulo','trono','cocina','galeria','consejo','enfermeria','jard
             a=max(x,16)
             box(a,10+j*8,min(x+28,256)-a-1,7,rng.choice(['494056','554e64','60556a']))
             box(a,10+j*8,min(x+28,256)-a-1,1,'756b7d')
-    for x in [16,240]:trim(x,55,16,128,'665971')
+    if room!='vestibulo':
+        for x in [16,240]:trim(x,55,16,128,'665971')
     for x in [16,154]:trim(x,176,102,12,'65566a')
     trim(118,178,36,7,'83758b')
     trim(13,6,246,9,'594e64')
@@ -240,7 +215,7 @@ for room in ['vestibulo','trono','cocina','galeria','consejo','enfermeria','jard
         poly('738154',105,99,124,96,132,101,153,97,167,106,141,111,125,107,117,112)
         for x in [91,180]:candle(x,102)
         for x in [117,125,152]:box(x,100,2,5,'9f2c30')
-    if room=='vestibulo':side_doors()
+    if room=='vestibulo':vestibule_walls()
     if room=='enfermeria':ward()
     if room=='jardin':garden()
     img.resize((544,416),Image.Resampling.NEAREST).save('assets/room_'+room+'.png')

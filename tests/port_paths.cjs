@@ -26,7 +26,7 @@ for (const key of ["room_familia","room_almacen","map_gaviota","map_real","room_
   for(const point of map.objects){
     assert(queue.some(([x,y])=>Math.hypot(x*16-point.x,y*16+3-point.y)<23),
       key+" inaccesible: "+point.name);
-    if(point.type==="portal"){
+    if(["portal","exit"].includes(point.type)){
       const dest=context.l[point.props.to];
       assert(dest.objects.some(o=>o.type==="spawn" && o.name===point.props.spawn));
     }

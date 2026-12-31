@@ -63,14 +63,22 @@ function castleRoom(id,title,back,spawn,objects,blocks){
     castleDoor("salida",8,11,back,spawn,"Volver · "+E[back].split(" · ")[0]),...objects
   ]};
 }
+// The two open rows at each edge use the same walk-through exits as the world maps.
+// Keep the nearby interaction for players using the action button.
+function wingPassage(name,edge,label){
+  const to="room_"+name, direction=edge===1?1:-1;
+  return [
+    castleDoor(name,edge+direction,9,to,"inicio",label),
+    roomPoint("spawn",name,edge+3*direction,9),
+    ...[8,9].map(y=>roomPoint("exit",name+"_paso_"+y,edge,y,{to,spawn:"inicio"}))
+  ];
+}
 castleRoom("room_vestibulo","Vestíbulo","map_arthanys","desde_castillo",[
   ...[["cocina",3,"Cocina"],["trono",8,"Salón real"],["galeria",13,"Galería"]].flatMap(([name,x,title])=>[
     castleDoor(name,x,4,"room_"+name,"inicio",title),roomPoint("spawn",name,x,6)
   ]),
-  castleDoor("enfermeria",2,9,"room_enfermeria","inicio","Enfermería"),
-  roomPoint("spawn","enfermeria",4,9),
-  castleDoor("jardin",14,9,"room_jardin","inicio","Jardín medicinal"),
-  roomPoint("spawn","jardin",12,9),
+  ...wingPassage("enfermeria",1,"Enfermería"),
+  ...wingPassage("jardin",15,"Jardín medicinal"),
   castlePerson("usher",5,7,8,"Hablar con el ujier"),
   castlePerson("sentinel",11,7,5,"Hablar con el centinela")
 ],[]);

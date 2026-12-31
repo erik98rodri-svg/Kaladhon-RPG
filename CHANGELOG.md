@@ -1,5 +1,9 @@
 # Historial
 
+## 0.6.6 · Pasillos del vestíbulo
+
+- Muros laterales abiertos con baldosas continuas. Se puede cruzar caminando por ambas filas o usando el botón de interacción.
+
 ## 0.6.5 · Movimiento y profundidad
 
 - Roghan de lino con perfil, pisada y cadencia revisados. Fundidos de entrada y salida de combate, opcionales mediante Animaciones.

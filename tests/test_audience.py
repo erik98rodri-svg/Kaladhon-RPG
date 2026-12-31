@@ -4,6 +4,27 @@ from test_systems import GameCase
 import test_rooms
 
 class Audience(GameCase):
+    def test_passages(self):
+        self.page.set_default_timeout(60000)
+        self.new_game()
+        self.js("""async()=>{__qa.state.quest="audiencia";
+          await __qa.travel("room_vestibulo","inicio");
+          __qa.world.cameras.main.setZoom(2.15)}""")
+        if os.getenv("ROOM_SHOTS"):
+            self.page.wait_for_timeout(650)
+            self.page.screenshot(path='/tmp/vestibulo66.png')
+        for row in (8,9):
+            for key,room,x in [('a','room_enfermeria',64),('d','room_jardin',192)]:
+                self.js('row=>Object.assign(__qa.state,{x:128,y:row*16})',row)
+                self.page.keyboard.down(key)
+                try:
+                    self.page.wait_for_function('m=>__qa.state.mapId===m',arg=room,timeout=14000)
+                finally:
+                    self.page.keyboard.up(key)
+                self.page.wait_for_function('!__qa.locked')
+                self.door("salida","room_vestibulo")
+                self.assertEqual(self.js('__qa.state.x'),x)
+
     def test_wings(self):
         self.page.set_default_timeout(60000)
         self.new_game()

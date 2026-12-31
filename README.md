@@ -124,7 +124,7 @@ Los encargos se anotan al aceptarlos y permanecen tras completarlos. La archiver
 
 ## 0.6.5 · Movimiento y profundidad
 
-El vestíbulo tiene pasillos laterales en ambos muros. Acércate a la franja de alfombra y pulsa E para cruzar. En Arthanys puedes pasar por detrás de la parte superior de los tejados y rodear las bases de las farolas. Se ha retirado la prueba de hierba alta de la plaza. Ajustes → Animaciones → Reducidas permite omitir los fundidos de combate.
+El vestíbulo tiene pasillos laterales en ambos muros. Sigue las baldosas hacia la izquierda para entrar en la enfermería o hacia la derecha para salir al jardín medicinal. También puedes pulsar E junto al paso. En Arthanys puedes pasar por detrás de la parte superior de los tejados y rodear las bases de las farolas. Se ha retirado la prueba de hierba alta de la plaza. Ajustes → Animaciones → Reducidas permite omitir los fundidos de combate.
 
 Pruebas específicas en Chromium con Playwright
 
