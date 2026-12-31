@@ -29,7 +29,7 @@ async function audienceAction(game,obj){
     ]);
     state.flags.push("bridge_report");
   }else{
-    if(step===1)return say("Registro de permisos","Roghan · Puerto Gaviota. Permiso vigente. Para modificar este asiento se requiere el sello del capitán de guardia.");
+    if(step===1)return say("Archivera","Roghan… Aquí estás. Sigues de permiso en Puerto Gaviota. Necesito el sello del capitán para cambiarlo. Lo encontrarás en la taberna.");
     await game.dialog.show([
       {who:"Archivera",text:"El sello del capitán y la convocatoria… Sí, aquí estás. ¿Qué fecha pongo como fin del permiso?"},
       {who:"Roghan",text:"Ayer cené con mi familia. Pon hoy."},

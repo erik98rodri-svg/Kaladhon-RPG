@@ -50,9 +50,9 @@ function updateResidents(scene,dt,now,state) {
 }
 
 // Keep the logical party id independent of the selected texture.
-let roghanLook="roghan";
+let roghanLook="roghan_linen";
 function selectRoghan(settings){
-  roghanLook=settings.roghanLook==="linen"?"roghan_linen":"roghan";
+  roghanLook=settings.roghanLook==="classic"?"roghan":"roghan_linen";
 }
 
 // Each row is sorted by its roots, just like actors are sorted by their feet.

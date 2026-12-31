@@ -59,28 +59,23 @@ function jobLabel(st, id) {
   );
 }
 function jobList(st) {
-  return panelBox(
-    "jobs",
-    partTitle("Encargos opcionales"),
-    panelBox("detail",partTitle((gardenStage(st)===3?"✓ ":"")+"Un respiro para la ronda"),K("p",{},gardenSteps[gardenStage(st)])),
-    panelBox("detail",partTitle((farmStage(st)===3?"✓ ":"")+"Agua para la huerta"),K("p",{},farmSteps[farmStage(st)])),
-    panelBox("detail",partTitle((saltStage(st)===3?"✓ ":"")+"La cuenta de la sal"),K("p",{},saltSteps[saltStage(st)])),
-    panelBox("detail",partTitle((boatStage(st)===3?"✓ ":"")+"El primer viaje de Taren"),K("p",{},boatSteps[boatStage(st)])),
-    ...Object.entries(jobDefs).map(([id, job]) => {
-      const x = jobProgress(st, id);
-      return panelBox(
-        "detail",
-        partTitle(jobLabel(st, id)),
-        K("p", {}, x.text),
-        !x.done &&
-          K(
-            "small",
-            {},
-            (x.active ? x.count + " · " : "") + job.reward + " monedas",
-          ),
-      );
-    }),
-  );
+  const entries=[];
+  for(const [title,stage,steps] of [
+    ["Un respiro para la ronda",gardenStage(st),gardenSteps],
+    ["Agua para la huerta",farmStage(st),farmSteps],
+    ["La cuenta de la sal",saltStage(st),saltSteps],
+    ["El primer viaje de Taren",boatStage(st),boatSteps]
+  ]){
+    if(stage>0)entries.push(panelBox("detail",partTitle((stage===3?"✓ ":"")+title),K("p",{},steps[stage])));
+  }
+  for(const [id,job] of Object.entries(jobDefs)){
+    const progress=jobProgress(st,id);
+    if(!progress.active && !progress.done)continue;
+    entries.push(panelBox("detail",partTitle(jobLabel(st,id)),K("p",{},progress.text),
+      !progress.done && K("small",{},progress.count+" · "+job.reward+" monedas")));
+  }
+  return panelBox("jobs",partTitle("Encargos opcionales"),
+    ...entries, !entries.length && K("p",{},"Todavía no has aceptado ningún encargo."));
 }
 async function offerJob(game, id) {
   const st = game.state,

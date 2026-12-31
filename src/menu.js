@@ -277,7 +277,7 @@ var lt = [
           );
         };
       return [
-        t("Aspecto de Roghan",e.roghanLook==="linen"?"linen":"classic",
+        t("Aspecto de Roghan",e.roghanLook==="classic"?"classic":"linen",
           [["classic","Original"],["linen","Túnica de lino"]],
           value=>{
             e.roghanLook=value;

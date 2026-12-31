@@ -336,21 +336,30 @@ function sequenceEvents(battle, actor, action, bag) {
 
 function cityLife(scene) {
   const still = scene.game_.state.settings.reduceMotion;
-  for (const x of [230, 346])
-    for (const y of [165, 262]) {
-      const light = scene.add.container(x, y).setDepth(450);
-      for (let r = 5; r <= 35; r += 3)
-        light.add(scene.add.circle(0, 0, r, 0xffad43, 0.033));
-      if (!still)
-        scene.tweens.add({
-          targets: light,
-          alpha: 0.52,
-          duration: 740 + x + y,
-          yoyo: true,
-          repeat: -1,
-          ease: "Sine.inOut",
-        });
+  // The baked lamps sit at these exact foot positions. Paint the metalwork
+  // on a separate layer so actors can pass in front of or behind the post.
+  for(const x of [230,346])for(const base of [185,282]){
+    const lamp=scene.add.container(x,base).setName("farola").setDepth(base);
+    const metal=scene.add.graphics();
+    metal.fillStyle(0x302636).fillEllipse(0,0,12,4).fillRect(-2,-18,4,18);
+    metal.fillStyle(0x985230).fillRect(-1,-18,2,17).fillRect(-4,-3,8,2);
+    metal.fillStyle(0xe4a55b).fillRect(-1,-15,1,13).fillRect(-3,-4,6,1);
+    metal.fillStyle(0x472b31).fillRect(-5,-24,10,10);
+    metal.fillStyle(0xf48e30).fillRect(-4,-23,8,7);
+    metal.fillStyle(0xffed96).fillRect(-3,-23,5,6);
+    metal.fillStyle(0xfffbc3).fillRect(-2,-22,2,4);
+    metal.fillStyle(0x813d29).fillRect(2,-23,1,7);
+    metal.fillStyle(0x38293a).fillTriangle(-7,-24,0,-30,7,-24);
+    metal.fillStyle(0xb56339).fillTriangle(-5,-25,0,-29,1,-25);
+    metal.fillStyle(0xf3b965).fillRect(-1,-31,2,2).fillRect(-4,-15,8,1);
+    lamp.add(metal);
+    const halo=scene.add.container(x,base-20).setDepth(base+.1);
+    for(let r=5;r<=35;r+=3)halo.add(scene.add.circle(0,0,r,0xffad43,.033));
+    if(!still){
+      scene.tweens.add({targets:halo,alpha:.52,duration:260+x,yoyo:true,repeat:-1});
+      halo.once("destroy",()=>scene.tweens.killTweensOf(halo));
     }
+  }
   for (const [x, y] of [
     [106, 72],
     [470, 69],

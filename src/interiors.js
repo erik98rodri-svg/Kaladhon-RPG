@@ -3,7 +3,7 @@ const cityRooms = [
   ["taberna","Taberna",10,11,"notice","Leer la carta"],
   ["casa","Vivienda",6,6,"notice","Mirar el fuego"],
   ["posada", "Posada", 6, 11, "bed", "Descansar"],
-  ["archivo", "Archivo", 30, 6, "ledger", "Leer el registro"],
+  ["archivo", "Archivo", 30, 6, "ledger", "Hablar con la archivera"],
   ["lonja", "Tienda", 26, 11, "counter", "Comerciar"],
 ];
 function roomPoint(type, name, tx, ty, props = {}) {

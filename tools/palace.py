@@ -61,22 +61,53 @@ def candle(x,y):
     box(x-3,y,7,2,'e6a14c');box(x-1,y-7,3,7,'ffe2a6')
     oval(x-2,y-13,5,7,'ff9229');box(x,y-11,1,4,'fffbd5')
 def throne():
-    for y,w in [(93,84),(87,76),(81,68)]:trim(136-w//2,y,w,9,'978697')
-    trim(119,49,34,41,'bd8138');trim(122,51,28,36,'812037')
-    for x in [118,150]:
-        trim(x,47,5,40);oval(x-1,45,7,7,'ffc957')
-    trim(123,83,26,8,'8f263d')
+    # Shallow dais, carved high back and a seat projecting beyond the back posts.
+    for y,w in [(94,78),(90,68),(86,58)]:
+        trim(136-w//2,y,w,7,'857887')
+    oval(112,86,48,9,'403144')
+    for inset,c in [(0,'462332'),(1,'b87735'),(3,'ffcf74'),(4,'70312e'),(6,'9e2741')]:
+        x=136
+        w=17-inset
+        poly(c,(x-w,85),(x-w,61+inset),(x-9,59+inset),
+             (x,51+inset),(x+9,59+inset),(x+w,61+inset),(x+w,85))
+    for j in [-1,1]:
+        a=136+j*15
+        trim(a-2,58,5,28,'95512c')
+        poly('f3b44f',(a,51),(a+3,57),(a,61),(a-3,57))
+        box(a-1,55,2,3,'ffed98')
+    oval(120,79,32,12,'6a2734')
+    oval(121,78,30,9,'d4424d')
+    box(123,85,26,2,'ffc662')
+    for j in [-1,1]:
+        a=136+j*17
+        trim(a-3,78,7,15,'82402b')
+        trim(a-4,89,9,5,'b36c31')
+        poly('67332d',(a-4,81),(a+4,81),(a+4-4*j,72),(a-4-4*j,72))
+        oval(a-4,76,9,7,'e49d42')
+        oval(a-3,76,5,4,'ffdd84')
+        box(a-1,81,3,3,'954129')
+    poly('ffd675',(136,54),(140,59),(136,64),(132,59))
+    box(135,57,3,4,'b32b37')
 
 def side_doors():
-    for x,dx in [(16,16),(240,-16)]:
-        box(x,118,16,45,'211d30')
-        for y in (114,159):trim(x-2,y,20,7,'816c72')
-        for y in (133,142,151):trim(x,y,16,8,'675b69')
-        trim(x+dx,121,16,7,'764230')
-        box(x+dx+2,123,12,2,'ca8f4e')
-    box(38,118,4,12,'ffedc5');box(34,122,12,4,'ffedc5')
-    oval(226,117,6,9,'88ac56');oval(232,119,6,7,'b1d769')
-    box(231,124,2,6,'c8dc80')
+    for x in (29,242):
+        # Recessed arch, iron straps and a worn step at the threshold.
+        for r,c in [(16,'30293e'),(15,'a59aa0'),(13,'72677b'),(11,'32283b'),(9,'81462f')]:
+            oval(x-r,132-r,2*r+1,2*r+1,c)
+            box(x-r,132,2*r+1,24,c)
+        for i in range(-8,9,4):
+            top=132-int((81-i*i)**.5)
+            box(x+i,top,1,156-top,'542f2a')
+            box(x+i+1,top+1,1,154-top,'b66c3a')
+        for side in (-1,1):
+            for y in (131,139,147):trim(x+side*14-3,y,7,8,'847789')
+        trim(x-3,115,7,8,'ae9784')
+        for y in (132,148):
+            box(x-9,y,19,3,'392f41')
+            for i in (-7,0,7):box(x+i,y,1,1,'dba361')
+        oval(x+3,138,5,6,'e1a354');oval(x+4,139,3,4,'533135')
+        trim(x-15,155,31,5,'94838a')
+        trim(x-17,159,35,5,'766e7c')
 
 def ward():
     for x in (48,192):

@@ -95,10 +95,10 @@ var H = 82,
       );
       for (let e of this.map.objects) {
         let n = e.y + 16;
-        if(e.type==="counter"){
-          addResident(this,e,residentRows.npc_trader);
-          // Keep the merchant behind the existing fruit counter.
-          this.sprites.get(e.name).setPosition(e.x+4,77).setCrop(0,0,48,46);
+        if(e.type==="counter" || e.type==="ledger"){
+          addResident(this,e,e.type==="ledger"?9:residentRows.npc_trader);
+          // Keep both attendants behind their counters.
+          this.sprites.get(e.name).setPosition(e.x+(e.type==="ledger"?9:4),77).setCrop(0,0,48,46);
         }else if(e.type==="family")showFamily(this,e,e.name==="taren");
         else if(e.type==="dispatch"){
           addResident(this,e,8);
@@ -201,6 +201,7 @@ var H = 82,
         }
       }
       for (const door of this.map.objects.filter(o=>["portal","portRoad","ship"].includes(o.type))) {
+        if(e==="room_vestibulo" && ["jardin","enfermeria"].includes(door.name))continue;
         const x = door.x+8, y = door.y+12;
         this.add.circle(x,y,7,0x382334,.86).setDepth(600);
         this.add.polygon(x,y,[0,4,4,0,8,4,4,8],0xffda80).setDepth(601);

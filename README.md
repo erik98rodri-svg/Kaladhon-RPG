@@ -110,8 +110,14 @@ Para revisar la colocación de personajes, ejecuta `python tests/test_staging.py
 
 ## 0.6.3 · Túnica de lino
 
-En Menú → Ajustes → Aspecto de Roghan puedes alternar entre Original y Túnica de lino. El cambio actualiza el autoguardado. Las partidas sin preferencia siguen usando el original.
+En Menú → Ajustes → Aspecto de Roghan puedes alternar entre Original y Túnica de lino. El cambio actualiza el autoguardado. Desde 0.6.4, las partidas sin preferencia usan la túnica de lino.
 
 En la plaza de Arthanys, cruza la hierba a la derecha de la taberna o a la izquierda de la tienda. Las hojas se ordenan según la altura de los pies y se mueven al pasar si las animaciones están activadas. Se conservan las colisiones de la higuera, la hoguera y los edificios.
 
 Regenera solo la variante con `python tools/linen.py` y Pillow. Verifica los cambios con `python tests/test_linen.py -v`.
+
+## 0.6.4 · Detalles de Arthanys
+
+La túnica de lino aparece al empezar y al cargar partidas sin una elección previa. Si ya elegiste Original, puedes cambiarlo en Menú → Ajustes → Aspecto de Roghan.
+
+Los encargos se anotan al aceptarlos y permanecen tras completarlos. La archivera se encuentra tras la mesa de la izquierda. Las puertas laterales del vestíbulo conservan sus posiciones y muestran el destino al acercarse. Comprueba los detalles con `python tests/test_city_details.py -v`.

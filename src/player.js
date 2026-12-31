@@ -69,6 +69,7 @@ function F(e, t) {
   return e.level === 10 && (e.xp = 0), n.length && P(e), n;
 }
 var I = () => ({
+  roghanLook:"linen",
   textSpeed: `normal`,
   textSize: `normal`,
   reduceMotion:

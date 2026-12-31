@@ -1,5 +1,12 @@
 # Historial
 
+## 0.6.4 · Detalles de Arthanys
+
+- La archivera atiende el registro y las farolas se ordenan por la posición de su base.
+- El diario muestra los encargos aceptados y completados.
+- Trono con asiento, respaldo y reposabrazos. Puertas laterales de madera sin símbolos.
+- Túnica de lino por defecto. Se conserva la selección explícita del aspecto original.
+
 ## 0.6.3 · Túnica de lino
 
 - Variante opcional de Roghan con brazos de piedra al descubierto y cinturón sin hebilla. Disponible en Ajustes.

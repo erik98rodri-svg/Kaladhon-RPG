@@ -20,6 +20,8 @@ class Linen(GameCase):
         self.js("""async()=>{const g=__qa;g.state.quest='audiencia';
           await g.travel('map_arthanys','inicio');
           Object.assign(g.state,{x:365,y:204});g.world.facing='down'}""")
+        self.assertEqual(self.js('__qa.world.hero.texture.key'),'roghan_linen')
+        self.choose('classic')
         self.assertEqual(self.js('__qa.world.hero.texture.key'),'roghan')
         self.snap('original')
         self.choose('linen')
