@@ -9,4 +9,4 @@ Indicaciones del creador en la conversación de diseño de este nivel.
 - Los Zorak son cánidos salvajes. Los Darnak se parecen a jabalíes.
 - Para una actualización posterior de Arthanys, situar junto a Tharkanar I a su esposa Lirien, joven, guapa y rubia, y a su hijo Ferenar II.
 
-El interior de Myred y la familia real quedan pendientes. Las aportaciones narrativas del prototipo figuran en lore_proposals.md.
+La versión 0.8.0 incorpora el mercado y la taberna. Quedan pendientes el interior del gremio y la familia real. Las aportaciones narrativas del prototipo figuran en lore_proposals.md.

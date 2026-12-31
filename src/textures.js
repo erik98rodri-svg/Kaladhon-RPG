@@ -1,4 +1,6 @@
 var u = [
+  ["map_quarter","@@assets/map_quarter.png@@"],
+  ["map_inn","@@assets/map_inn.png@@"],
   ["myred_sacks","@@assets/myred_sacks.png@@"],
   ["myred","@@assets/myred.png@@"],
   ["myred_mill","@@assets/myred_mill.png@@"],

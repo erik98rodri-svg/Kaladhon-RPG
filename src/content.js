@@ -459,7 +459,7 @@ var d = {
       audiencia: `Habla con Tharkanar I en el salón real del castillo.`,
       partir: `Sal por la puerta sur hacia Myred.`,
       rumbo_myred:"Cruza el puente y llama a las puertas de Myred.",
-      umbral_myred:"Has llegado a Myred · Fin de este capítulo.",
+      umbral_myred:"Sigue la pista del inventario en Myred.",
       atalaya: `Llega a la antigua atalaya del bosque de Dongar.`,
       puerta: `Examina la puerta de la atalaya.`,
       completa: `Demo completada.`,

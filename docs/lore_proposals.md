@@ -52,3 +52,7 @@ La sanadora y el guardia de ronda forman parte de un encargo opcional de la demo
 ## 0.7.0 · Camino a Myred
 
 El inventario vendido en Myred es una pista propuesta para unir la audiencia con el barrio del mercado. Quedan abiertos el comprador y la naturaleza de la reliquia. El molino, la harina, el campamento y el carro que detiene el paso al final de la demo son elementos provisionales del nivel.
+
+## 0.8.0 · Barrio del mercado
+
+La Jarra Tuerta, la librera, el hombre del guante blanco, la señal de la jarra rota, la contraseña de tres golpes y la brújula del marinero son propuestas de la demo. El forastero afirma que el gremio tiene el inventario. La fiabilidad de esa información y la identidad del futuro compañero quedan abiertas.

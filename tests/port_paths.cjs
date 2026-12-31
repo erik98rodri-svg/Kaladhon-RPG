@@ -4,15 +4,15 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const context = vm.createContext({ d:{zarpazo:{}}, l:{map_arthanys:{objects:[{type:"spawn",name:"desde_dongar"},{name:"npc_tharkanar",tx:17,ty:8}]}}, E:{map_arthanys:"Arthanys"}, p:{}, m:{} });
-for (const name of ["interiors","harbor","family","wharf","road","myred","player"]) {
+for (const name of ["interiors","harbor","family","wharf","road","myred","quarter_layout","quarter","player"]) {
   const script=fs.readFileSync("src/"+name+".js","utf8");
   vm.runInContext(script,context,{filename:name+".js"});
 }
-for (const key of ["room_familia","room_almacen","map_gaviota","map_real","map_myred","room_vestibulo","room_cocina","room_trono","room_galeria","room_consejo","room_enfermeria","room_jardin"]) {
+for (const key of ["room_familia","room_almacen","map_gaviota","map_real","map_myred","map_quarter","map_inn","room_vestibulo","room_cocina","room_trono","room_galeria","room_consejo","room_enfermeria","room_jardin"]) {
   const map=context.l[key], start=map.objects.find(p=>p.name==="inicio");
   const blocked=(x,y)=>x<0||y<0||x>=map.width||y>=map.height||
     map.solid.has(map.tiles[y*map.width+x])||
-    map.objects.some(o=>(["palace","road","trail"].includes(o.type) && o.row!==undefined || ["family","dispatch"].includes(o.type)||o.name==="lonjera")&&o.tx===x&&o.ty===y);
+    map.objects.some(o=>(["palace","road","trail","local"].includes(o.type) && o.row!==undefined || ["family","dispatch"].includes(o.type)||o.name==="lonjera")&&o.tx===x&&o.ty===y);
   const queue=[[start.tx,start.ty]], visited=new Set();
   for(let i=0;i<queue.length;i++) {
     const [x,y]=queue[i], index=y*map.width+x;

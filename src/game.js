@@ -222,6 +222,7 @@ var ar = class {
       if(audienceStep(t) && ["palace_watch","npc_tharkanar","royal_lizard","archivo_service"].includes(e.name))
         await audienceAction(this,e);
       else if(e.type==="palace" && e.name!=="npc_tharkanar")await visitPalace(this,e.name);
+      else if(e.type==="local")await quarterAction(this,e);
       else if(e.type==="trail")await trailAction(this,e);
       else if(e.type==="road")await roadAction(this,e);
       else if(e.type==="cargo")await handleCargo(this,e);

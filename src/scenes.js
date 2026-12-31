@@ -1,7 +1,7 @@
-function mapZoom(id){return id==="map_real"?1.38:id==="map_gaviota"?1.65:2}
+function mapZoom(id){return id==="map_inn"?1.5:id==="map_real"?1.38:id==="map_gaviota"?1.65:2}
 var H = 82,
   U = {
-    trail:"Examinar", palace:"Hablar", road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
+    local:"Hablar", trail:"Examinar", palace:"Hablar", road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -61,6 +61,7 @@ var H = 82,
       this.residents=[];
       this.boatMark=this.waitingChild=null;
       this.children.removeAll(!0), this.sprites.clear(), (this.map = l[e]);
+      if(this.map.quarter)quarterLife(this);
       if(e==="map_real")prepareRoad(this,t);
       if(e==="map_gaviota"){
         this.map={...this.map,objects:this.map.objects.map(point=>({...point}))};
@@ -163,6 +164,7 @@ var H = 82,
             .setDepth(e.y + 32),
         );
       }
+      if(this.map.quarter){i.setVisible(false);quarterWeather(this,t.settings.reduceMotion)}
       if(e==="map_myred"){i.setDepth(-1);drawMyred(this,t)}
       if (e === "map_dongar") {
         i.setVisible(false);
@@ -276,7 +278,7 @@ var H = 82,
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          ((r.name==="lonjera") || (["road","palace","trail"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
+          ((r.type==="local" && r.row!==undefined && !r.speed) || (r.name==="lonjera") || (["road","palace","trail"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||

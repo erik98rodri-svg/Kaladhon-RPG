@@ -1,5 +1,10 @@
 # Historial
 
+## 0.8.0 · Barrio del mercado de Myred
+
+- Acceso desde el rastrillo, avenida con patrullas, mercado de segunda mano, callejones y taberna La Jarra Tuerta.
+- Investigación del inventario, encargo La gaviota de latón y venta de pociones. Se conserva el estado umbral_myred de la versión anterior.
+
 ## 0.7.0 · Camino a Myred
 
 - Ruta desde Arthanys hasta las puertas de Myred, molino animado, encargo opcional, campamento y escondite.

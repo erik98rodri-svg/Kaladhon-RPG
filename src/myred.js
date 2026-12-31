@@ -23,6 +23,7 @@ function buildMyred(){
   wall(0,51,11,1);wall(14,51,22,1);
   const objects=[
     roomPoint("spawn","inicio",12,48),
+    roomPoint("spawn","desde_myred",24,6),
     ...[11,12,13].map(x=>roomPoint("exit","capital_"+x,x,51,{to:"map_arthanys",spawn:"desde_dongar"})),
     {...roomPoint("trail","miller",8,40,{label:"Hablar con el molinero"}),row:10},
     roomPoint("trail","flour",28,31,{label:"Examinar los sacos"}),
@@ -81,10 +82,11 @@ async function trailAction(game,obj){
   if(obj.name==="waypost")return say("Letrero","Norte · Myred por el puente.   Sur · Arthanys.   Oeste · Molino.");
   if(obj.name==="myred_gate"){
     if(st.quest==="rumbo_myred"){
-      await game.dialog.show([{who:"Guardia",text:"¿Vienes de la capital? Espera aquí. Hay un carro atascado al otro lado del rastrillo."},
+      await game.dialog.show([{who:"Guardia",text:"¿Vienes de la capital? Ya hemos apartado el carro. Adelante."},
       {who:"Roghan",text:"Por encima del ruido de las ruedas oigo a los pregoneros. Hasta aquí llega el olor a ropa húmeda."}]);
       game.setQuest("umbral_myred");
-    }else return say("Guardia","El paso sigue cerrado. Puedes volver al molino mientras despejamos la entrada.");
+    }
+    return game.travel("map_quarter","inicio");
   }else if(obj.name==="flour"){
     if(stage!==1)return say("Roghan",stage?"Quedan unas migas junto a las brasas frías.":"Harina. Alguien ha marcado los sacos con dos aspas rojas.");
     await say("Roghan","Dos aspas rojas. Aún están secos. Me los llevo antes de que llueva.");

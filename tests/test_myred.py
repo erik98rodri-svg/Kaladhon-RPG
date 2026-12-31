@@ -4,6 +4,58 @@ from test_systems import GameCase
 import test_audience
 
 class Myred(GameCase):
+    def test_quarter(self):
+        self.page.set_default_timeout(60000)
+        self.new_game()
+        self.js("""async()=>{__qa.state.quest="umbral_myred";
+          await __qa.travel("map_myred","desde_myred")}""")
+        self.approach("myred_gate")
+        self.page.wait_for_function('__qa.state.mapId==="map_quarter" && !__qa.locked')
+        self.js('Object.assign(__qa.state,{x:288,y:332})')
+        self.shot("Avenida")
+        self.talk("mark")
+        self.assertFalse(self.js('__qa.state.flags.includes("guild_mark")'))
+        self.js('Object.assign(__qa.state,{x:122,y:278})')
+        self.shot("Mercado")
+        self.talk("books")
+        self.js('Object.assign(__qa.state,{x:362,y:226})')
+        self.shot("Taberna")
+        self.approach("meson")
+        self.page.wait_for_function('__qa.state.mapId==="map_inn" && !__qa.locked')
+        self.shot("Jarra")
+        self.approach("sailor")
+        self.page.wait_for_function("__qa.dialog.open")
+        while self.js("__qa.dialog.open"):
+            self.js("__qa.dialog.advance()")
+        self.button("Aceptar")
+        self.page.wait_for_function("__qa.dialog.open")
+        while self.js("__qa.dialog.open"):
+            self.js("__qa.dialog.advance()")
+        self.page.wait_for_function("!__qa.locked")
+        self.talk("stranger")
+        self.reload()
+        self.button("Continuar")
+        self.page.wait_for_function('__qa.state.mapId==="map_inn" && !__qa.locked')
+        self.approach("calle")
+        self.page.wait_for_function('__qa.state.mapId==="map_quarter" && !__qa.locked')
+        self.talk("mark")
+        self.assertTrue(self.js('async()=> (await __t.load("auto")).flags.includes("guild_mark")'))
+
+        self.talk("odds")
+        before=self.js("__qa.state.coins")
+        self.approach("meson")
+        self.page.wait_for_function('__qa.state.mapId==="map_inn" && !__qa.locked')
+        self.talk("sailor")
+        self.talk("sailor")
+        self.assertEqual(self.js("__qa.state.coins"),before+16)
+        self.approach("calle")
+        self.page.wait_for_function('__qa.state.mapId==="map_quarter" && !__qa.locked')
+        self.approach("remedies")
+        self.button("Comprar")
+        self.page.wait_for_function("!__qa.locked")
+        self.assertEqual(self.js("__qa.state.coins"),before+6)
+        self.assertEqual(self.js("__qa.state.inventory.pocion"),1)
+
     approach = test_audience.Audience.approach
     talk = test_audience.Audience.talk
 
@@ -43,6 +95,9 @@ class Myred(GameCase):
         self.talk('myred_gate')
         self.assertEqual(self.js('__qa.state.quest'),'umbral_myred')
         self.assertEqual(self.js('async()=> (await __t.load("auto")).quest'),'umbral_myred')
+        self.assertEqual(self.js('__qa.state.mapId'),'map_quarter')
+        self.js('Object.assign(__qa.state,{x:288,y:464})')
+        self.page.wait_for_function('__qa.state.mapId==="map_myred" && !__qa.locked')
         self.js('Object.assign(__qa.state,{x:192,y:816})')
         self.page.wait_for_function('__qa.state.mapId==="map_arthanys" && !__qa.locked')
         self.js('async()=>{await __qa.travel("map_dongar","inicio")}')

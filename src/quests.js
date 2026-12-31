@@ -62,6 +62,7 @@ function jobList(st) {
   const entries=[];
   for(const [title,stage,steps] of [
     ["Un respiro para la ronda",gardenStage(st),gardenSteps],
+    ["La gaviota de latón",compassStage(st),compassSteps],
     ["Harina para mañana",millStage(st),millSteps],
     ["Agua para la huerta",farmStage(st),farmSteps],
     ["La cuenta de la sal",saltStage(st),saltSteps],
@@ -172,6 +173,8 @@ function journal(st) {
         K("small", {}, st.quest === "completa" ? "FIN DE LA DEMO" : "OBJETIVO ACTUAL"),
         partTitle(roadGoal(st)),
         K("hr", {}),
+        st.flags.includes("book_sale") && K("p",{},"✓ La librera me habló del hombre del guante blanco."),
+        st.flags.includes("guild_word") && K("p",{},"✓ El gremio tiene el inventario."),
         ...past.slice(0, legacy?at-2:at).map((x) => K("p", {}, "✓ " + x)),
         at===2 && st.flags.includes("bridge_report") && K("p",{},"✓ El parte del puente"),
         at===2 && st.flags.includes("royal_roll") && K("p",{},"✓ El fin del permiso"),
@@ -234,9 +237,10 @@ function fieldbook(st) {
   ];
 }
 function atlas(st, local) {
-  const home = st.mapId==="map_myred"?"Camino a Myred":st.mapId==="map_real"?"Camino Real":["room_familia","map_gaviota","room_almacen"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
+  const home = l[st.mapId]?.quarter?"Myred":st.mapId==="map_myred"?"Camino a Myred":st.mapId==="map_real"?"Camino Real":["room_familia","map_gaviota","room_almacen"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
   const sites = [
-    ["Camino a Myred",31,24,"La calzada del molino cruza el arroyo al nordeste de Arthanys."],
+    ["Myred",32,22,"Mercado de segunda mano y sede del gremio de ladrones."],
+    ["Camino a Myred",29,25,"La calzada del molino cruza el arroyo al nordeste de Arthanys."],
     ["Camino Real", 24, 25, "Calzada entre Puerto Gaviota y la capital."],
     ["Arthanys", 26, 27, "Capital de Rodgar y sede del rey."],
     ["Rodgar", 36, 42],

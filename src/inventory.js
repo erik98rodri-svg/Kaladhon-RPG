@@ -68,7 +68,7 @@ const speakerRows={
   Capitán:5, Centinela:5, Viajero:6, Marinero:6, Panadera:7, Cocinera:7,
   Pescadera:7, Redera:7, "Correo real":8, Mensajero:8, Ujier:8, Velero:8,
   Hortelana:9, Sanadora:9, Archivera:9, Encargada:9, Tejedora:9, Patrona:9,
-  Viajera:9, Molinero:10, Carretero:10, Porteador:10, Estibador:10, Aprendiz:11,
+  Viajera:9, Librera:9, Buhonera:7, Forastero:3, Tabernero:6, Virakvor:5, Molinero:10, Carretero:10, Porteador:10, Estibador:10, Aprendiz:11,
   Grumete:11, Recadero:11, Escriba:11
 };
 function speakerFace(who){
