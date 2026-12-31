@@ -580,7 +580,7 @@ button {
   outline: 1px solid #b88d62;
   flex: none;
 }
-.portrait img {
+.portrait img, .portrait canvas {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -784,8 +784,8 @@ button {
   column-gap: 14px;
 }
 .speaker {
-  height: 92px;
-  width: 68px;
+  width: 76px;
+  aspect-ratio: 1;
   overflow: hidden;
   grid-row: 1/4;
   image-rendering: pixelated;
@@ -1029,8 +1029,7 @@ button {
     font-size: 54px;
   }
   .speaker {
-    width: 44px;
-    height: 58px;
+    width: 48px;
   }
 }
 .menu,
@@ -1069,7 +1068,8 @@ button {
 .market {width:min(510px,100%); background:linear-gradient(130deg,#243944,#121d2c)}
 .market .row {align-items:center}
 .market h3 {margin:0 0 3px;color:#ffdc94}
-.market img {height:59px;image-rendering:pixelated}
+.market img,.market canvas {height:59px;image-rendering:pixelated}
+.speaker > :is(canvas,img){display:block;width:100%;height:100%;object-fit:cover}
 .market .row:first-child button {margin-left:auto}
 .market [aria-pressed=true] {border-color:#e6ad58;background:#76442d}
 .offer {display:grid;grid-template-columns:42px 1fr auto;gap:7px;align-items:center;background:#101b28;padding:5px;border-bottom:1px solid #49515b}
@@ -2583,6 +2583,7 @@ function populateCity(scene,routes=plazaRoutes) {
 function addResident(scene,obj,row) {
   const sprite=scene.add.sprite(obj.x+8,obj.y+16,"people",16*row)
     .setOrigin(.5,1).setScale(scene.map.id==="map_real" ? .68 : scene.map.id==="map_gaviota" ? .57 : .45).setDepth(obj.y+16);
+  if(obj.name==="lonjera")sprite.setY(obj.y+5);
   scene.sprites.set(obj.name,sprite);
   scene.residents.push({obj,row,sprite});
 }
@@ -3017,6 +3018,36 @@ function farmStage(st){
   return st.flags.includes("well_paid")?3:st.flags.includes("well_fixed")?2:st.flags.includes("well_taken")?1:0;
 }
 const farmSteps=["Habla con la hortelana al norte de la calzada.","Endereza el torno del pozo junto a la huerta, al este.","Vuelve a hablar con la hortelana.","El pozo vuelve a dar agua. Has recibido 12 monedas."];
+async function faceCart(game){
+  const scene=game.world, st=game.state, still=st.settings.reduceMotion;
+  // Step west along the open lane before bringing the attackers up from the south.
+  const step=async(x,y)=>{
+    if(still || (x===st.x && y===st.y))Object.assign(st,{x,y});
+    else await motion(scene,st,{x,y,duration:Math.hypot(x-st.x,y-st.y)*5});
+  };
+  scene.facing="left";
+  if(st.x>736 && st.y>444 && st.y<476)await step(st.x,st.y<464?444:476);
+  await step(672,st.y);
+  await step(672,445);
+  scene.facing="right";
+  scene.draw();
+}
+async function bridgeAmbush(game){
+  const scene=game.world, still=game.state.settings.reduceMotion;
+  const raiders=[0,1].map(i=>{
+    const sprite=scene.add.image(710+i*6,532+i*19,"hd_bandido",0)
+      .setScale(.62).setDepth(550);
+    if(i)sprite.setTint(0xb5cff2);
+    return sprite;
+  });
+  await Promise.all(raiders.map(async(sprite,i)=>{
+    const y=i?490:435;
+    if(still){sprite.y=y;return}
+    await motion(scene,sprite,{y,duration:i?460:780,delay:i*180,ease:"Sine.easeOut",
+      onUpdate:tw=>sprite.setY(sprite.y-1.6*Math.abs(Math.sin(tw.progress*4*Math.PI)))});
+  }));
+  return raiders;
+}
 async function roadAction(game,obj){
   const st=game.state,stage=farmStage(st);
   const say=(who,text)=>game.dialog.show([{who,text}]);
@@ -3050,13 +3081,14 @@ async function roadAction(game,obj){
       st.flags.push("well_fixed");break;
     default:
       if(roadOpen(st))return;
+      await faceCart(game);
       if(!st.flags.includes("cart_lift")){
         await say("Carretero","¡La rueda se ha partido! Tengo el pie bajo el eje. Levanta ese lado, por favor.");
         await say("Roghan","Ya lo sostengo. Saca el pie y apártate del carro.");
         st.flags.push("cart_lift");
       }
       await game.autosave();
-      const thieves=[0,1].map(i=>game.world.add.image(711+i*20,440+i*57,"hd_bandido",0).setScale(.62).setFlipX(true).setDepth(550));
+      const thieves=await bridgeAmbush(game);
       await say("Bandido","El carro se queda aquí, grandullón. Tú sigue andando y déjanos la carga.");
       thieves.forEach(s=>s.destroy());
       game.locked=false;
@@ -4146,7 +4178,11 @@ var H = 82,
       );
       for (let e of this.map.objects) {
         let n = e.y + 16;
-        if(e.type==="family")showFamily(this,e,e.name==="taren");
+        if(e.type==="counter"){
+          addResident(this,e,residentRows.npc_trader);
+          // Keep the merchant behind the existing fruit counter.
+          this.sprites.get(e.name).setPosition(e.x+4,77).setCrop(0,0,48,46);
+        }else if(e.type==="family")showFamily(this,e,e.name==="taren");
         else if(e.type==="dispatch"){
           addResident(this,e,8);
           if(t.quest==="correo")this.mailMark=this.add.text(e.x+8,e.y-30,"!",{font:"bold 12px Georgia",color:"#ffdc73",backgroundColor:"#462434",padding:{x:3,y:0}}).setOrigin(.5).setDepth(602);
@@ -4302,7 +4338,7 @@ var H = 82,
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          ((["road","palace"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
+          ((r.name==="lonjera") || (["road","palace"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||
@@ -4579,7 +4615,8 @@ var H = 82,
             victim.sprite.play(victim.f.hp > 0 ? "hit" : "fall", true);
           if (victim.f.hp <= 0 && victim.f.side === "enemy") {
             const p = victim.sprite;
-            puff(this, p.x, p.y - p.displayHeight * 0.4, true);
+            if(victim.f.defId==="bandido")roadDust(this,p.x,p.y);
+            else puff(this, p.x, p.y - p.displayHeight * 0.4, true);
             this.tweens.add({
               targets: [p, victim.shadow],
               alpha: 0,
@@ -4750,6 +4787,16 @@ function motion(scene, targets, params) {
   return new Promise((done) =>
     scene.tweens.add({ targets, ...params, onComplete: done }),
   );
+}
+function roadDust(scene,x,y){
+  for(let i=0;i<13;i++){
+    const dx=(i%2?1:-1)*(6+Math.random()*18);
+    const dust=scene.add.circle(x+dx*.2,y-2,1+Math.random()*2,
+      i%2?0xc79965:0xf4d9ac,.78).setDepth(805);
+    scene.tweens.add({targets:dust,x:x+dx,y:y-3-Math.random()*8,
+      scale:1.35,alpha:0,delay:125+Math.random()*60,duration:270,
+      onComplete:()=>dust.destroy()});
+  }
 }
 function puff(scene, x, y, death) {
   for (let i = 0; i < (death ? 30 : 8); i++) {
@@ -5078,13 +5125,13 @@ function kBars(e, n) {
   );
 }
 const rosterFaces = {
-  bandido:"data:image/png;base64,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",
   temp_ally_special: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAuCAYAAABTTPsKAAAFI0lEQVR4nO2YQWgbRxSGfyW5lBqnJhWKyMEORlAEwRIlEFFq6MGkdWNKaaVQE3QyPZjoooNsiaQHNzi1D7o46BACBVFcbBVMaOo4qDTgEGRwQVICwmCC7YOxjRMcF1/D9rB5o5nZmdXuWoEe+sOindldzbf/vn3zdoD/9W7la8efBPwhQ3dsb3+9LWOQTjk90Q5q5txpZX9q+9ADkr0cAQf8IYOg4l986PzfHwIphIx2uuzYYcCELT182a6xPelEqxPI3f8CLNACuB2wM+dO28a/W2lDwi2s6gXTvYzHkfZlCPhDxu5Ir2PY9OQ0lkoLQn+jWhHatds9iGQ3j5XqlA47hSVX05PTSF69hOTVS5ZzinMrXKuAcDQGVOE5c1gu4lOYDAY0H3Nq+xDhaAyzv00pwPRK+goYng+iUa14clrpsByPe/vrPv5GeFinoLK8OB3wh4xTcgcB6i5qB+zn8a8t8e4EFpAc1oGSu7zzXmGLxiiSvgIQHzU7HLgc8IeM2otlRHr7nc90qe1DFhpeHOKVTIBdH47GUEv0GMGRstas2otl1m4ZPwG/WAsE/CEjHI2x43zq4vtlzSZ2bMdRpTselp5oS4ftHlejWkHtdg83qNhWQQHAWmEIH43+jrXCEACgK55XZiveWZKr4oc0m9hBJLtpgaOJgZxuVCsMjpfcdiNXwM1wsH+8QBOWtFYYwgef9LH266d123FU7gIOqjWVhueDrs4n8NdP62zjdVBK2xZHfEbyBAyYLxjFJIkPh3ehfC7jLYZJJrQ1SzSqFRSudGNs6jGmxj5TXvvX4jO2/83PfwpZKD05rR3TNXCjWhFc1Dn66PkrAMDY1GMAUII/ev4Kd/+uWjIEX0TJE5TjbzoZ2g74q+4OSx/vNt2EG+VzGeztr/tsgQnU7hHlcxm2H47G0KhWcP1KN4Cmyzx0q/HsxgJafHHwF6tqXVPTDFwu2C9fOGOBJt3fOlJOSqpwIHcBTZbgYakwL86tINLbj+LcirCR+JsbfbAlQF++cEZo3986QjgaE0LNibuAwmEZNtLbz46ZM1nGAshDU4iMPthC4W1oECj1Hyf1KUOCBs3nTMizg9ea0PgFABi4Dp7gZNG5S6WFtwbYl5d8OAjAcibYrd9o7i+akD/89A/uLpt17O6g2R/JbrIb1IHL/XxpatYjPebYCX06Y8A8qAqSQEnf9xcAABPjnTg7eA27g83znbiez2X0ITGfNH8TRfVxAL6dewMGPXIeUgYFgIGONygfnWTtifFOts//RyS7aZsKVcW/rl6WC3vfzr0BIRRkSAKNL6ZQGpwBAAFaBgfMmkJVbQ1/OwZA/U3Hp0RdTR0cKTcnDhUowar6eGi6lgeXY5DiPByNYam0IEDL030kay4ByGYCNtXaQMcbBvvp9S7hVz4uS5fyCK5RrTBoGZZuKuAPGcGRso82LbAMwkOq2jK0XHLK0L/+UWLgbj5kCdpzPSyLD4eLfefZJvet1jcEt93KFpi5KaUZ2WVZq/UNtvGgq/UNdk56clqon3nZLWOd0D3CVlB0XM4YOnhZF/vO4+attABNm93Mx7LExHgne9tbwfLQZU120YnC5McbeaHf6RqbpZYoH50E7hyI0PNJgKsnSE/uHACwOszHLrmrA3W7iqmth5/I0EpYUfQRykPdvJUGAHz3ZZz1tb1a46FU0ARL8SvPdLwIVF4hAoCPu953vUZ8rK9mld7bfGbp060QeVHLPCw/elUotJJq/cKr/gWooMqL1abXUgAAAABJRU5ErkJggg==",
   temp_ally_support: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAuCAYAAABTTPsKAAAElUlEQVR4nO2YT2jbVhzHvy6DDJzCDDaeTw0MD/uQzCGHLq0La8B4tOloN9joJWQQdsihYOdSldI/UPBpVcnB0FFITi3bYBmsCQ0eTqHO2E52A0NmZsE7ucUqKjSB9qQelPf89PQkPXnaZeQLBunp6eePvv79fu9ZwKEOdaj/j5KJtBl2zCNhBwQs0Dt3X5jZfCl06HfCDJZMpE3l1u/0/PynX1kHDdV83u9EwviOUIIQF1nYnx99b5ujNVSEAf2vA/CuAk5YojCgh75ZxlWRtIYKAEODB75JBArIwbIaxu1ir2MGuiGZSJvZfGlQTAgOyioIdLHXMVejo8EcvnP3ha1FycA+OLtGjy+uX3Bcl4Eu9jomAKxGR4dra0FAc0qXjrUqa7Y5F9cvIJsvSbW91ego5vf35B0m7vrBsqDt6jnhnMziLwCAVmWMjuWULnW6d69gAkBqoRZh3Z3f3wt34Xhwdo352VXXeeyD1Dd28MXKr0LjCCyr/2Rp1hqqq7tExOWZMxOuczZTafog8/t7AAIuzV7pYHdXDCer1EItQtJiM5WOsE5LAfPdwUtaQ0V19phjvF09h/dOfkTPX24/9Y3Vu1cwUws1W7qEmhIsbH1jh46T9Hi5/ZR+WBk/lj0NaU2coceh5/B4+QbGyzfCDou5K3MAJJZmt3Y2Ui3gzWINgJW/OaWLJ/UV25xE+yfXuOwvIOoSJIcBq+Xdno0DGHI/PFItWH2RgRapn/nc9dr4wbUPx/NC09jCa1XGUN+2uoRvSlSufuxwlzRxVry7R4994BfaV2zBzZwcBTBEDo9UC45zdvklevXP377Qbu6y4qEDA79ZrNncXV1fRDZfwqmZrx1zZaBlxBriC/y834mQTbdIbosFkRd0kD+o0jlMgrLQpNC8Co6VCPqbazsus53fTzpEfVty89OqjCGndG3QmFCtreGQetZ+TIEA+b9MnsDkHwawhlh8EobetEGyD0DymO8WXorFJwEAht6UBve8OAD23twAdnheT+orVkr8MIdXx6/jsy+XhfMMvUmPCTibEkBIL1K0hpUeWkOlm/J3EycGE3ZrwG4N/ePXcfSPm9haAk5/G3PEETnOyxU46CsmV1hGid0apg9At5YMAP7gvFxTQjYdSCr4wbKavqzRYy9wAu2bEjLueuWsnwy9SV08LeF4+aEOALg9Gw+ew3xn4MdkRPIdgCe4oTfRXi7S+zKXNuWBRaAive7/5pkW05c1GPp9x8Py4DwsALSXi86VLplIm+RmIrKWZ/MlByz7ooSFFimzcN8xRmIaelNYZLwcRZdMpE2ysvGBRaCkGNkuIVJO6aJVGbM5yLrM9l1yD++wA5i4y69ovNy6hhs0D+sFzLLw0FI5zMLxrvLK5kvIKc4C9HLe7d0aGctcAnVc2CW2lgzkFCe0F6ibBrVgHKRYl47H4pPS3UXYhwfFZiAWn8Sz9mO8n/lEGtSti2gNFTmFf49mFddULIqNv1qB3qDaHN5aMhyN2w+WBZ2KRa2DP7+zzeFTQlTUsjoCiFuZjAjsVCw6gBWIh2PPvVZVfqdWfqjjLTocaHoRkaLVAAAAAElFTkSuQmCC",
   morador: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAtCAYAAADYxvnjAAACXElEQVR4nO2YP0vDQBiHf5EspXMpCHaRKnR0cXGxS6FuDoIURFzd3DoIQgW/QItbt1Jwb0f9AIKLINjgoiCEzKVLIQ7ljZf0cv96aTv0gcI1kOTJ7728uQTYsGHDhrXEWbUAj2KhHPqB5xQL5ZC2ba1SKEmxUA7bl3chjfNuDvRbaaJsYgBwe9JAa9ADAOTdXLT9pna6fFGSuz1pRNtagx4OSnvC/ZYiys65vJvDTe00EgQglQSWINq+vAtbg14swcH7azR++x6tXpRuDCAuR6hKAoBrT+sfmaAJ1hItFsohlVdFTidNwIKoriCgLwksWHqStFVeEUaJqqQ4rHyh/rE7t90kTcAgUVGKw5cz4PpBW0IFrWe9VBIAOs3U/U3TBDRKnyY5rHz9/+k0geuH1JID8Wc4sb+9Iz2/tPQ6d3X9+AnAvCTBk2T5/P0BwBcXiqre1bwEWSjN8XQyJ0tSIklAMEdtSpKcLFEWEieEiZr2x8f7o2h8eDEyOgYwk6WErTzr42JdAEfROO/muCXXxUhUJMYik0ybn7z/UlG6EeLMxKpX/ZgEO65e9WWH1kIoKup9SVgxGtsoOSFt+PT6wPLcPZcmpiqpWn5pH6WTstBctJWWCgutR5Ovuyw6F6GS6kLtyQ+86EJ5U8Qma/GlRKU9rYWoClZfl7Msv9VE/cBzkh3CFpmU3rbseDrJRvSgtLeQ7Hg6if38wHMy+VICzGTZtahIigfb+oCMPukQPNmkWPJC0sQzb080DdgyUlo6HWIpfdT0FZnFuqgfeA5vDUuytD5Ia2WUcnId8QeAbDkFvNNV/AAAAABJRU5ErkJggg==",
   morador_grande: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAtCAYAAADYxvnjAAAC4klEQVR4nO2YT0sbQRjGn0goiEIgISgEj+kniNVLCSwUoQo9ihdJcyrkLNRPEKiFnoSe0qPkZkE9FsQetPEDSHMUISEoeAgBCW4P23czuzt/NzubHvpAYGZn//z2ed95MzvAf6m1VCy7uufO2QSRSQbJG5sZaO+ibnT+TEDdm6a7/LrFHevUHK7TqYOa5CWrVEBZuN5FHceff3LP69Qc9+DyGdVCKXBNp+a42RQ4fbk3TVcEyRMLa91RyjleyFnneOML2Xm/nVqOykK+VCy7J5srOLh8jozR8YxNOMq59vFGAPLD99+oFkrYW/d82jq9RbVQkt7Leo6e399xj++tz2Hr9BYAlJCAxdBTzolCTrNbV9ZATzZXUPn4JgJJYQc8t3VhrYB2ao5LYWXFQpoqsRylmQt4YZXNcsDMTQDTz/owIEGQvr57CSB+yBMBldU/EkGzYKmB8lwMq73aw3ZnOXI8DiQQI0dlLrZ/vQcaTWMIHRnNeiUkABzuC6+P6yZgEHoRZHu1N+kc7gONpjDkQHChQbraWUTj7MXkNm+fIn1l6HXykbT96huAKCSJB8nq+vHhb2sxMiYF1ZnVALgOsiI3h+NRBLaSywN48iGpH5Yw9LqQKp3f32EhO8+FBCZhJ1C2X8nl/TSQOhoX8tOXDb+9tsv/iNORB++lQSJ/oSKwtd2W1E0TxQKVgbFSQVZyeTTOEMhPUV8JKlr4AoBTPwpAsG2nfqS6tZGkoLLaFxYLRu0kQk5SFvylYtkNP+xHa0fpmC6kV44QKk/RvrKO0kNZUS4m5ZaOpl7micZMXkLH1anKU3/Q9V+UlyJJambbjqxU+Xn9+PBvgOoo0Z0Sm+FP1NH+oJsJV4ikZCX0ScMOxyM7oNVCaSrY4XgU+PUH3Yy1TbJqoeSvRVVQPLGlD7C8m8eDDYOFX0QEbr08URqwYSS3TCpEKnU07icyq8RB+4NuhreGJVhaH4hKGbkcXkf8AeIDjHB1WoDyAAAAAElFTkSuQmCC",
 };
 function kFace(key) {
+  if(key==="bandido")return K("span",{class:"portrait"},speakerFace("Bandido"));
   if (rosterFaces[key])
     return K(
       "span",
@@ -5519,23 +5566,34 @@ function fullSprite(id) {
   img.src = src;
   return c;
 }
-function dialogueArt(el, who) {
+// The first frame in each people row is the front-facing idle pose.
+const speakerRows={
+  "Tharkanar I":0, Guardia:1, Vigía:1, Mercader:2, Comerciante:2,
+  "Guerrero humano":3, Hechicero:4, "Guardia real":5, "Guardia de palacio":5,
+  Capitán:5, Centinela:5, Viajero:6, Marinero:6, Panadera:7, Cocinera:7,
+  Pescadera:7, Redera:7, "Correo real":8, Mensajero:8, Ujier:8, Velero:8,
+  Hortelana:9, Sanadora:9, Archivera:9, Encargada:9, Tejedora:9, Patrona:9,
+  Viajera:9, Carretero:10, Porteador:10, Estibador:10, Aprendiz:11,
+  Grumete:11, Recadero:11, Escriba:11
+};
+function speakerFace(who){
+  if(who==="Roghan")return kFace("roghan").querySelector("img");
+  const row=speakerRows[who];
+  const crop=Number.isInteger(row)?["people",8,64*row,32]:
+    who==="Bandido"?["bandido",21,0,33]:
+    who==="Mara"||who==="Taren"?[who.toLowerCase(),8,0,32]:null;
+  if(!crop)return null;
+  const [key,x,y,size]=crop;
+  const canvas=K("canvas",{width:size,height:size,"aria-hidden":"true"});
+  const source=new Image();
+  source.onload=()=>canvas.getContext("2d").drawImage(source,x,y,size,size,0,0,size,size);
+  source.src=u.find(entry=>entry[0]===key)[1];
+  return canvas;
+}
+function dialogueArt(el,who){
   el.querySelector(".speaker")?.remove();
-  const key = who==="Taren" ? "taren" : who==="Mara" ? "mara" : who==="Roghan" ? "roghan" : who?.includes("Tharkanar")
-    ? "kingHD"
-    : who?.includes("Guardia")
-      ? "temp_npc_guard"
-      : who?.includes("Mercader")
-        ? "temp_npc_trader"
-        : null;
-  if (!key) return;
-  let [, src, w, h] = u.find((a) => a[0] === key);
-  const image = K("img", {
-    src,
-    alt: "",
-    style: key==="roghan" ? "height:1100%;width:auto;max-width:none" : "height:100%;width:auto;max-width:none",
-  });
-  el.prepend(panelBox("speaker", image));
+  const face=speakerFace(who);
+  if(face)el.prepend(panelBox("speaker",face));
 }
 function backpack(menu) {
   const st = menu.game.state,
@@ -6862,7 +6920,7 @@ function openMarket(game,port=false) {
     if(busy)return;
     overlay.remove();await offerJob(game,"fruit");resolve();
   });
-  const portrait=K("img",{src:u.find(a=>a[0]==="temp_npc_trader")[1],alt:""});
+  const portrait=speakerFace(port?"Comerciante":"Mercader");
   const heading=panelBox("row",portrait,panelBox("",partTitle(shopName),wallet),leave);
   overlay.append(panelBox("card market",heading,panelBox("row",buy,sell),list,notice,port?null:job));
   J("overlay").append(overlay);

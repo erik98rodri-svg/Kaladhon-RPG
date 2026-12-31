@@ -103,3 +103,7 @@ Regenera las salas con `python tools/palace.py` y Pillow. Verifica los accesos c
 Las puertas de las paredes laterales del vestíbulo dan a la enfermería al oeste y al jardín medicinal al este. Habla con la sanadora para iniciar **Un respiro para la ronda**. Examina los tres arriates desde el pasillo y regresa a la enfermería. El diario conserva la pista. El encargo es opcional y no condiciona la audiencia.
 
 El castillo tiene siete salas. Para regenerarlas ejecuta `python tools/palace.py`. La prueba `python tests/test_audience.py -v` incluye la misión y la comprobación de escala del rey.
+
+## 0.6.2 · Escenas y retratos
+
+Para revisar la colocación de personajes, ejecuta `python tests/test_staging.py -v`. La prueba cubre la tienda de Arthanys, la lonja de Puerto Gaviota y dos formas de llegar al carro, con y sin movimiento reducido. La prueba `python tests/test_harbor.py Harbor.test_port -v` incluye el combate y el regreso al puerto.

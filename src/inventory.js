@@ -61,23 +61,34 @@ function fullSprite(id) {
   img.src = src;
   return c;
 }
-function dialogueArt(el, who) {
+// The first frame in each people row is the front-facing idle pose.
+const speakerRows={
+  "Tharkanar I":0, Guardia:1, Vigía:1, Mercader:2, Comerciante:2,
+  "Guerrero humano":3, Hechicero:4, "Guardia real":5, "Guardia de palacio":5,
+  Capitán:5, Centinela:5, Viajero:6, Marinero:6, Panadera:7, Cocinera:7,
+  Pescadera:7, Redera:7, "Correo real":8, Mensajero:8, Ujier:8, Velero:8,
+  Hortelana:9, Sanadora:9, Archivera:9, Encargada:9, Tejedora:9, Patrona:9,
+  Viajera:9, Carretero:10, Porteador:10, Estibador:10, Aprendiz:11,
+  Grumete:11, Recadero:11, Escriba:11
+};
+function speakerFace(who){
+  if(who==="Roghan")return kFace("roghan").querySelector("img");
+  const row=speakerRows[who];
+  const crop=Number.isInteger(row)?["people",8,64*row,32]:
+    who==="Bandido"?["bandido",21,0,33]:
+    who==="Mara"||who==="Taren"?[who.toLowerCase(),8,0,32]:null;
+  if(!crop)return null;
+  const [key,x,y,size]=crop;
+  const canvas=K("canvas",{width:size,height:size,"aria-hidden":"true"});
+  const source=new Image();
+  source.onload=()=>canvas.getContext("2d").drawImage(source,x,y,size,size,0,0,size,size);
+  source.src=u.find(entry=>entry[0]===key)[1];
+  return canvas;
+}
+function dialogueArt(el,who){
   el.querySelector(".speaker")?.remove();
-  const key = who==="Taren" ? "taren" : who==="Mara" ? "mara" : who==="Roghan" ? "roghan" : who?.includes("Tharkanar")
-    ? "kingHD"
-    : who?.includes("Guardia")
-      ? "temp_npc_guard"
-      : who?.includes("Mercader")
-        ? "temp_npc_trader"
-        : null;
-  if (!key) return;
-  let [, src, w, h] = u.find((a) => a[0] === key);
-  const image = K("img", {
-    src,
-    alt: "",
-    style: key==="roghan" ? "height:1100%;width:auto;max-width:none" : "height:100%;width:auto;max-width:none",
-  });
-  el.prepend(panelBox("speaker", image));
+  const face=speakerFace(who);
+  if(face)el.prepend(panelBox("speaker",face));
 }
 function backpack(menu) {
   const st = menu.game.state,

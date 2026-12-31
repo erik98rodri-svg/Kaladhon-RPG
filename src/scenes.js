@@ -93,7 +93,11 @@ var H = 82,
       );
       for (let e of this.map.objects) {
         let n = e.y + 16;
-        if(e.type==="family")showFamily(this,e,e.name==="taren");
+        if(e.type==="counter"){
+          addResident(this,e,residentRows.npc_trader);
+          // Keep the merchant behind the existing fruit counter.
+          this.sprites.get(e.name).setPosition(e.x+4,77).setCrop(0,0,48,46);
+        }else if(e.type==="family")showFamily(this,e,e.name==="taren");
         else if(e.type==="dispatch"){
           addResident(this,e,8);
           if(t.quest==="correo")this.mailMark=this.add.text(e.x+8,e.y-30,"!",{font:"bold 12px Georgia",color:"#ffdc73",backgroundColor:"#462434",padding:{x:3,y:0}}).setOrigin(.5).setDepth(602);
@@ -249,7 +253,7 @@ var H = 82,
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          ((["road","palace"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
+          ((r.name==="lonjera") || (["road","palace"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||
@@ -526,7 +530,8 @@ var H = 82,
             victim.sprite.play(victim.f.hp > 0 ? "hit" : "fall", true);
           if (victim.f.hp <= 0 && victim.f.side === "enemy") {
             const p = victim.sprite;
-            puff(this, p.x, p.y - p.displayHeight * 0.4, true);
+            if(victim.f.defId==="bandido")roadDust(this,p.x,p.y);
+            else puff(this, p.x, p.y - p.displayHeight * 0.4, true);
             this.tweens.add({
               targets: [p, victim.shadow],
               alpha: 0,

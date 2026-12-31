@@ -18,7 +18,7 @@ function openMarket(game,port=false) {
     if(busy)return;
     overlay.remove();await offerJob(game,"fruit");resolve();
   });
-  const portrait=K("img",{src:u.find(a=>a[0]==="temp_npc_trader")[1],alt:""});
+  const portrait=speakerFace(port?"Comerciante":"Mercader");
   const heading=panelBox("row",portrait,panelBox("",partTitle(shopName),wallet),leave);
   overlay.append(panelBox("card market",heading,panelBox("row",buy,sell),list,notice,port?null:job));
   J("overlay").append(overlay);

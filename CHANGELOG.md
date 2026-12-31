@@ -1,5 +1,11 @@
 # Historial
 
+## 0.6.2 · El asalto del puente y los comerciantes
+
+- Roghan deja espacio y los dos bandidos entran por el sur, a su derecha. Su derrota levanta polvo de la calzada.
+- Mercader detrás del mostrador de Arthanys y puesto de Puerto Gaviota con espacio propio.
+- Retratos de rostro en conversaciones y tiendas. Se mantienen los textos de objetos y narración sin retrato.
+
 ## 0.6.1 · Las alas del castillo
 
 - Puertas laterales en el vestíbulo hacia la enfermería y el jardín medicinal.

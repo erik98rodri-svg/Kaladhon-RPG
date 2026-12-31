@@ -64,6 +64,36 @@ function farmStage(st){
   return st.flags.includes("well_paid")?3:st.flags.includes("well_fixed")?2:st.flags.includes("well_taken")?1:0;
 }
 const farmSteps=["Habla con la hortelana al norte de la calzada.","Endereza el torno del pozo junto a la huerta, al este.","Vuelve a hablar con la hortelana.","El pozo vuelve a dar agua. Has recibido 12 monedas."];
+async function faceCart(game){
+  const scene=game.world, st=game.state, still=st.settings.reduceMotion;
+  // Step west along the open lane before bringing the attackers up from the south.
+  const step=async(x,y)=>{
+    if(still || (x===st.x && y===st.y))Object.assign(st,{x,y});
+    else await motion(scene,st,{x,y,duration:Math.hypot(x-st.x,y-st.y)*5});
+  };
+  scene.facing="left";
+  if(st.x>736 && st.y>444 && st.y<476)await step(st.x,st.y<464?444:476);
+  await step(672,st.y);
+  await step(672,445);
+  scene.facing="right";
+  scene.draw();
+}
+async function bridgeAmbush(game){
+  const scene=game.world, still=game.state.settings.reduceMotion;
+  const raiders=[0,1].map(i=>{
+    const sprite=scene.add.image(710+i*6,532+i*19,"hd_bandido",0)
+      .setScale(.62).setDepth(550);
+    if(i)sprite.setTint(0xb5cff2);
+    return sprite;
+  });
+  await Promise.all(raiders.map(async(sprite,i)=>{
+    const y=i?490:435;
+    if(still){sprite.y=y;return}
+    await motion(scene,sprite,{y,duration:i?460:780,delay:i*180,ease:"Sine.easeOut",
+      onUpdate:tw=>sprite.setY(sprite.y-1.6*Math.abs(Math.sin(tw.progress*4*Math.PI)))});
+  }));
+  return raiders;
+}
 async function roadAction(game,obj){
   const st=game.state,stage=farmStage(st);
   const say=(who,text)=>game.dialog.show([{who,text}]);
@@ -97,13 +127,14 @@ async function roadAction(game,obj){
       st.flags.push("well_fixed");break;
     default:
       if(roadOpen(st))return;
+      await faceCart(game);
       if(!st.flags.includes("cart_lift")){
         await say("Carretero","¡La rueda se ha partido! Tengo el pie bajo el eje. Levanta ese lado, por favor.");
         await say("Roghan","Ya lo sostengo. Saca el pie y apártate del carro.");
         st.flags.push("cart_lift");
       }
       await game.autosave();
-      const thieves=[0,1].map(i=>game.world.add.image(711+i*20,440+i*57,"hd_bandido",0).setScale(.62).setFlipX(true).setDepth(550));
+      const thieves=await bridgeAmbush(game);
       await say("Bandido","El carro se queda aquí, grandullón. Tú sigue andando y déjanos la carga.");
       thieves.forEach(s=>s.destroy());
       game.locked=false;

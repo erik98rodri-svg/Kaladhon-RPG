@@ -85,6 +85,16 @@ function motion(scene, targets, params) {
     scene.tweens.add({ targets, ...params, onComplete: done }),
   );
 }
+function roadDust(scene,x,y){
+  for(let i=0;i<13;i++){
+    const dx=(i%2?1:-1)*(6+Math.random()*18);
+    const dust=scene.add.circle(x+dx*.2,y-2,1+Math.random()*2,
+      i%2?0xc79965:0xf4d9ac,.78).setDepth(805);
+    scene.tweens.add({targets:dust,x:x+dx,y:y-3-Math.random()*8,
+      scale:1.35,alpha:0,delay:125+Math.random()*60,duration:270,
+      onComplete:()=>dust.destroy()});
+  }
+}
 function puff(scene, x, y, death) {
   for (let i = 0; i < (death ? 30 : 8); i++) {
     const dot = scene.add
@@ -412,13 +422,13 @@ function kBars(e, n) {
   );
 }
 const rosterFaces = {
-  bandido:"@@assets/bandido.png@@",
   temp_ally_special: "@@assets/temp_ally_special_face.png@@",
   temp_ally_support: "@@assets/temp_ally_support_face.png@@",
   morador: "@@assets/morador_face.png@@",
   morador_grande: "@@assets/morador_grande_face.png@@",
 };
 function kFace(key) {
+  if(key==="bandido")return K("span",{class:"portrait"},speakerFace("Bandido"));
   if (rosterFaces[key])
     return K(
       "span",

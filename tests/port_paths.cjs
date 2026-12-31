@@ -12,7 +12,7 @@ for (const key of ["room_familia","room_almacen","map_gaviota","map_real","room_
   const map=context.l[key], start=map.objects.find(p=>p.name==="inicio");
   const blocked=(x,y)=>x<0||y<0||x>=map.width||y>=map.height||
     map.solid.has(map.tiles[y*map.width+x])||
-    map.objects.some(o=>(["palace","road"].includes(o.type) && o.row!==undefined || ["family","dispatch"].includes(o.type))&&o.tx===x&&o.ty===y);
+    map.objects.some(o=>(["palace","road"].includes(o.type) && o.row!==undefined || ["family","dispatch"].includes(o.type)||o.name==="lonjera")&&o.tx===x&&o.ty===y);
   const queue=[[start.tx,start.ty]], visited=new Set();
   for(let i=0;i<queue.length;i++) {
     const [x,y]=queue[i], index=y*map.width+x;
