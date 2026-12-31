@@ -137,6 +137,18 @@ function nr(e, t, n) {
     : { type: `skill`, skill: `zarpazo`, target: i };
 }
 var rr = (e) => new Promise((t) => setTimeout(t, e));
+// Cover the canvas and the changing combat panel together.
+async function battleFade(out,still){
+  const app=J("app");
+  if(still || !app.animate)return;
+  const from=out?1:0,to=1-from;
+  const fade=app.animate([{opacity:from},{opacity:to}],{
+    duration:out?220:300,easing:"ease-in-out",fill:"forwards"
+  });
+  await fade.finished;
+  app.style.opacity=out?"0":"";
+  fade.cancel();
+}
 async function ir(e, t, n, r) {
   let i = J(`panel`),
     a = [],
@@ -272,7 +284,10 @@ async function ir(e, t, n, r) {
           };
         u();
       });
-  for (t.animate({ text: ``, kind: `info` }), p(); e.outcome === `ongoing`; ) {
+  t.animate({text:"",kind:"info"});
+  p();
+  await battleFade(false,r.still);
+  while(e.outcome===`ongoing`){
     let { actor: i, events: a } = dn(e),
       o;
     if ((await m(a), !i)) break;
@@ -283,5 +298,8 @@ async function ir(e, t, n, r) {
         : (await rr(r.still ? 150 : 350), (o = nr(e, i, Math.random))),
       await m(sequenceEvents(e, i, o, n));
   }
-  await rr(500), (i.hidden = !0), i.replaceChildren();
+  await rr(500);
+  await battleFade(true,r.still);
+  i.hidden=true;
+  i.replaceChildren();
 }

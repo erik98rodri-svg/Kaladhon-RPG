@@ -339,6 +339,7 @@ function cityLife(scene) {
   // The baked lamps sit at these exact foot positions. Paint the metalwork
   // on a separate layer so actors can pass in front of or behind the post.
   for(const x of [230,346])for(const base of [185,282]){
+    scene.lampBases.push([x,base]);
     const lamp=scene.add.container(x,base).setName("farola").setDepth(base);
     const metal=scene.add.graphics();
     metal.fillStyle(0x302636).fillEllipse(0,0,12,4).fillRect(-2,-18,4,18);

@@ -49,8 +49,25 @@ def head(x,y,side,back):
     box(x-4+side*7,y+6,9-side*3,1,'3f4056')
     box(x-4+side*7,y+7,7-side*2,1,'9097a7')
 
-def linen(x,y,side,back):
-    w=10 if side else 13
+def linen(x,y,side,back,sway=0):
+    if side:
+        # A rounded chest, open armhole and a hem that trails behind the hips.
+        hem=44+round(sway)
+        poly('785947',(x-9,y-4),(x+3,y-8),(x+10,y-4),(x+13,y+3),
+             (x+10,38),(x+8,44),(x-11,hem+1),(x-8,37))
+        poly('b58b63',(x-7,y-3),(x+4,y-6),(x+10,y-1),(x+11,y+4),
+             (x+8,39),(x-7,39))
+        poly('e0c397',(x+1,y-4),(x+8,y-2),(x+11,y+2),(x+10,y+6),
+             (x+4,37),(x-4,38),(x+1,32))
+        poly('f4deb2',(x+3,y-2),(x+8,y-1),(x+10,y+3),(x+4,y+5))
+        oval(x-4,y+1,7,9,'916547')
+        oval(x-5,y+1,7,8,'52485a')
+        line('b18860',(x+1,36),(x+7,34),(x+9,35))
+        poly('66443b',(x-8,37),(x+10,39),(x+9,42),(x-9,41))
+        line('986344',(x-7,38),(x+8,40))
+        poly('d0ae7a',(x-8,41),(x+8,42),(x+7,44),(x-10,hem))
+        return
+    w=13
     poly('785947',(x-w,y-4),(x,y-9),(x+w,y-4),(x+10,45),(x-10,45))
     poly('b58b63',(x-w+1,y-4),(x,y-8),(x+w-1,y-4),(x+9,43),(x-9,43))
     poly('dfc393',(x-w+1,y-2),(x,y-7),(x+w-2,y-3),(x+8,35),(x,38),(x-9,36))
@@ -76,32 +93,39 @@ def frame(view,index=0,amp=0,pose=0):
     a=index*math.tau/20
     lean=round(amp*1.6*math.sin(a)) if not side else 0
     cx=23+lean+{27:-3,28:2,29:-2}.get(pose,0)
-    y=25+round(amp*1.45*math.cos(2*a-.85))+int(pose in (8,17,26,27,29))
+    y=25+round(amp*1.1*math.cos(2*a-.2))+int(pose in (8,17,26,27,29))
     for j in [1,-1]:
         p=(index/20+(0 if j==1 else .5))%1
-        if p<.4:
-            z=15.8-p*79
-            height=0
-        else:
-            t=(p-.4)/.6
-            z=-15.8*math.cos(math.pi*t)
-            height=math.sin(math.pi*max(0,min(1,(t-.09)/.82)))**2
-        f=amp*z+(1-amp)*7*j
-        lift=round(amp*height*7)
-        fx=round(23+f) if side else 23+9*j
-        kx=round(24+f*.52+5*height*amp) if side else 23+9*j+lean
-        hip=(23+(j*2 if side else j*6)+lean,43+(y-25))
-        depth=0 if side else round(z*.06*amp*(-1 if back else 1))
-        knee=(kx,51-lift+depth)
-        foot=59-lift+depth
+        # Both feet touch briefly at each transfer of weight.
+        t=max(0,(p-.55)/.45)
+        progress=p/.55 if not t else .5+.5*math.cos(math.pi*t)
+        reach=13*(1-2*progress)*amp
+        lift=math.sin(math.pi*t)**2*amp
         far=side and j==1
+        fx=round(23+reach+(1-amp)*6*j) if side else 23+8*j
+        hip=(cx+(j*2 if side else j*6),y+17)
+        kx=round(24+reach*.46+lift*6) if side else cx+8*j
+        depth=0 if side else round(reach*.17*(-1 if back else 1))
+        foot=58-round(5*lift)+depth
+        knee=(kx,50-round(4*lift)+depth)
         limb(hip,knee,5,far)
         limb(knee,(fx,foot),4,far)
         stone(*knee,5,5,far)
-        stone(fx,foot,7,4,far)
+        if side:
+            # Raise the heel on push-off, then lift the toe just before contact.
+            heel=round(amp*max(0,1-abs(p-.56)*8)*3)
+            toe=round(amp*max(0,1-min(p,1-p)*10)*2)
+            poly('41425a',(fx-5,foot+3-heel),(fx-5,foot-3-heel),
+                 (fx+2,foot-4),(fx+7,foot-toe),(fx+7,foot+3-toe))
+            poly('697189' if far else '929baa',(fx-4,foot+1-heel),
+                 (fx-4,foot-3-heel),(fx+1,foot-3),(fx+6,foot+1-toe))
+            line('abb3bc' if not far else '838a9a',(fx,foot-3),(fx+4,foot-1-toe))
+        else:
+            stone(fx,foot,6,4,far)
+            line('565d74',(fx-4,foot+3),(fx+4,foot+3))
     def arm(j):
         far=side and j==1
-        swing=-j*amp*math.cos(a-.26)
+        swing=-j*amp*math.cos(a-.37)
         if side:
             shoulder=(cx+(7 if far else -5)+round(swing*2),y)
             elbow=(cx+(7 if far else -8)+round(swing*7),y+9-round(swing**2*2))
@@ -121,7 +145,7 @@ def frame(view,index=0,amp=0,pose=0):
         stone(*fist,6,6,far)
         for k in (-2,1):box(fist[0]+k,fist[1]+1,1,3,'55586e')
     if side:arm(1)
-    linen(cx,y,side,back)
+    linen(cx,y,side,back,amp*math.sin(2*a))
     if not side:arm(1)
     arm(-1)
     head(cx+int(side),y-10,side,back)

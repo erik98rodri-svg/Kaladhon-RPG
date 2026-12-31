@@ -111,13 +111,17 @@ function z(e, t, n) {
     i = Math.floor((e + R.x + R.w - 0.001) / 16),
     a = Math.floor((t + R.y) / 16),
     o = Math.floor((t + R.y + R.h - 0.001) / 16);
+  const bottom=t+R.y+R.h;
   for (let e = a; e <= o; e++)
-    for (let t = r; t <= i; t++) if (n(t, e)) return !0;
+    for (let t = r; t <= i; t++) if (n(t, e, bottom)) return !0;
   return !1;
 }
-function B(e, t, n, r, i) {
+function B(e, t, n, r, i, contact) {
   let a = Math.max(1, Math.ceil(Math.max(Math.abs(n), Math.abs(r))));
-  for (let o = 0; o < a; o++)
-    z(e + n / a, t, i) || (e += n / a), z(e, t + r / a, i) || (t += r / a);
+  for (let o = 0; o < a; o++){
+    const x=e+n/a,y=t+r/a;
+    if(n && !z(x,t,i) && !contact?.(x,t,e,t))e=x;
+    if(r && !z(e,y,i) && !contact?.(e,y,e,t))t=y;
+  }
   return { x: e, y: t };
 }

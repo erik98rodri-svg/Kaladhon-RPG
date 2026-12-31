@@ -1,5 +1,11 @@
 # Historial
 
+## 0.6.5 · Movimiento y profundidad
+
+- Roghan de lino con perfil, pisada y cadencia revisados. Fundidos de entrada y salida de combate, opcionales mediante Animaciones.
+- Bases de farolas sólidas, paso parcial bajo diez tejados y colisiones con viandantes. La hierba alta se reserva para otros mapas.
+- Pasillos laterales abiertos en el vestíbulo.
+
 ## 0.6.4 · Detalles de Arthanys
 
 - La archivera atiende el registro y las farolas se ordenan por la posición de su base.

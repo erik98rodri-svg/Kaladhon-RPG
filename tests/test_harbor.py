@@ -138,6 +138,15 @@ class Harbor(GameCase):
         self.snap('cruce50')
         self.js('Object.assign(__qa.state,{x:720,y:464})')
         self.snap('carro50')
+        self.js("""()=>{
+            const root=document.getElementById('app'),play=root.animate.bind(root);
+            __qa.state.settings.reduceMotion=false;
+            window.fades=[];
+            root.animate=(frames,options)=>{
+                fades.push(frames.map(f=>f.opacity));
+                return play(frames,options);
+            };
+        }""")
         self.approach(45,29,'carretero')
         self.page.wait_for_function("""()=>{
             if(__qa.dialog.open)__qa.dialog.advance();
@@ -149,6 +158,8 @@ class Harbor(GameCase):
             else Array.from(document.querySelectorAll('.actions button')).find(b=>/Atacar|Bandido/.test(b.textContent))?.click();
             return !__qa.locked && __qa.state.defeated.includes('asalto_real')
         }""",polling=250)
+        self.assertEqual(self.js('fades'),[[1,0],[0,1],[1,0],[0,1]])
+        self.assertEqual(self.js('getComputedStyle(document.getElementById("app")).opacity'),'1')
         self.assertFalse(self.js('__qa.world.blocked(48,29)'))
         self.assertEqual(self.js('__qa.state.bestiary.bandido.defeated'),2)
         self.js('Object.assign(__qa.state,{x:1056,y:448})')

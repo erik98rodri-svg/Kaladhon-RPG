@@ -53,6 +53,9 @@ function castlePerson(name,x,y,row,label){
 function castleRoom(id,title,back,spawn,objects,blocks){
   const tiles=Array(17*13).fill(5);
   for(let y=4;y<=10;y++)for(let x=2;x<=14;x++)tiles[y*17+x]=4;
+  if(id==="room_vestibulo"){
+    for(const y of [8,9])for(const x of [1,15])tiles[y*17+x]=4;
+  }
   for(const [x,y,w,h] of blocks)for(let j=y;j<y+h;j++)tiles.fill(5,j*17+x,j*17+x+w);
   E[id]=title+" · Arthanys";
   l[id]={id,width:17,height:13,tiles,solid:new Set([5]),room:true,castle:true,objects:[

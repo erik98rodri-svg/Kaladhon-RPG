@@ -40,13 +40,27 @@ class CityDetails(GameCase):
         self.assertTrue(self.js("""()=>{const w=__qa.world,lamps=w.children.list.filter(o=>o.name==='farola');
           return lamps.length===4 && lamps.every(o=>o.y===o.depth && o.depth>w.hero.depth)}"""))
         self.snap('detras')
-        self.page.keyboard.down('s')
-        try:
-            self.page.wait_for_function('__qa.world.hero.y>190')
-        finally:
-            self.page.keyboard.up('s')
+        self.js("""()=>{const g=__qa,w=g.world,s=g.state;
+          window.walkTest=(x,y)=>Object.assign(s,__t.move(s.x,s.y,x,y,w.blocked,w.contact));
+          walkTest(0,32)}""")
+        self.assertTrue(self.js('160<__qa.state.y && __qa.state.y<=168.01'))
+        self.js('()=>{walkTest(16,0);walkTest(0,28);walkTest(-16,0)}')
+        self.page.wait_for_function('__qa.world.hero.y>190')
         self.assertTrue(self.js('__qa.world.children.list.find(o=>o.name==="farola" && o.x===346 && o.y===185).depth<__qa.world.hero.depth'))
         self.snap('delante')
+        self.assertEqual(self.js('__qa.world.grassRows.length'),0)
+        self.assertEqual(self.js('__qa.world.children.list.filter(o=>o.name==="roofEdge").length'),10)
+        self.js('()=>{Object.assign(__qa.state,{x:80,y:112});walkTest(0,64)}')
+        self.assertEqual(self.js('__qa.state.y'),138)
+        self.js('__qa.world.facing="right"')
+        self.snap('tejado')
+        self.js('()=>{walkTest(0,-24);walkTest(40,0)}')
+        self.assertEqual(self.js('__qa.state.x'),120)
+        self.assertTrue(self.js('''()=>{const w=__qa.world,p=w.residents.find(r=>r.obj.speed).obj;
+          return w.contact(p.x-10,p.y,p.x-11,p.y) && !w.contact(p.x-11,p.y,p.x-10,p.y)}'''))
+        self.js('async()=>{await __qa.travel("room_vestibulo","inicio")}')
+        self.assertTrue(self.js('''()=>[1,15].every(x=>[8,9].every(y=>!__qa.world.blocked(x,y))
+          && [7,10].every(y=>__qa.world.blocked(x,y)))'''))
 
 if __name__=='__main__':
     unittest.main()

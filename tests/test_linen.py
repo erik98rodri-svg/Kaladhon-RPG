@@ -27,10 +27,9 @@ class Linen(GameCase):
         self.choose('linen')
         self.assertEqual(self.js('__qa.world.hero.texture.key'),'roghan_linen')
         self.snap('lino')
+        self.assertEqual(self.js('__qa.world.grassRows.length'),0)
         self.js('Object.assign(__qa.state,{x:365,y:179})')
-        self.snap('hierba')
-        self.assertTrue(self.js("""()=>{const w=__qa.world,rows=w.grassRows.filter(g=>g.x===368&&g.y>=190);
-          return rows.some(g=>g.depth>w.hero.depth)&&rows.some(g=>g.depth<w.hero.depth)}"""))
+        self.snap('plaza')
         self.page.keyboard.down('s')
         try:
             self.page.wait_for_function('__qa.state.y>197')

@@ -55,6 +55,8 @@ var H = 82,
       let t = this.game_.state;
       selectRoghan(t.settings);
       this.grassRows=[];
+      this.roofCells=new Set();
+      this.lampBases=[];
       coastAudio(e);
       this.residents=[];
       this.boatMark=this.waitingChild=null;
@@ -173,7 +175,7 @@ var H = 82,
       if (e === "map_arthanys") {
         i.setDepth(-2);
         cityLife(this);
-        cityGrass(this);
+        cityRoofEdges(this);
         this.add.image(0, 0, "cityHD").setOrigin(0).setScale(0.5).setDepth(-1);
         this.add.image(0,384,"outskirts").setOrigin(0).setScale(.5).setDepth(-1);
       }
@@ -246,11 +248,27 @@ var H = 82,
         n = t.x - e.x || 1,
         r = t.y - e.y,
         i = Math.hypot(n, r);
-      Object.assign(t, B(t.x, t.y, (n / i) * 28, (r / i) * 28, this.blocked)),
+      Object.assign(t, B(t.x, t.y, (n / i) * 28, (r / i) * 28, this.blocked,this.contact)),
         (this.grace = 2.5),
         this.draw();
     }
-    blocked = (e, t) => {
+    contact = (x,y,oldX,oldY) => {
+      // Small elliptical footprints. Allow walking out of an overlap in an old save.
+      const enters=(cx,cy,w,h)=>{
+        const dx=(x+8-cx)/w, dy=(y+12-cy)/h;
+        if(Math.abs(dx)>=1 || Math.abs(dy)>=1)return false;
+        const d=dx*dx+dy*dy;
+        return d<1 && d<((oldX+8-cx)/w)**2+((oldY+12-cy)/h)**2;
+      };
+      for(const [cx,cy] of this.lampBases)if(enters(cx,cy,8,5))return true;
+      for(const {obj} of this.residents){
+        if((obj.speed || obj.name==="redes" || obj.name==="vigia") &&
+           enters(obj.x+8,obj.y+12,11,8))return true;
+      }
+      return false;
+    };
+    blocked = (e, t, bottom) => {
+      if(bottom<=t*16+9 && this.roofCells.has(t*this.map.width+e))return false;
       if (c(this.map, e, t)) return !0;
       let n = this.game_.state;
       return this.map.objects.some(
@@ -350,7 +368,7 @@ var H = 82,
       if (o || s) {
         this.facing = o < 0 ? `left` : o > 0 ? `right` : s < 0 ? `up` : `down`;
         let e = Math.hypot(o, s),
-          t = B(i.x, i.y, (o / e) * H * n, (s / e) * H * n, this.blocked);
+          t = B(i.x, i.y, (o / e) * H * n, (s / e) * H * n, this.blocked,this.contact);
         (this.walk = Math.hypot(t.x - i.x, t.y - i.y)),
           (i.x = t.x),
           (i.y = t.y);
@@ -359,7 +377,7 @@ var H = 82,
         1,
         Math.max(0, (this.strength || 0) + (this.walk ? n * 12 : -n * 9)),
       );
-      this.stride = ((this.stride || 0) + this.walk / 34) % 1;
+      this.stride = ((this.stride || 0) + this.walk / (roghanLook==="roghan_linen" ? 27+12*(this.hero.scaleX-.43) : 34)) % 1;
       this.draw();
       let c = i.x + 8,
         l = i.y + 11,

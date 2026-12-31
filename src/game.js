@@ -354,6 +354,7 @@ var ar = class {
       n = e.props.group === `grp_boss`;
     n && (await this.say(`boss_intro`)),
       this.showPrompt(null),
+      await battleFade(true,t.settings.reduceMotion),
       this.phaser.scene.sleep(`world`),
       this.phaser.scene.run(`battle`);
     let r = this.phaser.scene.getScene(`battle`);
@@ -431,6 +432,7 @@ var ar = class {
     if (
       (this.phaser.scene.sleep(`battle`),
       this.phaser.scene.wake(`world`),
+      await battleFade(false,t.settings.reduceMotion),
       this.input.held.clear(),
       this.refreshHud(),
       i.outcome === `defeat`)

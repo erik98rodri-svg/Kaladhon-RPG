@@ -121,3 +121,13 @@ Regenera solo la variante con `python tools/linen.py` y Pillow. Verifica los cam
 La túnica de lino aparece al empezar y al cargar partidas sin una elección previa. Si ya elegiste Original, puedes cambiarlo en Menú → Ajustes → Aspecto de Roghan.
 
 Los encargos se anotan al aceptarlos y permanecen tras completarlos. La archivera se encuentra tras la mesa de la izquierda. Las puertas laterales del vestíbulo conservan sus posiciones y muestran el destino al acercarse. Comprueba los detalles con `python tests/test_city_details.py -v`.
+
+## 0.6.5 · Movimiento y profundidad
+
+El vestíbulo tiene pasillos laterales en ambos muros. Acércate a la franja de alfombra y pulsa E para cruzar. En Arthanys puedes pasar por detrás de la parte superior de los tejados y rodear las bases de las farolas. Se ha retirado la prueba de hierba alta de la plaza. Ajustes → Animaciones → Reducidas permite omitir los fundidos de combate.
+
+Pruebas específicas en Chromium con Playwright
+
+- `python tests/test_city_details.py -v`
+- `python tests/test_linen.py -v`
+- `python tests/test_harbor.py Harbor.test_port -v`

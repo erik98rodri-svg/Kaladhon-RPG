@@ -55,6 +55,24 @@ function selectRoghan(settings){
   roghanLook=settings.roghanLook==="classic"?"roghan":"roghan_linen";
 }
 
+// Ten houses in the baked 2x city illustration. Reuse its ridge pixels
+// above actors, opening just nine world pixels of the top collision row.
+function cityRoofEdges(scene){
+  for(const [x,y,w] of [[4,4,5],[28,4,5],[4,9,4],[9,9,3],[24,9,4],
+                        [29,9,4],[4,17,5],[10,18,4],[22,18,5],[28,17,4]]){
+    for(let i=0;i<w;i++)scene.roofCells.add(y*scene.map.width+x+i);
+    const layer=(left,top,width,height,name)=>scene.add.image(0,0,"cityHD")
+      .setOrigin(0).setScale(.5).setCrop(left,top,width,height)
+      .setDepth(y*16+11).setName(name);
+    layer((x+w)*32-39,y*32-7,19,7,"chimney");
+    for(let row=0;row<3;row++){
+      const inset=12-row*2;
+      layer(x*32+inset,y*32+row*7,w*32-2*inset,7,row?"tiles":"roofEdge");
+    }
+  }
+}
+
+// Preserved for a future woodland map.
 // Each row is sorted by its roots, just like actors are sorted by their feet.
 // The original painted bushes remain behind the moving blades.
 function cityGrass(scene){
