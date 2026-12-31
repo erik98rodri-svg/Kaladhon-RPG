@@ -48,3 +48,44 @@ function updateResidents(scene,dt,now,state) {
     if(!walking) sprite.setFlipX(obj.name==="royal_lizard");
   }
 }
+
+// Keep the logical party id independent of the selected texture.
+let roghanLook="roghan";
+function selectRoghan(settings){
+  roghanLook=settings.roghanLook==="linen"?"roghan_linen":"roghan";
+}
+
+// Each row is sorted by its roots, just like actors are sorted by their feet.
+// The original painted bushes remain behind the moving blades.
+function cityGrass(scene){
+  scene.grassRows=[];
+  for(const x of [207,368])for(const y of [168,193]){
+    scene.add.ellipse(x,y+5,35,12,0x243b27,.3).setDepth(0);
+    for(let row=0;row<4;row++){
+      const root=y-3+row*4;
+      const leaves=scene.add.graphics().setPosition(x,root).setDepth(root+.5);
+      const width=[14,17,17,14][row];
+      for(let dx=-width;dx<=width;dx+=2){
+        const seed=(x*17+y*23+dx*71+row*41);
+        const h=6+seed%5+(row===1?2:0)-Math.floor(4*(dx/width)**2);
+        const bend=seed%7-3;
+        const tip=dx+bend;
+        leaves.fillStyle([0x355635,0x416536,0x48753b][seed%3])
+          .fillTriangle(dx-2,0,dx+2,0,tip,-h);
+        leaves.fillStyle([0x88a34a,0x739544,0xa3b857,0x5e893f][seed%4])
+          .fillTriangle(dx,-2,dx+1,-1,tip,-h);
+        if(seed%11===0)leaves.fillStyle(0xd55539).fillRect(tip-1,-h,2,2)
+          .fillStyle(0xffbf67).fillRect(tip,-h,1,1);
+      }
+      scene.grassRows.push(leaves);
+    }
+  }
+}
+function rustleGrass(scene,state,time){
+  for(const leaves of scene.grassRows){
+    const dx=state.x+8-leaves.x,dy=state.y+16-leaves.y;
+    const brush=Math.abs(dx)<20 && Math.abs(dy)<8 && scene.walk;
+    leaves.rotation=state.settings.reduceMotion?0:
+      Math.sin(time*.002+leaves.y)*.035+(brush?(dx>0 ? .16 : -.16):0);
+  }
+}

@@ -53,6 +53,8 @@ var H = 82,
     }
     load_(e) {
       let t = this.game_.state;
+      selectRoghan(t.settings);
+      this.grassRows=[];
       coastAudio(e);
       this.residents=[];
       this.boatMark=this.waitingChild=null;
@@ -171,6 +173,7 @@ var H = 82,
       if (e === "map_arthanys") {
         i.setDepth(-2);
         cityLife(this);
+        cityGrass(this);
         this.add.image(0, 0, "cityHD").setOrigin(0).setScale(0.5).setDepth(-1);
         this.add.image(0,384,"outskirts").setOrigin(0).setScale(.5).setDepth(-1);
       }
@@ -214,7 +217,7 @@ var H = 82,
               .setDepth(obj.y + 17);
         }
       (this.hero = this.add
-        .sprite(0, 0, `roghan`, 0)
+        .sprite(0, 0, roghanLook, 0)
         .setOrigin(0.5, 1)
         .setScale(e==="map_real" ? .68 : e==="map_gaviota" ? .57 : e==="room_familia" ? .51 : .43)),
         this.cameras.main
@@ -333,6 +336,7 @@ var H = 82,
           });
         }
       }
+      if(this.grassRows.length)rustleGrass(this,i,e);
       if (r.busy) {
         this.strength = 0;
         (this.walk = 0), this.draw();
@@ -455,7 +459,7 @@ var H = 82,
               : 0.93;
       if(e.sprite==="bandido")r=.69;
       let i = this.add
-        .sprite(t, n, hd ? "hd_" + e.sprite : e.sprite, hd ? 0 : 18)
+        .sprite(t, n, hd ? "hd_" + e.sprite : roghanLook, hd ? 0 : 18)
         .setOrigin(0.5, 1)
         .setScale(r)
         .setDepth(n);

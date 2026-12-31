@@ -48,7 +48,7 @@ function itemArt(id) {
   return c;
 }
 function fullSprite(id) {
-  const key = id === "roghan" ? id : "hd_" + f[id].sprite;
+  const key = id === "roghan" ? roghanLook : "hd_" + f[id].sprite;
   const [, src, w, h] = u.find((a) => a[0] === key);
   const c = K("canvas", {
     width: w,

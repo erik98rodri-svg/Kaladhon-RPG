@@ -277,6 +277,15 @@ var lt = [
           );
         };
       return [
+        t("Aspecto de Roghan",e.roghanLook==="linen"?"linen":"classic",
+          [["classic","Original"],["linen","Túnica de lino"]],
+          value=>{
+            e.roghanLook=value;
+            selectRoghan(e);
+            const hero=this.game.world.hero;
+            hero.setTexture(roghanLook,hero.frame.name);
+            this.game.autosave();
+          }),
         soundOptions(),
         t(
           `Velocidad del texto`,

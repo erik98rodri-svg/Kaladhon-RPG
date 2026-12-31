@@ -1,5 +1,10 @@
 # Historial
 
+## 0.6.3 · Túnica de lino
+
+- Variante opcional de Roghan con brazos de piedra al descubierto y cinturón sin hebilla. Disponible en Ajustes.
+- Prueba de hierba transitable en cuatro arbustos junto a la taberna y la tienda de Arthanys.
+
 ## 0.6.2 · El asalto del puente y los comerciantes
 
 - Roghan deja espacio y los dos bandidos entran por el sur, a su derecha. Su derrota levanta polvo de la calzada.

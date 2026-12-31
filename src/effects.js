@@ -439,7 +439,7 @@ function kFace(key) {
     return K(
       "span",
       { class: "portrait" },
-      K("img", { src: "@@assets/portrait.png@@", alt: "" }),
+      K("img", { src: roghanLook==="roghan_linen"?u.find(a=>a[0]==="linen_face")[1]:"@@assets/portrait.png@@", alt: "" }),
     );
   const [, src, w, h] = u.find((a) => a[0] === key);
   const img = K("img", { src, alt: "" });

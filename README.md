@@ -107,3 +107,11 @@ El castillo tiene siete salas. Para regenerarlas ejecuta `python tools/palace.py
 ## 0.6.2 · Escenas y retratos
 
 Para revisar la colocación de personajes, ejecuta `python tests/test_staging.py -v`. La prueba cubre la tienda de Arthanys, la lonja de Puerto Gaviota y dos formas de llegar al carro, con y sin movimiento reducido. La prueba `python tests/test_harbor.py Harbor.test_port -v` incluye el combate y el regreso al puerto.
+
+## 0.6.3 · Túnica de lino
+
+En Menú → Ajustes → Aspecto de Roghan puedes alternar entre Original y Túnica de lino. El cambio actualiza el autoguardado. Las partidas sin preferencia siguen usando el original.
+
+En la plaza de Arthanys, cruza la hierba a la derecha de la taberna o a la izquierda de la tienda. Las hojas se ordenan según la altura de los pies y se mueven al pasar si las animaciones están activadas. Se conservan las colisiones de la higuera, la hoguera y los edificios.
+
+Regenera solo la variante con `python tools/linen.py` y Pillow. Verifica los cambios con `python tests/test_linen.py -v`.
