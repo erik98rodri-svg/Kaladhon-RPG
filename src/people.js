@@ -75,9 +75,9 @@ function cityRoofEdges(scene){
 // Preserved for a future woodland map.
 // Each row is sorted by its roots, just like actors are sorted by their feet.
 // The original painted bushes remain behind the moving blades.
-function cityGrass(scene){
+function cityGrass(scene,xs=[207,368],ys=[168,193]){
   scene.grassRows=[];
-  for(const x of [207,368])for(const y of [168,193]){
+  for(const x of xs)for(const y of ys){
     scene.add.ellipse(x,y+5,35,12,0x243b27,.3).setDepth(0);
     for(let row=0;row<4;row++){
       const root=y-3+row*4;

@@ -48,3 +48,7 @@ Se proponen cinco dependencias, un ujier, una cocinera, un escriba y guardias. E
 ## 0.6.1 · Las alas del castillo
 
 La sanadora y el guardia de ronda forman parte de un encargo opcional de la demo. La flor azul es un recurso narrativo ficticio. El encargo no define propiedades mágicas ni modifica el canon de la reliquia.
+
+## 0.7.0 · Camino a Myred
+
+El inventario vendido en Myred es una pista propuesta para unir la audiencia con el barrio del mercado. Quedan abiertos el comprador y la naturaleza de la reliquia. El molino, la harina, el campamento y el carro que detiene el paso al final de la demo son elementos provisionales del nivel.

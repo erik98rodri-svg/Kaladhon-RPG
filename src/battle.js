@@ -63,7 +63,7 @@ function tr(e, t, n, r, i) {
     case `charge`:
       (t.charging = n.skill),
         o.push({
-          text: `¡${t.name} se envuelve en humo! Prepara ${d[n.skill].name}. Conviene defenderse.`,
+          text: t.defId==="darnak"?"¡El Darnak escarba el suelo! Defiéndete de la embestida.":`¡${t.name} se envuelve en humo! Prepara ${d[n.skill].name}. Conviene defenderse.`,
           kind: `status`,
           target: t.uid,
         });
@@ -126,7 +126,8 @@ function tr(e, t, n, r, i) {
 function nr(e, t, n) {
   let r = rn(e, `ally`),
     i = r[Math.floor(n() * r.length)].uid;
-  if(t.defId==="bandido")return {type:"attack",target:i};
+  if(t.defId==="darnak" && !t.charging && t.acted%3===1)return {type:"charge",skill:"embestida"};
+  if(t.defId==="bandido" || trailBeast(t.defId) && !t.charging)return {type:"attack",target:i};
   if (t.charging) return { type: `skill`, skill: t.charging };
   if (p[t.defId].boss) {
     let e = t.hp < t.maxHp / 2 ? 2 : 3;

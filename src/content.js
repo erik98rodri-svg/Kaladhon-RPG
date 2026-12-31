@@ -287,12 +287,12 @@ var d = {
       `Tharkanar I`,
       `Roghan. Durante el caos de las Guerras de Poder desapareció una antigua reliquia elemental.`,
       `Quiero esa reliquia en mi cámara. Tu permiso ha terminado, Roghan. Sal de Arthanys y recupérala.`,
-      `Según los archivos, podría estar oculta en una de las antiguas atalayas que dejaron las desaparecidas Órdenes de Druidas.`,
-      `En Dongar hay un gran bosque con una antigua atalaya. Empieza por allí.`,
+      `Un mercader de Myred ofreció a mi archivera un inventario de talismanes. Al volver con el dinero, ya había vendido el libro.`,
+      `Averigua quién lo compró. Sal por la puerta sur y toma la calzada que rodea la ciudad hacia el nordeste.`,
     ),
     king_after: t(
       `Tharkanar I`,
-      `La atalaya del bosque de Dongar. La puerta sur está abierta.`,
+      `Busca el inventario en Myred. La puerta sur está abierta.`,
     ),
     king_done: t(
       `Tharkanar I`,
@@ -336,7 +336,7 @@ var d = {
     sign_plaza: t(`Letrero`, `Arthanys. Capital de Rodgar y de todo Kaladhon.`),
     sign_road: t(
       `Letrero`,
-      `Rodgar. Puerto Gaviota, el puerto más importante de Kaladhon.`,
+      `Oeste · Puerto Gaviota. Sur · Calzada de Myred.`,
     ),
     sign_forest: t(
       `Letrero`,
@@ -457,7 +457,9 @@ var d = {
       correo:"Ve al norte y habla con el correo (!) en la lonja.",
       viaje:"Toma el camino del sureste hacia Arthanys.",
       audiencia: `Habla con Tharkanar I en el salón real del castillo.`,
-      partir: `Sal de Arthanys por la puerta sur.`,
+      partir: `Sal por la puerta sur hacia Myred.`,
+      rumbo_myred:"Cruza el puente y llama a las puertas de Myred.",
+      umbral_myred:"Has llegado a Myred · Fin de este capítulo.",
       atalaya: `Llega a la antigua atalaya del bosque de Dongar.`,
       puerta: `Examina la puerta de la atalaya.`,
       completa: `Demo completada.`,

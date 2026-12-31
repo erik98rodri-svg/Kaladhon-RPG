@@ -10,7 +10,7 @@ const jobDefs = {
     npc: "Guardia",
     title: "Camino despejado",
     where: "junto a la puerta sur de Arthanys",
-    goal: "Vence a dos grupos de Moradores en Dongar.",
+    goal: "Despeja dos encuentros en el camino a Myred o en el bosque.",
     reward: 30,
   },
 };
@@ -19,7 +19,7 @@ function jobProgress(st, id) {
     n =
       id === "fruit"
         ? +st.flags.includes("fig_pick")
-        : new Set(st.defeated.filter((x) => /^enc_(1|2|3|4|boss)$/.test(x)))
+        : new Set(st.defeated.filter((x) => /^(enc_(1|2|3|4|boss)|wild_(pack|boar|scout))$/.test(x)))
             .size;
   const total = id === "fruit" ? 1 : 2;
   const ready = n >= total,
@@ -62,6 +62,7 @@ function jobList(st) {
   const entries=[];
   for(const [title,stage,steps] of [
     ["Un respiro para la ronda",gardenStage(st),gardenSteps],
+    ["Harina para mañana",millStage(st),millSteps],
     ["Agua para la huerta",farmStage(st),farmSteps],
     ["La cuenta de la sal",saltStage(st),saltSteps],
     ["El primer viaje de Taren",boatStage(st),boatSteps]
@@ -139,12 +140,13 @@ async function pickFruit(game) {
 }
 function journal(st) {
   const keys = Object.keys(T.stages),
-    at = keys.indexOf(st.quest);
+    at = keys.indexOf(st.quest), legacy=at>=6;
   const past = [
     "Recibí la convocatoria en la lonja.",
     "Llegué a Arthanys.",
     "El rey nos convocó en Arthanys.",
     "Abandonamos la ciudad por el sur.",
+    ...(legacy?[]:["Llegué a las puertas de Myred."]),
     "Llegamos a la atalaya de Dongar.",
     "Examinamos la puerta de la atalaya.",
   ];
@@ -158,7 +160,7 @@ function journal(st) {
         K(
           "p",
           {},
-          at > 2
+          at>2 && !legacy ? "El rey busca una reliquia elemental. En Myred se vendió un inventario de talismanes. Debo averiguar quién lo compró." : at > 2
             ? "Durante las Guerras de Poder se perdió una reliquia elemental. El rey cree que puede estar en una atalaya de las antiguas Órdenes de Druidas."
             : !at ? "Un correo de palacio pregunta por mí en la lonja." : "Tharkanar I ha interrumpido mi permiso. Debo presentarme en el castillo.",
         ),
@@ -170,7 +172,7 @@ function journal(st) {
         K("small", {}, st.quest === "completa" ? "FIN DE LA DEMO" : "OBJETIVO ACTUAL"),
         partTitle(roadGoal(st)),
         K("hr", {}),
-        ...past.slice(0, at).map((x) => K("p", {}, "✓ " + x)),
+        ...past.slice(0, legacy?at-2:at).map((x) => K("p", {}, "✓ " + x)),
         at===2 && st.flags.includes("bridge_report") && K("p",{},"✓ El parte del puente"),
         at===2 && st.flags.includes("royal_roll") && K("p",{},"✓ El fin del permiso"),
         at === 2 && !audienceStep(st) && K("p", {}, "Desde la plaza, sigue el camino hacia el norte."),
@@ -206,7 +208,7 @@ function fieldbook(st) {
             {},
             id === "morador_boss"
               ? "El Morador mayor protege la entrada a la atalaya."
-              : id==="bandido"?"Asaltante del Camino Real. Ataca con una hoja corta. Derriba primero a uno para reducir los golpes que recibes.":C[id].text,
+              : id==="zorak"?"Cánido salvaje y veloz. A menudo caza en pareja.":id==="darnak"?"Cuando escarba el suelo, prepara una embestida. Usa Defensa.":id==="bandido"?"Asaltante del Camino Real. Ataca con una hoja corta. Derriba primero a uno para reducir los golpes que recibes.":C[id].text,
           ),
           K(
             "p",
@@ -232,8 +234,9 @@ function fieldbook(st) {
   ];
 }
 function atlas(st, local) {
-  const home = st.mapId==="map_real"?"Camino Real":["room_familia","map_gaviota","room_almacen"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
+  const home = st.mapId==="map_myred"?"Camino a Myred":st.mapId==="map_real"?"Camino Real":["room_familia","map_gaviota","room_almacen"].includes(st.mapId) ? "Puerto Gaviota" : st.mapId !== "map_dongar" ? "Arthanys" : "Dongar";
   const sites = [
+    ["Camino a Myred",31,24,"La calzada del molino cruza el arroyo al nordeste de Arthanys."],
     ["Camino Real", 24, 25, "Calzada entre Puerto Gaviota y la capital."],
     ["Arthanys", 26, 27, "Capital de Rodgar y sede del rey."],
     ["Rodgar", 36, 42],

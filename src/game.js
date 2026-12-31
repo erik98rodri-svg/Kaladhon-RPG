@@ -200,6 +200,9 @@ var ar = class {
       (this.locked = !1);
   }
   async travel(e, t) {
+    if(e==="map_dongar" && ["partir","rumbo_myred","umbral_myred"].includes(this.state.quest))
+      e="map_myred";
+    if(e==="map_myred" && this.state.quest==="partir")this.setQuest("rumbo_myred");
     (this.locked = !0),
       this.showPrompt(null),
       e === `map_dongar` &&
@@ -208,9 +211,6 @@ var ar = class {
       this.spawn(e, t),
       this.world.load_(e),
       e === `map_dongar` && this.unlock(`dongar`),
-      this.state.quest === `partir` &&
-        e === `map_dongar` &&
-        this.setQuest(`atalaya`),
       this.refreshHud(),
       await this.autosave(),
       (this.locked = !1);
@@ -222,6 +222,7 @@ var ar = class {
       if(audienceStep(t) && ["palace_watch","npc_tharkanar","royal_lizard","archivo_service"].includes(e.name))
         await audienceAction(this,e);
       else if(e.type==="palace" && e.name!=="npc_tharkanar")await visitPalace(this,e.name);
+      else if(e.type==="trail")await trailAction(this,e);
       else if(e.type==="road")await roadAction(this,e);
       else if(e.type==="cargo")await handleCargo(this,e);
       else if(e.type==="family" || (t.mapId==="map_gaviota" && ["boat","canvas"].includes(e.name)))

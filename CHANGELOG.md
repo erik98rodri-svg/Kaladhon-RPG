@@ -1,5 +1,10 @@
 # Historial
 
+## 0.7.0 · Camino a Myred
+
+- Ruta desde Arthanys hasta las puertas de Myred, molino animado, encargo opcional, campamento y escondite.
+- Zorak y Darnak con animaciones, bestiario y embestida anticipada. Diario, atlas y guardado adaptados.
+
 ## 0.6.6 · Pasillos del vestíbulo
 
 - Muros laterales abiertos con baldosas continuas. Se puede cruzar caminando por ambas filas o usando el botón de interacción.

@@ -26,7 +26,7 @@ function it(e) {
   (typeof t.mapId !== "string" || !Object.hasOwn(l, t.mapId)) &&
     n(`mapa desconocido`),
     (nt(t.x, 0, 4096) && nt(t.y, 0, 4096)) || n(`posición`),
-    ((l[t.mapId].room || ["map_gaviota","map_real"].includes(t.mapId)) && z(t.x,t.y,(x,y) => c(l[t.mapId],x,y))) && n("posición interior"),
+    ((l[t.mapId].room || ["map_gaviota","map_real","map_myred"].includes(t.mapId)) && z(t.x,t.y,(x,y) => c(l[t.mapId],x,y))) && n("posición interior"),
     t.quest in T.stages || n(`estado de misión`),
     (!Array.isArray(t.party) || t.party.length < 1 || t.party.length > 4) &&
       n(`grupo`);

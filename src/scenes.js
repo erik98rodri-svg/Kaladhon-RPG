@@ -1,7 +1,7 @@
 function mapZoom(id){return id==="map_real"?1.38:id==="map_gaviota"?1.65:2}
 var H = 82,
   U = {
-    palace:"Hablar", road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
+    trail:"Examinar", palace:"Hablar", road:"Examinar", cargo:"Hablar", family:"Hablar", ship:"Mirar", dispatch:"Hablar", portRoad:"Viajar", portal:"Entrar", bed:"Descansar", ledger:"Leer", counter:"Comerciar", notice:"Examinar",
     fig: "Examinar higuera",
     npc: `Hablar`,
     ally: `Hablar`,
@@ -90,10 +90,10 @@ var H = 82,
           width: this.map.width,
           height: this.map.height,
         }),
-        r = n.addTilesetImage(`tiles`, `tiles`, 16, 16, 0, 0, 0),
+        r = n.addTilesetImage(`tiles`, e==="map_myred"?"myred":`tiles`, 16, 16, 0, 0, 0),
         i = n.createBlankLayer(`ground`, r);
       this.map.tiles.forEach((e, t) =>
-        i.putTileAt(e - 1, t % this.map.width, Math.floor(t / this.map.width)),
+        i.putTileAt(this.map.id==="map_myred"?t:e - 1, t % this.map.width, Math.floor(t / this.map.width)),
       );
       for (let e of this.map.objects) {
         let n = e.y + 16;
@@ -145,7 +145,7 @@ var H = 82,
         else if (e.type === `encounter` && !t.defeated.includes(e.name)) {
           let t = e.props.group === `grp_boss`,
             r = this.add
-              .image(e.x + 8, n, t ? `morador_grande` : `morador`)
+              .image(e.x + 8, n, this.map.id==="map_myred"?m[e.props.group][0]:t ? `morador_grande` : `morador`)
               .setOrigin(0.5, 1)
               .setDepth(n);
           r.setDisplaySize(t ? 52 : 30, t ? 46.8 : 27),
@@ -163,6 +163,7 @@ var H = 82,
             .setDepth(e.y + 32),
         );
       }
+      if(e==="map_myred"){i.setDepth(-1);drawMyred(this,t)}
       if (e === "map_dongar") {
         i.setVisible(false);
         this.add
@@ -275,7 +276,7 @@ var H = 82,
         (r) =>
           r.tx === e &&
           r.ty === t &&
-          ((r.name==="lonjera") || (["road","palace"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
+          ((r.name==="lonjera") || (["road","palace","trail"].includes(r.type) && r.row!==undefined) || r.type === "family" || r.type === "fig" || r.type==="dispatch" ||
             r.type === `npc` ||
             r.type === `chest` ||
             r.type === `sign` ||
@@ -335,7 +336,7 @@ var H = 82,
       if (((this.smoke += n), !a && this.smoke > 0.18)) {
         this.smoke = 0;
         for (let e of this.map.objects) {
-          if (e.type !== `encounter` || !this.sprites.has(e.name)) continue;
+          if (this.map.id==="map_myred" || e.type !== `encounter` || !this.sprites.has(e.name)) continue;
           let t = this.add
             .circle(
               e.x + 3 + Math.random() * 10,
@@ -439,7 +440,10 @@ var H = 82,
           .setZoom(2)
           .centerOn(180, 120)
           .setBackgroundColor(`#1a1724`);
-      if(e.some(f=>f.defId==="bandido")){
+      if(e.some(f=>trailBeast(f.defId))){
+        this.add.image(-118,-463,"myred").setOrigin(0);
+        for(const x of [15,64,273,318,355])this.add.image(x,50,"myred_oak");
+      }else if(e.some(f=>f.defId==="bandido")){
         this.add.image(-565,-319,"calzada").setOrigin(0).setScale(.72);
       }else{
         this.add.image(0, 0, "twilight").setOrigin(0);
@@ -453,7 +457,7 @@ var H = 82,
           this.addUnit(
             e,
             n ? 270 : 235 + (t % 2) * 77,
-            n ? 205 : a.length === 1 ? 180 : 114 + t * 55,
+            n ? 205 : trailBeast(e.defId) ? (a.length===1 ? 142 : 103+t*43) : a.length === 1 ? 180 : 114 + t * 55,
             n ? 3 : a.length === 1 ? 2 : 1.5,
           );
         }),
@@ -553,7 +557,7 @@ var H = 82,
             victim.sprite.play(victim.f.hp > 0 ? "hit" : "fall", true);
           if (victim.f.hp <= 0 && victim.f.side === "enemy") {
             const p = victim.sprite;
-            if(victim.f.defId==="bandido")roadDust(this,p.x,p.y);
+            if(victim.f.defId==="bandido" || trailBeast(victim.f.defId))roadDust(this,p.x,p.y);
             else puff(this, p.x, p.y - p.displayHeight * 0.4, true);
             this.tweens.add({
               targets: [p, victim.shadow],

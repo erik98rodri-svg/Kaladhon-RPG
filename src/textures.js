@@ -1,4 +1,13 @@
 var u = [
+  ["myred_sacks","@@assets/myred_sacks.png@@"],
+  ["myred","@@assets/myred.png@@"],
+  ["myred_mill","@@assets/myred_mill.png@@"],
+  ["myred_sails","@@assets/myred_sails.png@@"],
+  ["myred_oak","@@assets/myred_oak.png@@"],
+  ["zorak","@@assets/zorak.png@@"],
+  ["darnak","@@assets/darnak.png@@"],
+  ["hd_zorak","@@assets/hd_zorak.png@@",80,72],
+  ["hd_darnak","@@assets/hd_darnak.png@@",80,72],
   ["roghan_linen","@@assets/roghan_linen.png@@",48,64],
   ["linen_face","@@assets/linen_face.png@@"],
   ["room_enfermeria","@@assets/room_enfermeria.png@@"],

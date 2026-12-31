@@ -131,3 +131,9 @@ Pruebas específicas en Chromium con Playwright
 - `python tests/test_city_details.py -v`
 - `python tests/test_linen.py -v`
 - `python tests/test_harbor.py Harbor.test_port -v`
+
+## Camino a Myred · 0.7.0
+
+Tras la audiencia, cruza la salida sur de Arthanys. Visita el molino al oeste y explora el desvío oriental antes de cruzar el puente. Interactúa con el rastrillo al norte para cerrar el capítulo. La ciudad queda para la siguiente etapa. Se puede volver por el sur. Las partidas en la etapa de la atalaya conservan el acceso a Dongar.
+
+El terreno de 36 × 52 casillas y las criaturas se regeneran con `python tools/myred.py` (Pillow). Las colisiones, objetos y capas se definen en `src/myred.js`. Ejecuta `python build.py`, `node tests/port_paths.cjs` y `python tests/test_myred.py` para compilar y verificar la ruta.

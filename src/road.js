@@ -3,6 +3,7 @@ function roadOpen(st){
   return st.defeated.includes("asalto_real") || !["correo","viaje"].includes(st.quest);
 }
 function roadGoal(st){
+  if(st.quest==="rumbo_myred" && st.mapId!=="map_myred")return T.stages.partir;
   if(audienceStep(st))return audienceGoals[audienceStep(st)];
   if(st.quest==="audiencia" && l[st.mapId]?.castle && st.mapId!=="room_trono")
     return st.mapId==="room_vestibulo"?"Entra por el arco central del salón real.":"Vuelve al vestíbulo para entrar en el salón real.";
