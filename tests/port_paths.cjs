@@ -58,3 +58,13 @@ while(pending.length){
 }
 for(const cell of ["45,29","20,11","30,11"])assert(reached.has(cell),cell);
 console.log("Puente cerrado, carretero y huerta accesibles");
+
+// Both banks of the lagoon and both river crossings must work independently.
+const trail=context.l.map_myred;
+for(const [x,first,last] of [[8,58,68],[28,58,68],[18,23,28],[25,20,31],[26,20,31],[24,2,6]]){
+  const blocks=(a,b)=>trail.solid.has(trail.tiles[b*trail.width+a]);
+  for(let row=first;row<last;row++){
+    const step=context.B(x*16,row*16,0,16,blocks);
+    assert.equal(step.y,(row+1)*16,"Tramo cortado en "+x+","+row);
+  }
+}

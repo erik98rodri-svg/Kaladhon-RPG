@@ -1,5 +1,10 @@
 # Historial
 
+## 0.8.1 · Dos rutas hacia Myred
+
+- La laguna amplía el camino hacia el sur. La senda oriental y la pasarela de madera permiten evitar la calzada y el puente de piedra.
+- Acceso abierto con control del gremio, lluvia sobre las calles y seis clientes nuevos en La Jarra Tuerta. Animaciones reducidas desactiva la lluvia.
+
 ## 0.8.0 · Barrio del mercado de Myred
 
 - Acceso desde el rastrillo, avenida con patrullas, mercado de segunda mano, callejones y taberna La Jarra Tuerta.

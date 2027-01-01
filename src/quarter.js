@@ -27,6 +27,12 @@ quarterMap("map_inn","La Jarra Tuerta · Myred",[
   localPerson("stranger",14,9,3,"Forastero"),
   localPerson("sailor",7,12,10,"Marinero"),
   localPerson("scales",7,9,5,"Virakvor"),
+  localPerson("clerk",5,8,2,"Mercader"),
+  localPerson("seamstress",16,8,9,"Tejedora"),
+  localPerson("runner",4,11,11,"Recadero"),
+  localPerson("carter",17,11,10,"Carretero"),
+  localPerson("baker_inn",6,7,7,"Panadera"),
+  localPerson("guest_inn",14,7,4,"Hechicero"),
   localPerson("dice",14,12,8,"Mensajero")
 ]);
 function quarterLife(scene){
@@ -40,23 +46,41 @@ function quarterLife(scene){
 }
 function quarterWeather(scene,still){
   scene.add.image(0,0,scene.map.id).setOrigin(0).setDepth(-1);
-  if(still)return;
   if(scene.map.id==="map_inn"){
-    for(const x of [70,280]){
+    if(!still)for(const x of [70,280]){
       const glow=scene.add.circle(x,150,62,0xffac55,.08).setDepth(600);
       scene.tweens.add({targets:glow,alpha:.035,duration:1170+x,yoyo:true,repeat:-1});
     }
     return;
   }
-  for(let i=0;i<80;i++){
-    const x=i*149%576,y=i*67%440;
-    const drop=scene.add.rectangle(x,y,1,6,0xc0e2f0,.28).setAngle(12).setDepth(700);
-    scene.tweens.add({targets:drop,x:x-10,y:y+46,alpha:0,duration:310+i*3,delay:i*8,repeat:-1});
+  scene.rain=scene.add.graphics().setDepth(700);
+}
+// Two layers of angled rain and brief rings at ground level, drawn in one batch.
+function drawQuarterRain(scene,time,still){
+  const g=scene.rain.clear(),v=scene.cameras.main.worldView;
+  if(still)return;
+  for(let j=0;j<2;j++){
+    const span=v.height+30;
+    g.lineStyle(1,0xc6e8ff,j?.47:.27);
+    g.beginPath();
+    for(let i=0;i<65;i++){
+      const y=(i*89.37+i*i*4.31+time*(j?.24:.16))%span;
+      const x=v.x+(i*137.33+i*i*7.13+j*43)%(v.width+48)+12-y*.19;
+      const h=j?10:6;
+      g.moveTo(x,v.y+y-16);g.lineTo(x-h*.19,v.y+y+h-16);
+    }
+    g.strokePath();
+  }
+  for(let i=0;i<52;i++){
+    const phase=(time+i*179)%1050/1050;
+    if(phase>.45)continue;
+    const x=18+i*151%540,y=90+i*79%356;
+    if(!scene.blocked(x>>4,y>>4))g.lineStyle(1,0xe3f6ff,.6-phase).strokeEllipse(x,y,3+phase*18,1+phase*6);
   }
 }
 function quarterGoal(st){
   if(st.flags.includes("guild_mark"))return "Has encontrado la entrada del gremio · Fin del capítulo.";
-  if(st.mapId==="map_myred")return "Entra en Myred por el rastrillo.";
+  if(st.mapId==="map_myred")return "Entra en Myred por la avenida.";
   if(!l[st.mapId]?.quarter)return T.stages.partir;
   if(st.flags.includes("guild_word"))return "Busca una jarra rota en el callejón al este de la taberna.";
   if(st.flags.includes("book_sale"))return "Habla con el forastero de la mesa derecha en La Jarra Tuerta, al este.";
@@ -110,6 +134,12 @@ async function quarterAction(game,o){
       st.coins-=10;soundFx("coins");Z("Poción × 1");
       break;
     default:return say({
+      clerk:"El vino es de ayer y la jarra es mía. La reconozco por la muesca.",
+      seamstress:"Por cada capa que remiendo, me dejan dos empapadas. ¡Que escampe de una vez!",
+      runner:"Dos sopas para la mesa del fondo. Y a ver si esta vez me devuelven las cucharas.",
+      carter:"Con tanta lluvia, mejor la pasarela a pie. El carro lo llevo por el puente de piedra.",
+      baker_inn:"Hoy se han acabado las hogazas. Queda una empanada si la quieres compartir.",
+      guest_inn:"El de los dados lleva tres rondas ganadas. Me pidió que le diera suerte. Le dije que aprendiera a contar.",
       watch1:"La ronda termina en el adoquín claro. Los callejones son asunto del gremio.",
       watch2:"Privilegios concedidos por el rey. Si tienes quejas, llévalas a Arthanys.",
       porter_my:"¡Paso! Las cajas de abajo llevan libros y el agua ya me llega a los tobillos.",

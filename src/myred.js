@@ -1,34 +1,42 @@
 // The south gate joins the road that skirts the capital towards the northeast.
 function buildMyred(){
-  const width=36,height=52,tiles=Array(width*height).fill(4),trees=[];
+  const width=36,height=78,tiles=Array(width*height).fill(4),trees=[];
   function wall(x,y,w,h){
     for(let j=y;j<y+h;j++)tiles.fill(5,j*width+x,j*width+x+w);
   }
-  wall(0,0,36,4);
-  wall(0,24,17,4);wall(20,24,16,4);
+  wall(0,0,23,4);wall(26,0,10,4);
+  wall(0,24,17,4);wall(20,24,5,4);wall(27,24,9,4);
   wall(5,37,3,3);wall(27,29,4,2);
   for(const row of [38,47])wall(19,row,14,1);
-  for(let y=5;y<52;y+=2)for(const x of [0,2,33,35])trees.push([x,y]);
+  for(let y=5;y<78;y+=2)for(const x of [0,2,33,35])trees.push([x,y]);
   for(let x=0;x<36;x+=2)if(x<11||x>13)trees.push([x,51]);
   for(let y=6;y<24;y+=2)for(let x=4;x<=31;x+=2){
-    if(x<10 || x>28 || (x<16 && y%6===0) || (x===26 && y>16))
+    if(x<10 || x>28 || (x<16 && y%6===0))
       trees.push([x+(y%4?1:0),y]);
   }
-  trees.push([7,31],[9,32],[11,31],[13,33],[23,30],[24,29],[30,35],[6,46],[9,47],[16,46],[21,12],[18,10]);
+  trees.push([7,31],[9,32],[11,31],[13,33],[23,30],[30,35],[6,46],[9,47],[16,46],[21,12],[18,10]);
+  for(let y=53;y<77;y+=2)for(const x of [4,31])trees.push([x,y]);
+  trees.push([7,55],[12,57],[25,55],[26,56],[8,70],[10,72],[13,74],[23,74],[26,71],[28,69]);
+  for(let x=3;x<33;x+=2)if(x<17||x>19)trees.push([x,77]);
+  for(let y=57;y<=68;y++)for(let x=12;x<=25;x++)
+    if(((x-18.5)/7)**2+((y-62.5)/6)**2<=1)wall(x,y,1,1);
   for(const [x,y] of trees)wall(x,y,1,1);
-  for(let y=4;y<52;y++){
+  for(let y=4;y<78;y++){
     wall(0,y,3,1);wall(33,y,3,1);
     if(y<24)wall(0,y,10,1);
   }
   wall(0,51,11,1);wall(14,51,22,1);
+  wall(0,77,17,1);wall(20,77,16,1);
   const objects=[
-    roomPoint("spawn","inicio",12,48),
+    roomPoint("spawn","inicio",18,75),
     roomPoint("spawn","desde_myred",24,6),
-    ...[11,12,13].map(x=>roomPoint("exit","capital_"+x,x,51,{to:"map_arthanys",spawn:"desde_dongar"})),
+    ...[17,18,19].map(x=>roomPoint("exit","capital_"+x,x,77,{to:"map_arthanys",spawn:"desde_dongar"})),
     {...roomPoint("trail","miller",8,40,{label:"Hablar con el molinero"}),row:10},
     roomPoint("trail","flour",28,31,{label:"Examinar los sacos"}),
     roomPoint("trail","waypost",15,40,{label:"Leer el cartel"}),
-    roomPoint("trail","myred_gate",24,4,{label:"Llamar a la puerta de Myred"}),
+    {...roomPoint("trail","myred_gate",23,4,{label:"Hablar con el guardia"}),row:1},
+    ...[23,24,25].map(x=>roomPoint("exit","entry_"+x,x,2,{to:"map_quarter",spawn:"inicio"})),
+    roomPoint("chest","reed_cache",27,59,{loot:"loot_city"}),
     roomPoint("encounter","wild_pack",23,31,{group:"grp_pack"}),
     roomPoint("encounter","wild_boar",18,21,{group:"grp_boar"}),
     roomPoint("encounter","wild_scout",23,14,{group:"grp_scout"}),
@@ -57,12 +65,17 @@ function drawMyred(scene,st){
   image(104,640,"myred_mill",639);
   const sails=scene.add.image(104,579,"myred_sails").setDepth(640);
   image(248,656,"wares",656).setFrame(4).setScale(.56);
+  cityGrass(scene,[178,425],[960,1056]);
   cityGrass(scene,[216,376],[350,554]);
   if(!still){
+    for(let i=0;i<16;i++){
+      const ripple=scene.add.rectangle(248+i*47%108,954+i*37%105,10,1,0xc0eadd,.8);
+      scene.tweens.add({targets:ripple,x:ripple.x+14,alpha:0,duration:1100+i*94,repeat:-1});
+    }
     scene.tweens.add({targets:sails,angle:360,duration:9500,repeat:-1});
     for(let i=0;i<32;i++){
       const x=i*47%530;
-      if(x>230&&x<350)continue;
+      if((x>230&&x<350)||(x>360&&x<443))continue;
       const ripple=scene.add.rectangle(x,403+i*11%30,9,1,0xc0eadd,.8);
       scene.tweens.add({targets:ripple,x:x+35,alpha:0,duration:1500+i*51,repeat:-1});
     }
@@ -82,8 +95,9 @@ async function trailAction(game,obj){
   if(obj.name==="waypost")return say("Letrero","Norte · Myred por el puente.   Sur · Arthanys.   Oeste · Molino.");
   if(obj.name==="myred_gate"){
     if(st.quest==="rumbo_myred"){
-      await game.dialog.show([{who:"Guardia",text:"¿Vienes de la capital? Ya hemos apartado el carro. Adelante."},
-      {who:"Roghan",text:"Por encima del ruido de las ruedas oigo a los pregoneros. Hasta aquí llega el olor a ropa húmeda."}]);
+      await game.dialog.show([{who:"Guardia",text:"¡Eh, pedrusco! ¿Qué coño traes de Arthanys?"},
+      {who:"Roghan",text:"Órdenes del rey. ¿Te basta con el sello?"},
+      {who:"Guardia",text:"Me limpio el culo con ese sello. El rey me viste, pero el gremio me paga. Pasa y no me armes un follón."}]);
       game.setQuest("umbral_myred");
     }
     return game.travel("map_quarter","inicio");

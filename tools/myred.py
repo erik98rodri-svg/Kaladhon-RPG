@@ -74,26 +74,75 @@ for x in range(0,576,16):
     for y in range(0,64,8):
         box(x,y,16,8,'3f4146');box(x,y,15,7,pick(['595961','67646a','585a5c']));box(x,y,15,1,'858381')
     box(x,0,12,10,'887f77')
-road=im.crop((335,64,450,86))
-oval(392,40,41,39,'77716b');oval(392,40,30,31,'383442')
-im.paste(road,(335,64))
-box(362,40,61,24,'383442')
-for x in range(362,423,7):
-    box(x,30,4,30,'755542');box(x,30,1,29,'a78459')
-    poly('514344',x,60,x+3,60,x+1,64)
-for y in [36,49]:
-    box(362,y,61,4,'58443e');box(362,y,61,1,'977651')
-    for x in range(363,423,7):box(x,y+1,1,1,'dcb97f')
-for x in [347,423]:
-    for y in range(9,65,8):
-        box(x,y,15,8,'48444a');box(x,y,14,7,'867d76');box(x,y,14,1,'b9aa94')
-    box(x+4,33,7,13,'633d32');box(x+5,31,5,8,'ffb649');box(x+6,32,3,5,'ffed98')
-for x in range(367,420,6):box(x,22,3,r(8,16),'66534a')
+# Open gate with the roadway visible between the two towers.
+for y in range(0,64,6):
+    for x in range(363,421,10):
+        box(x,y,10,6,'504f56');box(x+1,y,9,5,'787678' if y<36 else '948a7b')
+        box(x+1,y,7,1,'a39a8b')
+for x in (332,418):
+    for y in range(0,64,8):
+        box(x,y,34,8,'444352')
+        for k in (0,17):box(x+k,y,16,7,'716e75');box(x+k,y,16,1,'948a89')
+    box(x-3,0,40,7,'514e5a');box(x-3,1,40,2,'ab9983')
+    box(x+10,8,14,30,'792f3d')
+    poly('792f3d',x+10,37,x+23,37,x+17,45)
+    box(x+16,13,2,19,'ffc76a');box(x+12,20,10,2,'ffc76a')
+    box(x+13,49,8,10,'5a3a35');box(x+14,46,6,8,'f7a444');box(x+16,47,2,5,'fff09a')
+for i in range(9):r(8,16)  # preserve sprite seed
 # canvas tent and flour sacks
 poly('644733',424,493,444,454,485,458,505,493)
 poly('c07a50',444,454,485,458,505,491,464,487)
 poly('e0ae79',424,491,444,454,464,491)
 poly('49363a',433,491,444,467,454,491)
+# Keep the old 52 rows at their original coordinates for existing saves.
+old=im
+canvas(576,1248)
+im.paste(old,(0,0))
+state=rng.getstate()
+box(0,832,576,416,'92a64a')
+for i in range(3300):
+    x,y=r(0,575),r(835,1247)
+    oval(x,y,r(2,9),r(1,3),pick(['819744','a7b855','97ac50']))
+    line('cbd66b',x-1,y,x,y+2,x+2,y-1)
+    if i%10==0:box(x,y,2,2,pick(['f7db83','f4ecd1','e78865']))
+# Winding eastern footpath along the reed beds
+for y in range(848,1170):
+    x=int(206+min(1,(y-848)/77)*255-max(0,(y-1080)*1.85)+sin(y/25)*10)
+    box(x-12-r(0,3),y,26+r(0,4),1,'b69c61')
+    for j in range(4):box(x+r(-12,10),y,r(1,3),1,pick(['e0c47e','a28b52']))
+# The old paved road hugs the west shore.
+for y in range(834,1248,6):
+    x=200-min(65,(y-834)*.9)+min(160,max(0,(y-1085)*1.6))
+    for j in range(-3,3):
+        if j in (-3,2) and r(0,5)==0:continue
+        paving(int(x)+10*j+y%4*2,y)
+for j,c in enumerate(['596338','846f47','dcc383','376a63','407f80','519799']):
+    oval(303,1007,112-j*3,96-j*3,c)
+for i in range(220):
+    x,y=r(-92,92),r(-78,78)
+    if (x/92)**2+(y/78)**2<1:box(303+x,1007+y,r(2,10),1,pick(['78b8ac','94c7b5','478788']))
+for i in range(90):
+    a=r(0,628)/100
+    x,y=int(303+105*cos(a)),int(1007+89*sin(a))
+    if i%4==0:
+        oval(x-int(17*cos(a)),y-int(16*sin(a)),5,2,'73974e')
+        if i%8==0:box(x-int(17*cos(a)),y-int(16*sin(a))-2,3,2,'fbc6bb')
+    else:
+        for j in range(6):line(pick(['526c39','809945','b2bb63']),x,y,x+r(-5,5),y-r(4,16))
+        box(x,y-15,2,6,'845331')
+# Eastern wooden footbridge, outside the camp.
+for y in [*range(303,374),*range(462,505)]:
+    x=int(416-max(0,366-y)*.84)
+    box(x-11-r(0,2),y,23+r(0,3),1,"96885c" if y<400 else "b69c61")
+    for i in range(3):box(x+r(-10,9),y,2,1,"cfb783")
+for y in range(368,466,6):
+    box(399,y,34,6,'593f36');box(399,y,34,5,pick(['af7849','995835','946a49']))
+    box(400,y,32,1,'d9a565')
+for x in [396,432]:
+    box(x,364,4,94,'5e4734')
+    for y in range(364,465,23):
+        box(x-1,y,6,12,'6a4536');oval(x+2,y,3,2,'dfa365')
+rng.setstate(state)
 save("myred")
 canvas(32,32)
 for x,y in [(444,499),(455,495),(457,502)]:

@@ -134,12 +134,12 @@ Pruebas específicas en Chromium con Playwright
 
 ## Camino a Myred · 0.7.0
 
-Tras la audiencia, cruza la salida sur de Arthanys. Visita el molino al oeste y explora el desvío oriental antes de cruzar el puente. Interactúa con el rastrillo al norte para entrar en Myred. Se puede volver por el sur. Las partidas en la etapa de la atalaya conservan el acceso a Dongar.
+Tras la audiencia, cruza la salida sur de Arthanys. Visita el molino al oeste y explora el desvío oriental antes de cruzar el puente. Cruza la entrada abierta del norte o habla con el guardia para entrar en Myred. Se puede volver por el sur. Las partidas en la etapa de la atalaya conservan el acceso a Dongar.
 
-El terreno de 36 × 52 casillas y las criaturas se regeneran con `python tools/myred.py` (Pillow). Las colisiones, objetos y capas se definen en `src/myred.js`. Ejecuta `python build.py`, `node tests/port_paths.cjs` y `python tests/test_myred.py` para compilar y verificar la ruta.
+El terreno de 36 × 78 casillas y las criaturas se regeneran con `python tools/myred.py` (Pillow). Las colisiones, objetos y capas se definen en `src/myred.js`. Ejecuta `python build.py`, `node tests/port_paths.cjs` y `python tests/test_myred.py` para compilar y verificar la ruta.
 
 ## Myred · 0.8.0
 
-Si guardaste ante el rastrillo en la 0.7.0, vuelve a interactuar con él. En la ciudad, busca el toldo rojo al oeste. La Jarra Tuerta está al este, junto al callejón. El límite de este capítulo es la mirilla del gremio. Sigue siendo posible regresar al camino por el extremo sur de la avenida.
+Si guardaste ante el rastrillo en la 0.7.0, camina hacia el norte. En la ciudad, busca el toldo rojo al oeste. La Jarra Tuerta está al este, junto al callejón. El límite de este capítulo es la mirilla del gremio. Sigue siendo posible regresar al camino por el extremo sur de la avenida.
 
 El mercado y la taberna comparten un generador de ilustraciones y colisiones. Ejecuta `python tools/quarter.py` para regenerar los dos PNG y `src/quarter_layout.js`, seguido de `python build.py`. Las rutas de los personajes y los diálogos están en `src/quarter.js`. Pruebas mediante `node tests/port_paths.cjs` y `python tests/test_myred.py`.

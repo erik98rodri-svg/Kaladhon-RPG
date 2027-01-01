@@ -54,6 +54,7 @@ var H = 82,
     load_(e) {
       let t = this.game_.state;
       selectRoghan(t.settings);
+      this.rain=null;
       this.grassRows=[];
       this.roofCells=new Set();
       this.lampBases=[];
@@ -320,7 +321,7 @@ var H = 82,
       for (let t of this.map.objects)
         t.type === `campfire` &&
           this.setFrame(t.name, a ? 2 : [2, 3, 5, 6][Math.floor(e / 135) % 4]);
-      if (!a && (this.kTime ?? 0) < e) {
+      if (!a && !this.map.quarter && (this.kTime ?? 0) < e) {
         this.kTime = e + 180;
         let v = this.cameras.main.worldView;
         kSpark(
@@ -358,6 +359,7 @@ var H = 82,
           });
         }
       }
+      if(this.rain)drawQuarterRain(this,e,a);
       if(this.grassRows.length)rustleGrass(this,i,e);
       if (r.busy) {
         this.strength = 0;
@@ -413,7 +415,9 @@ var H = 82,
           e.ty === Math.floor(l / 16),
       );
       if (f && this.grace === 0) {
-        r.travel(f.props.to, f.props.spawn);
+        if(f.props.to==="map_quarter" && i.quest==="rumbo_myred")
+          r.interact(this.map.objects.find(o=>o.name==="myred_gate"));
+        else r.travel(f.props.to, f.props.spawn);
         return;
       }
       let p = this.map.objects.find(
